@@ -147,7 +147,7 @@ def per_image_metrics(sal: np.ndarray, union: np.ndarray) -> dict | None:
 
 
 def summarise(rows: list) -> dict:
-    keys = rows[0].keys()
+    keys = [k for k, v in rows[0].items() if not isinstance(v, str)]   # skip source/role tags
     out = {}
     for k in keys:
         v = np.array([r[k] for r in rows], float)
@@ -161,13 +161,60 @@ def summarise(rows: list) -> dict:
     return out
 
 
+def pretrain_sources(path: Path | None) -> set[str] | None:
+    """Lesion sources the lesion encoder was pretrained on, read from the `sources.json`
+    that 10_lesion_pretrain.py writes next to lesion_encoder.pt. None if unknown."""
+    if path is None or not Path(path).exists():
+        return None
+    return {str(k).lower() for k in json.load(open(path))}
+
+
+def select_reference_records(records: list, seen: set[str] | None, n: int) -> list[tuple]:
+    """-> [(record, role)], role 'held_out' or 'external'.
+
+    Sources the lesion encoder was pretrained on contribute only the held-out part of the
+    deterministic split 10_lesion_pretrain.py used (same function, same seed, computed over
+    the same set of sources, so it reproduces that split exactly). Sources it never saw
+    (e.g. IDRiD when pretraining was DDR-only) are fully external and are scored in full.
+    `n` caps each source separately (0 = no cap), so a small external set is never crowded
+    out by a large in-distribution one.
+    """
+    by_src: dict[str, list] = {}
+    for r in records:
+        by_src.setdefault(r.source.lower(), []).append(r)
+    if seen is None:                       # unknown provenance: treat every source as seen
+        seen = set(by_src)
+        print("[data] WARNING: lesion-pretraining sources unknown; treating every source "
+              "as seen and scoring only its held-out split")
+    seen_recs = [r for s, rs in by_src.items() if s in seen for r in rs]
+    _tr, held = split_records(seen_recs, seed=1337) if seen_recs else ([], [])
+    pools = {s: [(r, "held_out") for r in held if r.source.lower() == s]
+             for s in sorted(by_src) if s in seen}
+    pools.update({s: [(r, "external") for r in by_src[s]] for s in sorted(by_src) if s not in seen})
+
+    rng = np.random.default_rng(1337)
+    chosen = []
+    for s in sorted(pools):
+        pool = pools[s]
+        if n and n < len(pool):
+            pool = [pool[i] for i in sorted(rng.choice(len(pool), n, replace=False))]
+        role = pool[0][1] if pool else "-"
+        print(f"[data]   {s:6s}: {len(pool):4d} images scored ({role}"
+              + (", never seen by lesion pretraining" if role == "external"
+                 else ", held-out split of lesion pretraining") + ")")
+        chosen += pool
+    return chosen
+
+
 # --------------------------------------------------------------------------
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", type=Path, default=OUT_DIR / "vits_objectives" / "best.pt")
     ap.add_argument("--cache", type=Path, default=CACHE_DIR)
     ap.add_argument("--split", default="test")
-    ap.add_argument("--n", type=int, default=120)
+    ap.add_argument("--n", type=int, default=120,
+                    help="images to score; with --ref-masks idrid_ddr this caps EACH "
+                         "lesion source separately (0 = all)")
     ap.add_argument("--device", default="cpu",
                     help="cpu by default so this can run beside a training job")
     ap.add_argument("--counterfactual", action="store_true",
@@ -182,6 +229,12 @@ def main() -> None:
     ap.add_argument("--lesion-root", type=Path, default=RAW_DIR / "lesion",
                     help="root of the downloaded IDRiD/DDR annotations, used "
                          "only when --ref-masks idrid_ddr")
+    ap.add_argument("--pretrain-sources", type=Path,
+                    default=OUT_DIR / "study" / "lesion_pretrain" / "sources.json",
+                    help="sources.json written by 10_lesion_pretrain.py. Sources listed "
+                         "there are scored on their held-out split only; any other "
+                         "source is scored in full as an external reference. If the "
+                         "file is missing, every source is treated as seen.")
     ap.add_argument("--out", type=Path, default=OUT_DIR / "xai_evaluation.json")
     args = ap.parse_args()
 
@@ -212,21 +265,16 @@ def main() -> None:
         if not records:
             raise SystemExit(f"no annotated records under {args.lesion_root}; "
                              f"run scripts/11_download_lesions.py first")
-        # score only images the lesion encoder never trained on: 10_lesion_pretrain.py trains
-        # on the `train` half of this deterministic split, so the held-out half is clean
-        _tr, _held = split_records(records, seed=1337)
-        if _held:
-            records = _held
-            print(f"[data] restricting to the {len(records)} held-out annotated images "
-                  f"(not used by lesion pretraining)")
-        rng = np.random.default_rng(1337)
-        if args.n and args.n < len(records):
-            records = [records[i] for i in
-                      rng.choice(len(records), args.n, replace=False)]
-        print(f"[data] idrid_ddr: scoring attribution on {len(records)} "
-              f"ophthalmologist-annotated images from {list(found)}")
+        # score only images the lesion encoder never trained on (see select_reference_records)
+        seen = pretrain_sources(args.pretrain_sources)
+        print(f"[data] lesion sources found: {list(found)}; lesion pretraining used: "
+              f"{sorted(seen) if seen is not None else 'unknown'} ({args.pretrain_sources})")
+        chosen = select_reference_records(records, seen, args.n)
+        print(f"[data] idrid_ddr: scoring attribution on {len(chosen)} "
+              f"ophthalmologist-annotated images")
+        records = [r for r, _ in chosen]
 
-        for i, rec in enumerate(records):
+        for i, (rec, role) in enumerate(chosen):
             sample = build_idrid_ddr_union_sample(rec, cfg, device, cfg.moe.mask_size)
             if sample is None:
                 continue
@@ -236,7 +284,8 @@ def main() -> None:
             sal = cam(model_inputs(b1), out_size=union.shape[-1])[0, 0].detach().cpu().numpy()
             mm = per_image_metrics(sal, union)
             if mm:
-                rows.append(mm)
+                rows.append({"source": rec.source.lower(), "role": role,
+                             "image": rec.image.stem, **mm})
 
             if args.counterfactual:
                 with torch.no_grad():
@@ -293,6 +342,14 @@ def main() -> None:
     if not rows:
         raise SystemExit("no image had a usable lesion mask")
     summ = summarise(rows)
+    # per source (and per role) so an external set is never hidden inside a pooled number
+    by_source = {}
+    for key in sorted({(r["source"], r["role"]) for r in rows if "source" in r}):
+        sub = [r for r in rows if (r.get("source"), r.get("role")) == key]
+        by_source[key[0]] = {"role": key[1], "n_images_scored": len(sub),
+                             "metrics": summarise(sub)}
+    ext = [r for r in rows if r.get("role") == "external"]
+    held = [r for r in rows if r.get("role") == "held_out"]
 
     doc = {
         "document": {
@@ -327,17 +384,23 @@ def main() -> None:
                           "to score against the 838 real ophthalmologist-annotated "
                           "images already used for Objective 2.",
             } if args.ref_masks == "eyepacs" else {
-                "what": "union over per-image ophthalmologist annotation masks "
-                        "(IDRiD + DDR), aligned into the same field-extraction "
-                        "geometry as the model input",
+                "what": "union over per-image ophthalmologist annotation masks, "
+                        "aligned into the same field-extraction geometry as the "
+                        "model input",
                 "source": str(args.lesion_root),
-                "caveat": "Objective 4 fix: this is the same 838-image real-mask "
-                          "reference already used for Objective 2, replacing the "
-                          "EyePACS morphological-prior reference and removing the "
-                          "weak-reference caveat noted there.",
+                "pretrain_sources_file": str(args.pretrain_sources),
+                "roles": {s: v["role"] for s, v in by_source.items()},
+                "caveat": "'held_out' sources were used for lesion pretraining; only "
+                          "the held-out split is scored, but that split was also the "
+                          "pretraining validation set (checkpoint selection), so it is "
+                          "in-distribution. 'external' sources were never seen by any "
+                          "training step and are the independent reference.",
             }
         ),
         "metrics": summ,
+        "metrics_by_source": by_source or None,
+        "metrics_external": summarise(ext) if ext else None,
+        "metrics_held_out": summarise(held) if held else None,
         "counterfactual": {
             "n": len(cf_deltas),
             "mean_delta_referable": float(np.mean(cf_deltas)) if cf_deltas else None,
@@ -361,6 +424,15 @@ def main() -> None:
               "attribution_auprc", "auprc_lift", "energy_pointing_game",
               "concentration_ratio", "pointing_game"):
         print("%-28s %8.4f %8.4f" % (k, summ[k]["mean"], summ[k]["median"]))
+    if by_source:
+        cols = list(by_source)
+        print("\n%-28s " % "mean by source" + " ".join("%14s" % f"{s} ({by_source[s]['role'][:4]})"
+                                                       for s in cols))
+        for k in ("dice_normalised", "attribution_auroc", "auprc_lift",
+                  "energy_pointing_game", "pointing_game"):
+            print("%-28s " % k + " ".join("%14.4f" % by_source[s]["metrics"][k]["mean"]
+                                          for s in cols))
+        print("%-28s " % "n" + " ".join("%14d" % by_source[s]["n_images_scored"] for s in cols))
     if cf_deltas:
         print("%-28s %8.4f %8.4f" % ("counterfactual delta P",
                                      float(np.mean(cf_deltas)),

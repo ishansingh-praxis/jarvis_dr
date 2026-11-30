@@ -94,6 +94,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=RAW_DIR / "lesion")
     ap.add_argument("--out", type=Path, default=OUT_DIR / "lesion_pretrain")
+    ap.add_argument("--sources", nargs="+", default=["ddr"],
+                    help="lesion sources (sub-folders of --root) to pretrain on. Default DDR "
+                         "only, so IDRiD (or any other source dropped under --root) stays "
+                         "fully external for the XAI evaluation in 21_xai_evaluation.py. "
+                         "Pass `all` to use every source found.")
     ap.add_argument("--epochs", type=int, default=None)
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--lr", type=float, default=None)
@@ -121,6 +126,14 @@ def main() -> None:
     np.random.seed(cfg.train.seed)
 
     records, summary = discover_all(args.root)
+    if "all" not in [s.lower() for s in args.sources]:
+        keep = {s.lower() for s in args.sources}
+        dropped = sorted(set(summary) - keep)
+        records = [r for r in records if r.source.lower() in keep]
+        summary = {k: v for k, v in summary.items() if k in keep}
+        if dropped:
+            print(f"[data] not pretraining on {dropped} (--sources {sorted(keep)}); "
+                  f"they stay external for the XAI evaluation")
     print(f"[data] scanning {args.root}")
     for name, s in summary.items():
         print(f"       {name:6s}: {s['images']:5d} annotated images  "

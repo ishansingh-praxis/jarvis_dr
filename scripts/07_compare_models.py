@@ -93,13 +93,16 @@ PROPOSED = [
     ("abl_no_local",    ("local",)),               # - local lesion crops entirely
     ("abl_no_alpp",     ("alpp",)),                # - learned adaptive preprocessing
     ("abl_no_bidirectional", ("bidirectional",)),  # - A5 bidirectional cross-attn
-    ("abl_no_clinical", ("clinical",)),            # - A8 clinical metadata fusion
     ("abl_no_crop_moe", ("crop_moe",)),            # - lesion MoE reading local crops (novelty fix)
     ("abl_fixed_loss_weights", ("_fixed_loss_weights",)),  # hand-tuned LossCfg weights
     ("abl_no_ladder_fix", ("_no_ladder_fix",)),    # ladder at 1x LR, uniform init (Objective 1 regression check)
     ("abl_no_lesion_gate", ("lesion_gate",)),      # DR-NOVA: - LGOP direct lesion->ordinal residual
-    ("abl_no_domain_adapt", ("domain_adapt",)),    # DR-NOVA: - DAFA domain-adversarial alignment
 ]
+# Not ablated here, because on this EyePACS-only harness the ablation would be identical to
+# "complete" and its delta pure noise:
+#   clinical      - EyePACS has no clinical metadata, so A8 already receives an all-invalid mask
+#   domain_adapt  - this loop never adds the DAFA loss (no domain_id), so DAFA gets no gradient
+# Both need clinical / multi-domain training data to be evaluated.
 
 
 class BaselineNet(nn.Module):
@@ -230,6 +233,10 @@ def run_proposed(name, ablate, args, device, loaders):
         cfg.backbone.pretrained = True
     if "_fixed_loss_weights" in ablate:
         cfg.loss.learned_weights = False     # Objective-improvement regression check
+    if "bidirectional" in ablate:
+        # A5 reads cfg.fusion.bidirectional, not cfg.ablate - without this the
+        # ablation ran the full two-way fusion and was identical to "complete"
+        cfg.fusion.bidirectional = False
     ladder_lr_mult = (1.0 if "_no_ladder_fix" in ablate
                       else cfg.train.ladder_lr_mult)
     real_ablate = tuple(a for a in ablate

@@ -51,6 +51,15 @@ def model_inputs(b: dict) -> dict:
 
 DECODE = "coral"
 
+# Inference precision: bf16 autocast on CUDA Ampere+, the precision the model was trained in.
+# Strict FP32 here made a ViT-L pass over the val/test split several times slower on an A100.
+# Gradient-based XAI and the latency benchmark keep full precision. Disable with --no-amp.
+AMP = {"enabled": False, "dtype": torch.bfloat16}
+
+
+def _amp(device):
+    return torch.autocast(device_type=device.type, dtype=AMP["dtype"], enabled=AMP["enabled"])
+
 
 @torch.no_grad()
 def infer(model, loader, device):
@@ -58,7 +67,8 @@ def infer(model, loader, device):
     P, Y, L, I = [], [], [], []
     for batch in loader:
         b = to_device(batch, device)
-        o = model(model_inputs(b))
+        with _amp(device):
+            o = model(model_inputs(b))
         P.append(o["ordinal"].class_probs.float().cpu().numpy())
         L.append(o["ordinal"].logits_ce.float().cpu().numpy())
         Y.append(b["grade"].cpu().numpy())
@@ -104,7 +114,8 @@ def tta_infer(model, loader, device, views=("orig", "hflip")):
                     vb["anatomy"] = torch.flip(b["anatomy"], dims=[-1])
             elif view != "orig":
                 raise ValueError(f"unknown TTA view '{view}'")
-            o = model(model_inputs(vb))
+            with _amp(device):
+                o = model(model_inputs(vb))
             view_probs.append(o["ordinal"].class_probs.float())
             if view == "orig":
                 logits_orig = o["ordinal"].logits_ce.float()
@@ -150,7 +161,8 @@ def eval_corruption(model, ds, indices, kind, sev, device, bs=24):
         px = np.stack([corrupt(np.asarray(ds.images[ds.row_of(j)]), kind, sev)
                        for j in chunk])
         b = batch_from_rows(ds, chunk, device, pixel_override=px)
-        o = model(model_inputs(b))
+        with _amp(device):
+            o = model(model_inputs(b))
         _p = o["ordinal"].class_probs.float().cpu().numpy()
         preds.append(coral_decode_numpy(_p) if DECODE == "coral"
                      else _p.argmax(1))
@@ -194,6 +206,7 @@ def main() -> None:
     ap.add_argument("--corruption-samples", type=int, default=400)
     ap.add_argument("--mc-samples", type=int, default=8)
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--no-amp", action="store_true", help="run inference in strict FP32")
     ap.add_argument("--decode", choices=("coral", "argmax"), default="coral",
                     help="ordinal decoding; see a6_ordinal.coral_decode")
     ap.add_argument("--tta", action="store_true",
@@ -211,6 +224,8 @@ def main() -> None:
     cfg = default_config()
     cfg.device = args.device
     device = cfg.torch_device()
+    AMP["enabled"] = (not args.no_amp and device.type == "cuda" and torch.cuda.is_bf16_supported())
+    print(f"[amp] inference autocast {'bf16' if AMP['enabled'] else 'off (fp32)'}")
     ck = torch.load(args.ckpt, map_location="cpu", weights_only=False)
     saved = ck.get("config", {})
     # the resolution policy has to come from the checkpoint: evaluating a model

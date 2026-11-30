@@ -41,6 +41,7 @@ from pathlib import Path
 from typing import Callable
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))   # for `from dr.kaggle_auth import ...` in preflight
 PY = sys.executable
 REQUIRED_MODULES = {"torch": "torch", "torchvision": "torchvision", "timm": "timm", "cv2": "opencv-python-headless",
                     "numpy": "numpy", "pandas": "pandas", "sklearn": "scikit-learn", "scipy": "scipy",
@@ -361,9 +362,14 @@ def preflight(r: Runner) -> bool:
                      "OOM is possible at 512 px; lower --bs or --global-size if it happens")
 
     # disk
-    need = 0.5 if r.smoke else (8 + 8 + a.limit * 3.15 * (a.cache_px / 1024) ** 2 / 1000 + 5 + 4 + 3 + 6)
+    # Space for things that already exist is already spent, so a resume must not count it again
+    # (otherwise a finished 1024 px full-EyePACS cache makes every restart "need" ~115 GB more).
+    raw_need = 0 if (r.raw_eye.exists() and any(r.raw_eye.rglob("trainLabels.csv"))) else 8 + 8
+    cache_need = 0 if (r.cache / "meta.csv").exists() else a.limit * 3.15 * (a.cache_px / 1024) ** 2 / 1000
+    need = 0.5 if r.smoke else (raw_need + cache_need + 5 + 4 + 3 + 6)
     have = free_gb(r.data)
-    r.say(f"disk: {have:.0f} GB free in {r.data}, estimated need {need:.0f} GB")
+    r.say(f"disk: {have:.0f} GB free in {r.data}, estimated need {need:.0f} GB"
+          + ("" if r.smoke or (raw_need and cache_need) else " (existing dataset/cache already counted)"))
     if have < need:
         problems.append(f"not enough disk: {have:.0f} GB free, ~{need:.0f} GB needed (lower --limit or attach a bigger volume)")
 
@@ -537,7 +543,8 @@ def build_plan(r: Runner) -> list[Step]:
              *(["--external-cache", r.cache_ext] if (not a.skip_fdr26) else []), *dev], critical=False)
     add("xai_expert_masks", "XAI faithfulness against held-out expert lesion masks",
         cmd=[PY, f"{S}/21_xai_evaluation.py", "--ckpt", sd1 / "best.pt", "--cache", r.cache, "--ref-masks", "idrid_ddr",
-             "--lesion-root", r.raw_lesion, "--n", 8 if sm else 120, "--device", "cpu" if sm else "cuda"
+             "--lesion-root", r.raw_lesion, "--pretrain-sources", r.lesion_out / "sources.json",
+             "--n", 8 if sm else 120, "--device", "cpu" if sm else "cuda"
              if r.gpu.get("cuda") else "cpu", "--out", sd1 / "xai_evaluation_expert_masks.json"],
         critical=False, enabled=not a.skip_lesion, why_skipped="--skip-lesion")
     add("train_predictions", "training-split predictions (input to the label-noise pass)",
@@ -550,7 +557,9 @@ def build_plan(r: Runner) -> list[Step]:
 
     cmp_cmd = [PY, f"{S}/07_compare_models.py", "--cache", r.cache, "--epochs", 1 if sm else a.comparison_epochs,
                "--max-train", 0, "--batch-size", 32, "--image-size", 224, "--seed", r.first, "--retfound-ckpt",
-               r.retfound, "--backbone", a.comparison_backbone, "--out", r.cmp, *dev]
+               r.retfound, "--backbone", a.comparison_backbone, "--out", r.cmp,
+               # parallel data loading: with 0 workers the loader (~31 img/s) starves the GPU
+               "--workers", 0 if (sm or os.name == "nt") else 12, *dev]
     add("comparison", "matched-budget baselines and ablations (incl. plain RETFound)", cmd=cmp_cmd, critical=False,
         enabled=not (a.skip_comparison or sm),
         why_skipped="--skip-comparison" if a.skip_comparison else "smoke mode: baselines need pretrained weights",

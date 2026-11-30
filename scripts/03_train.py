@@ -224,15 +224,20 @@ def selection_score(m: dict, weights: dict, minority: tuple) -> float:
 
 @torch.no_grad()
 def evaluate_split(model, loader, device, n_grades: int = 5,
-                   decode: str = "coral"):
+                   decode: str = "coral", amp_enabled: bool = False, amp_dtype=None):
+    # Validation uses the same autocast precision as training (bf16 on Ampere+). Without it the
+    # forward runs in strict FP32, which on an A100 made one validation pass several times slower
+    # than the training epoch it follows. Outputs are cast back to float32 before any metric.
     model.eval()
     P, Y, L, C = [], [], [], []
     for batch in loader:
         b = to_device(batch, device)
-        out = model(model_inputs(b))
+        with torch.autocast(device_type=device.type, dtype=amp_dtype or torch.bfloat16,
+                            enabled=bool(amp_enabled)):
+            out = model(model_inputs(b))
         P.append(out["ordinal"].class_probs.float().cpu().numpy())
         L.append(out["ordinal"].logits_ce.float().cpu().numpy())
-        C.append(coral_decode(out["ordinal"].cum_probs).cpu().numpy())
+        C.append(coral_decode(out["ordinal"].cum_probs.float()).cpu().numpy())
         Y.append(b["grade"].cpu().numpy())
     probs = np.concatenate(P); y = np.concatenate(Y); logits = np.concatenate(L)
     # argmax over the differenced categorical cannot reach the interior grades
@@ -1232,7 +1237,8 @@ def main() -> None:
             train_ld = build_train_loader(seed=cfg.train.seed + epoch_global)
 
             vm, vprob, vyy, _ = evaluate_split(model, val_ld, device,
-                                               cfg.head.n_grades, args.decode)
+                                               cfg.head.n_grades, args.decode,
+                                               amp_enabled, amp_dtype)
             used_ema = False
             if ema is not None:
                 # Evaluate the EMA-averaged weights too, and use whichever
@@ -1240,7 +1246,8 @@ def main() -> None:
                 # weights are what continue training either way.
                 backup = ema.swap_in()
                 vm_ema, vprob_ema, vyy_ema, _ = evaluate_split(
-                    model, val_ld, device, cfg.head.n_grades, args.decode)
+                    model, val_ld, device, cfg.head.n_grades, args.decode,
+                    amp_enabled, amp_dtype)
                 ema.swap_out(backup)
                 # screening_selection_score returns a dict ({"score": ..., "cleared": ...,
                 # "npv": ..., ...}), not a bare number - comparing the dicts
@@ -1364,7 +1371,8 @@ def main() -> None:
     ckpt = torch.load(out_dir / "best.pt", map_location=device, weights_only=False)
     model.load_state_dict(ckpt["model"])
     _, vprobs, vy, vlogits = evaluate_split(model, val_ld, device,
-                                            cfg.head.n_grades, args.decode)
+                                            cfg.head.n_grades, args.decode,
+                                            amp_enabled, amp_dtype)
     # Calibrate the distribution the model actually predicts from: the CORAL class_probs, as
     # log-probabilities (softmax(log p / T) == p^(1/T), renormalised). The auxiliary softmax head
     # (`logits_ce`, vlogits) is NOT the head that produces the predictions, screening scores or
