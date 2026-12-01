@@ -391,6 +391,13 @@ def main() -> None:
                     help="model-selection objective. 'ordinal' = 0.5*QWK + "
                          "0.3*MacroF1 + 0.2*minority recall; 'screening' = the "
                          "fraction of patients cleared at the NPV constraint")
+    ap.add_argument("--select-weights", type=str, default=None,
+                    help="override the 'ordinal' selection weights, e.g. "
+                         "'qwk=1' or 'qwk=0.7,macro_f1=0.3' (keys: qwk, macro_f1, minority_recall)")
+    ap.add_argument("--sampling-power", type=float, default=None,
+                    help="sampler class weight n^power (default -0.5; 0 = natural class mix)")
+    ap.add_argument("--class-weight-power", type=float, default=None,
+                    help="loss class weight n^power in the CB-focal term (default -0.25; 0 = unweighted)")
     ap.add_argument("--npv-target", type=float, default=None,
                     help="NPV the cleared bucket must hold under --select screening")
     ap.add_argument("--no-unfreeze", action="store_true",
@@ -526,6 +533,11 @@ def main() -> None:
             ap.error("--patience must be at least 1")
         cfg.train.patience = args.patience
     if args.select: cfg.train.select_objective = args.select
+    if args.select_weights:
+        cfg.train.select_weights = {k.strip(): float(v) for k, v in
+                                    (kv.split("=") for kv in args.select_weights.split(","))}
+    if args.sampling_power is not None: cfg.sampling.power = args.sampling_power
+    if args.class_weight_power is not None: cfg.sampling.class_weight_power = args.class_weight_power
     if args.no_init_ladder_from_prior: cfg.train.init_ladder_from_prior = False
     if args.learned_loss_weights: cfg.loss.learned_weights = True
     if args.loss_queue is not None: cfg.loss.queue_size = max(0, int(args.loss_queue))
@@ -1221,6 +1233,11 @@ def main() -> None:
                           flush=True)
 
             # ---- hard-example mining -------------------------------------
+            if not ep_idx:
+                raise RuntimeError(
+                    f"stage {si+1} epoch {ep+1}: every training step was skipped "
+                    f"(OOM) - nothing was learned. Re-run with --grad-checkpoint "
+                    f"and/or a smaller --bs with larger --accum.")
             update_hardness(hard, np.concatenate(ep_idx), np.concatenate(ep_loss),
                             np.concatenate(ep_pred), np.concatenate(ep_true),
                             np.concatenate(ep_margin), cfg.sampling)

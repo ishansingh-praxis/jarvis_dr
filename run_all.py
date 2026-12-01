@@ -29,6 +29,7 @@ import csv
 import json
 import os
 import platform
+import shlex
 import shutil
 import socket
 import subprocess
@@ -70,6 +71,9 @@ def parse_args() -> argparse.Namespace:
                     help="layer-wise LR decay for the backbone (0/1 = off)")
     ap.add_argument("--backbone-lr", type=float, default=None,
                     help="top-block LR when the backbone trains (with layer decay, lower blocks get less)")
+    ap.add_argument("--train-extra", default="",
+                    help="extra flags passed verbatim to every 03_train.py call, e.g. "
+                         "\"--sampling-power -0.25 --class-weight-power 0 --select-weights qwk=1\"")
     ap.add_argument("--grad-checkpoint", action="store_true",
                     help="recompute ViT activations in the backward pass (~30% slower, much less memory): use on a 24 GB GPU")
     ap.add_argument("--comparison-backbone", default="vit_small_patch16_224",
@@ -517,6 +521,8 @@ def build_plan(r: Runner) -> list[Step]:
                 c += ["--crop-size", crop_px]          # window size must follow the cache resolution
             if a.grad_checkpoint:
                 c += ["--grad-checkpoint"]
+            if a.train_extra:
+                c += shlex.split(a.train_extra)
             return c
         add(f"train_seed{s}", f"staged training, seed {s} (frozen -> LoRA -> unfreeze -> full -> decoupled head)",
             cmd=train_cmd, done=lambda sd=sd: (sd / "best.pt").exists())
@@ -627,6 +633,32 @@ def build_plan(r: Runner) -> list[Step]:
         return c
     add("final_stats", "final statistics: patient-level CIs, validation-fitted decoders, screening, seed stability",
         cmd=final_cmd, critical=False, done=lambda: (r.final / "final_evaluation.json").exists(), env={})
+
+    def fellow_cmd() -> list:
+        # one decoder per seed, plus the ensemble when it exists
+        runs = []
+        for s in r.seeds:
+            d = r.seed_dir(s)
+            v = next(iter(sorted(d.glob("predictions_val*.npz"))), None)
+            t = next((p for p in sorted(d.glob("predictions_test*.npz")) if "external" not in p.name), None)
+            if v and t:
+                x = next(iter(sorted(d.glob("predictions_*external*.npz"))), None)
+                runs.append((v, t, x, d / "fellow_eye_decoder.json"))
+        if (ens / "predictions_val.npz").exists() and (ens / "predictions_test.npz").exists():
+            x = ens / "predictions_external.npz"
+            runs.append((ens / "predictions_val.npz", ens / "predictions_test.npz",
+                         x if x.exists() else None, ens / "fellow_eye_decoder.json"))
+        if not runs:
+            raise FileNotFoundError("no seed has both validation and test predictions yet")
+        parts = []
+        for v, t, x, o in runs:
+            c = [PY, f"{S}/33_fellow_eye_decoder.py", "--val", v, "--test", t, "--out", o]
+            if x:
+                c += ["--external", x]
+            parts.append(" ".join(shlex.quote(str(p)) for p in c))
+        return ["bash", "-c", " && ".join(parts)]
+    add("fellow_eye_decoder", "fellow-eye + threshold decoder (balanced 0.6*QWK + 0.4*F1, fitted on validation) per seed and ensemble",
+        cmd=fellow_cmd, critical=False)
 
     def matched_cmd() -> list:
         c = [PY, f"{S}/26_final_evaluation.py", "--test", r.cmp / "predictions_complete.npz", "--out", r.matched]
