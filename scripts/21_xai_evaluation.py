@@ -85,7 +85,7 @@ def build_idrid_ddr_union_sample(rec, cfg, device, mask_size: int):
     if not bool(annotated.any()):
         return None
     union = target_masks[0][annotated.cpu()].amax(0).cpu().numpy()
-    return batch, union
+    return batch, union, annotated.cpu().numpy().reshape(-1)
 
 
 def to_device(b, device):
@@ -118,7 +118,49 @@ def energy_pointing(sal: np.ndarray, mask: np.ndarray) -> float:
     return float((sal * m).sum() / tot) if tot > 0 else float("nan")
 
 
-def per_image_metrics(sal: np.ndarray, union: np.ndarray) -> dict | None:
+def pointing_game_tolerant(sal: np.ndarray, union: np.ndarray, tol_px: int) -> float:
+    """Pointing game with the standard tolerance (Zhang et al. 2016: 15 px at the
+    input resolution): a hit if the saliency peak lies within `tol_px` of a lesion."""
+    m = (union >= 0.5).astype(np.uint8)
+    if m.sum() == 0:
+        return float("nan")
+    if tol_px > 0:
+        k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * tol_px + 1, 2 * tol_px + 1))
+        m = cv2.dilate(m, k)
+    y, x = divmod(int(np.argmax(sal)), sal.shape[1])
+    return float(m[y, x] > 0)
+
+
+METHODS = ("gradcam", "lesion_evidence", "attention")
+
+
+def explanation_maps(model, cam, batch: dict, size: int, chans) -> dict:
+    """All explanation maps for one image, each min-max scaled to [0,1] at `size`.
+
+    gradcam          Grad-CAM on the global view's ViT tokens (32x32 grid)
+    lesion_evidence  the A3 lesion experts' own evidence maps (mask_size, 112x112),
+                     max over the lesion channels the reference annotates
+    attention        A9 differentiable attribution from the A5 global<-lesion attention
+    """
+    import torch.nn.functional as F
+    out_maps = {"gradcam": cam(batch, out_size=size)[0, 0].detach().cpu().numpy()}
+    with torch.no_grad():
+        o = model(batch)
+    ev = torch.sigmoid(o["moe"].evidence.float())[0]                 # (n_lesion, M, M)
+    if chans is not None:
+        keep = torch.as_tensor(np.asarray(chans, bool)[:ev.shape[0]])
+        if keep.any():
+            ev = ev[keep]
+    ev = ev.amax(0, keepdim=True)[None]
+    att = o["attribution"].float()
+    for name, t in (("lesion_evidence", ev), ("attention", att)):
+        t = F.interpolate(t, size=(size, size), mode="bilinear", align_corners=False)[0, 0]
+        lo, hi = float(t.min()), float(t.max())
+        out_maps[name] = ((t - lo) / (hi - lo + 1e-8)).cpu().numpy()
+    return out_maps
+
+
+def per_image_metrics(sal: np.ndarray, union: np.ndarray, tol_px: int = 0) -> dict | None:
     m = (union >= 0.5)
     if m.sum() == 0 or m.all():
         return None
@@ -143,6 +185,7 @@ def per_image_metrics(sal: np.ndarray, union: np.ndarray) -> dict | None:
         "energy_pointing_game": e,
         "concentration_ratio": float(e / area_b) if area_b > 0 else float("nan"),
         "pointing_game": float(pointing_game(sal, union)),
+        "pointing_game_tol": pointing_game_tolerant(sal, union, tol_px),
     }
 
 
@@ -257,7 +300,12 @@ def main() -> None:
     print(f"[setup] device={device}  ckpt epoch={ck.get('epoch')} stage={ck.get('stage')}")
 
     cam = GradCAM(model)
-    rows, cf_deltas = [], []
+    by_method = {m: [] for m in METHODS}
+    rows = by_method["gradcam"]          # the original Grad-CAM rows, unchanged downstream
+    cf_deltas = []
+    # 15 px at the global input resolution, rescaled to the mask grid
+    _g = lambda sec, k, d: (sec.get(k, d) if isinstance(sec, dict) else getattr(sec, k, d))
+    tol_px = max(1, int(round(15 * _g(cfg.moe, "mask_size", 112) / float(_g(cfg.preproc, "global_size", 512)))))
     t0 = time.time()
 
     if args.ref_masks == "idrid_ddr":
@@ -278,14 +326,15 @@ def main() -> None:
             sample = build_idrid_ddr_union_sample(rec, cfg, device, cfg.moe.mask_size)
             if sample is None:
                 continue
-            b1, union = sample
+            b1, union, chans = sample
             if union is None or union.max() < 0.5:
                 continue
-            sal = cam(model_inputs(b1), out_size=union.shape[-1])[0, 0].detach().cpu().numpy()
-            mm = per_image_metrics(sal, union)
-            if mm:
-                rows.append({"source": rec.source.lower(), "role": role,
-                             "image": rec.image.stem, **mm})
+            maps = explanation_maps(model, cam, model_inputs(b1), union.shape[-1], chans)
+            for meth, sal in maps.items():
+                mm = per_image_metrics(sal, union, tol_px)
+                if mm:
+                    by_method[meth].append({"source": rec.source.lower(), "role": role,
+                                            "image": rec.image.stem, **mm})
 
             if args.counterfactual:
                 with torch.no_grad():
@@ -319,10 +368,11 @@ def main() -> None:
             les = np.asarray(ds.lesions[r]).astype(np.float32) / 255.0
             union = les.max(0)
             b1 = batch_from_rows(ds, [j], device)
-            sal = cam(model_inputs(b1), out_size=union.shape[-1])[0, 0].detach().cpu().numpy()
-            mm = per_image_metrics(sal, union)
-            if mm:
-                rows.append(mm)
+            maps = explanation_maps(model, cam, model_inputs(b1), union.shape[-1], None)
+            for meth, sal in maps.items():
+                mm = per_image_metrics(sal, union, tol_px)
+                if mm:
+                    by_method[meth].append(mm)
 
             if args.counterfactual and union.max() >= 0.5:
                 with torch.no_grad():
@@ -398,6 +448,16 @@ def main() -> None:
             }
         ),
         "metrics": summ,
+        "metrics_note": "'metrics' is Grad-CAM (the original method). 'metrics_by_method' "
+                        "adds the A3 lesion-evidence maps (112x112) and the A9 attention "
+                        "attribution on the same images. pointing_game_tol uses the "
+                        f"standard 15 px tolerance ({tol_px} px on the mask grid).",
+        "metrics_by_method": {
+            m: {"metrics": summarise(r) if r else None,
+                "metrics_by_source": ({src: summarise([x for x in r if x.get("source") == src])
+                                       for src in sorted({x["source"] for x in r if "source" in x})}
+                                      or None) if r else None}
+            for m, r in by_method.items()},
         "metrics_by_source": by_source or None,
         "metrics_external": summarise(ext) if ext else None,
         "metrics_held_out": summarise(held) if held else None,
@@ -433,6 +493,15 @@ def main() -> None:
             print("%-28s " % k + " ".join("%14.4f" % by_source[s]["metrics"][k]["mean"]
                                           for s in cols))
         print("%-28s " % "n" + " ".join("%14d" % by_source[s]["n_images_scored"] for s in cols))
+    print("\nmean by explanation method " + " ".join("%16s" % m for m in METHODS))
+    for k in ("attribution_auroc", "auprc_lift", "concentration_ratio", "energy_pointing_game",
+              "dice_normalised", "pointing_game", "pointing_game_tol"):
+        vals = []
+        for m in METHODS:
+            r = by_method[m]
+            v = np.array([x[k] for x in r], float) if r else np.array([np.nan])
+            vals.append(np.nanmean(v))
+        print("%-27s " % k + " ".join("%16.4f" % v for v in vals))
     if cf_deltas:
         print("%-28s %8.4f %8.4f" % ("counterfactual delta P",
                                      float(np.mean(cf_deltas)),

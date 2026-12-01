@@ -81,10 +81,19 @@ def differentiable_attribution(attn_g2l: torch.Tensor, grid: int,
     tokens followed by one token per lesion crop.  Only the leading grid tokens
     can be laid back out spatially, so `n_spatial` selects them; the crop
     tokens have no image position and would otherwise corrupt the reshape.
+
+    The attention is a softmax over the lesion keys, so summing it over that
+    axis gives exactly 1 for every patch: a constant map that `_minmax` then
+    blows float rounding up into noise. Instead each lesion key's attention is
+    renormalised over the spatial patches (where does this lesion token's
+    evidence land?) and each patch takes its strongest share over the keys.
+    (Summing those shares instead is dominated by the many keys a patch does
+    NOT focus on, which inverts the map.)
     """
-    a = attn_g2l.mean(1).sum(-1)                       # (B, N_global)
+    a = attn_g2l.mean(1)                               # (B, N_global, N_lesion)
     if n_spatial is not None:
         a = a[:, :n_spatial]
+    a = (a / a.sum(1, keepdim=True).clamp_min(1e-6)).amax(-1)  # (B, N_spatial)
     B, N = a.shape
     a = a.view(B, 1, grid, grid)
     a = F.interpolate(a, size=(out_size, out_size), mode="bilinear",
@@ -120,16 +129,23 @@ class GradCAM:
         self.model = model
         self.acts = None
         self.grads = None
+        self._acts, self._grads = [], []
         blocks = model.backbone.vit.blocks
         self.block = target_block if target_block is not None else blocks[-1]
         self._h1 = self.block.register_forward_hook(self._save_act)
         self._h2 = self.block.register_full_backward_hook(self._save_grad)
 
+    # The backbone runs the ViT twice per forward: the global view first, then
+    # the lesion crops. Keeping only the LAST hook call paired the crops'
+    # activations with the global view's gradients (backward runs in reverse),
+    # so the "saliency" was crop 0's map stretched over the whole fundus.
+    # Record every call and take the global pass explicitly: the first
+    # forward call and the last backward call.
     def _save_act(self, _m, _i, o):
-        self.acts = o if isinstance(o, torch.Tensor) else o[0]
+        self._acts.append(o if isinstance(o, torch.Tensor) else o[0])
 
     def _save_grad(self, _m, _gi, go):
-        self.grads = go[0]
+        self._grads.append(go[0])
 
     def remove(self):
         self._h1.remove(); self._h2.remove()
@@ -137,11 +153,14 @@ class GradCAM:
     def __call__(self, batch: dict, out_size: int = 224) -> torch.Tensor:
         """Returns (B,1,out,out) saliency for the model's expected DR grade."""
         self.model.zero_grad(set_to_none=True)
+        self._acts, self._grads = [], []
         out = self.model(batch)
         score = out["ordinal"].expected_grade.sum()
         score.backward(retain_graph=False)
 
-        acts, grads = self.acts, self.grads
+        acts, grads = self._acts[0], self._grads[-1]          # the global pass
+        assert acts.shape == grads.shape, (acts.shape, grads.shape)
+        self.acts, self.grads = acts, grads
         npx = getattr(self.model.backbone.vit, "num_prefix_tokens", 1)
         a, g = acts[:, npx:], grads[:, npx:]
         weights = g.mean(1, keepdim=True)                     # channel importance
