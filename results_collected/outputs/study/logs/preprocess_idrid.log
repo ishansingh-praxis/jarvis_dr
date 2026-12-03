@@ -1,0 +1,54 @@
+[manifest] scanning data/raw/lesion/idrid/B. Disease Grading
+[idrid] 516 graded images, 0 labelled images with no file
+[manifest] 516 labelled images, 516 patients
+[manifest] grade distribution:
+           grade 0:    168  (32.56%)
+           grade 1:     25  ( 4.84%)
+           grade 2:    168  (32.56%)
+           grade 3:     93  (18.02%)
+           grade 4:     62  (12.02%)
+[split] held-out cohort: all images assigned to 'test'
+[split] test=516
+[split] verified: no patient appears in two splits
+[A1 calib] reusing references from data/cache/quality_reference.json
+[A1 calib] lesion CNR floor=8.90 ref=32.27 | blur_ref=653 | n=400
+[A1 calib] domain reference: rg_ratio=1.498, rg_sd=0.303, fill=0.812, fill_sd=0.053, sat=0.514, sat_sd=0.186
+[cache] 516 images at 1024px needs ~1.7 GB; 56.4 GB free
+[preproc] 516/516 images left to process
+[preproc] 1/516  0.0 img/s (this run)  eta 682.5 min
+[preproc] 501/516  1.5 img/s (this run)  eta 0.2 min
+[preproc] completed 516/516 total (516 processed this run in 5.7 min)
+
+[A1 gate] routing decisions across the real dataset:
+          enhance :    425 (82.36%)
+          accept  :     89 (17.25%)
+          retake  :      2 ( 0.39%)
+[A1 gate] mean Q* = 0.545 (legacy single-axis Q = 0.687)
+[A1 gate] mean of each Q* axis:
+          q_quality       : 0.757
+          q_domain        : 0.144
+          q_lesion        : 0.346
+          q_blur          : 0.473
+          q_illumination  : 0.812
+[A1 gate] mean lesion-visibility Q_lesion by DR grade (should rise with severity if the axis is meaningful):
+grade
+0    0.2968
+1    0.3453
+2    0.3812
+3    0.3747
+4    0.3451
+[A1 gate] 3 camera/domain fingerprints; top:
+          wide-neutral-cropped    :    276
+          wide-warm-cropped       :    232
+          wide-cool-cropped       :      8
+
+[priors] mean lesion burden by DR grade (weak morphological labels):
+       burden_MA  burden_HE  burden_EX_H  burden_EX_S  burden_NV  burden_ME
+grade                                                                      
+0        0.00056    0.00202      0.00051      0.00090    0.00063    0.00113
+1        0.00049    0.00205      0.00046      0.00085    0.00052    0.00110
+2        0.00055    0.00186      0.00056      0.00102    0.00088    0.00107
+3        0.00059    0.00178      0.00060      0.00118    0.00100    0.00108
+4        0.00061    0.00189      0.00057      0.00115    0.00102    0.00121
+
+[cache] written to data/cache_idrid

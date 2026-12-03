@@ -1,0 +1,61 @@
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[setup] outputs/study/seed7/best.pt (epoch 30, s3_unfreeze) on cuda, amp=True
+[val] view 'tta': 5267 images, z dim 384, 694s
+[saved] outputs/study/seed7/embeddings/embeddings_val.npz
+[test] view 'tta': 5266 images, z dim 384, 589s
+[saved] outputs/study/seed7/embeddings/embeddings_test.npz
+[train] view 'tta': 24575 images, z dim 384, 2145s
+[train] view 'aug': 24575 images, z dim 384, 3198s
+[saved] outputs/study/seed7/embeddings/embeddings_train.npz
+/home/retfound-laft-xai-dr/scripts/37_fellow_eye_head.py:141: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  hist.append({"epoch": ep + 1, "train_loss": float(loss), "val_balanced": sc,
+  ep   1  loss 0.1766  val balanced 0.6544  QWK 0.7373
+  ep   2  loss 0.2087  val balanced 0.6653  QWK 0.7522
+  ep   3  loss 0.2229  val balanced 0.6563  QWK 0.7465
+  ep   4  loss 0.2122  val balanced 0.6631  QWK 0.7498
+  ep   5  loss 0.2165  val balanced 0.6573  QWK 0.7416
+  ep   6  loss 0.1900  val balanced 0.6528  QWK 0.7346
+  ep   7  loss 0.1836  val balanced 0.6600  QWK 0.7432
+  ep   8  loss 0.1868  val balanced 0.6652  QWK 0.7506
+  ep   9  loss 0.1931  val balanced 0.6543  QWK 0.7416
+  ep  10  loss 0.2143  val balanced 0.6654  QWK 0.7492
+  ep  11  loss 0.2326  val balanced 0.6562  QWK 0.7426
+  ep  12  loss 0.1749  val balanced 0.6614  QWK 0.7469
+  ep  13  loss 0.2076  val balanced 0.6588  QWK 0.7456
+  ep  14  loss 0.1885  val balanced 0.6657  QWK 0.7513
+  ep  15  loss 0.2012  val balanced 0.6672  QWK 0.7512
+  ep  16  loss 0.2446  val balanced 0.6492  QWK 0.7283
+  ep  17  loss 0.1866  val balanced 0.6542  QWK 0.7378
+  ep  18  loss 0.2080  val balanced 0.6653  QWK 0.7508
+  ep  19  loss 0.1996  val balanced 0.6573  QWK 0.7407
+  ep  20  loss 0.1909  val balanced 0.6557  QWK 0.7424
+  ep  21  loss 0.1785  val balanced 0.6594  QWK 0.7471
+  ep  22  loss 0.1786  val balanced 0.6656  QWK 0.7481
+  ep  23  loss 0.1874  val balanced 0.6604  QWK 0.7473
+  ep  24  loss 0.1706  val balanced 0.6594  QWK 0.7406
+{
+ "best_epoch": 15,
+ "val_balanced": 0.6671895491522534,
+ "test": {
+  "fellow_head": {
+   "qwk": 0.7313257520509162,
+   "macro_f1": 0.5221605824363397,
+   "balanced": 0.6476596842050856,
+   "accuracy": 0.7679453095328522
+  },
+  "single_eye_same_embeddings": {
+   "qwk": 0.7000985255987473,
+   "macro_f1": 0.5104420679900606,
+   "balanced": 0.6242359425552726,
+   "accuracy": 0.7586403342195215
+  }
+ }
+}
+[decoder] test model_decoder              QWK 0.7313 acc 0.7679 F1 0.5222 recall [0.91, 0.12, 0.43, 0.62, 0.58]
+[decoder] test balanced_thresholds        QWK 0.7460 acc 0.7510 F1 0.5017 recall [0.91, 0.14, 0.3, 0.67, 0.62]
+[decoder] test balanced_fellow_eye        QWK 0.7360 acc 0.7419 F1 0.5178 recall [0.87, 0.23, 0.41, 0.47, 0.54]
+[decoder] test qwk_only_thresholds        QWK 0.7465 acc 0.7427 F1 0.4642 recall [0.91, 0.15, 0.25, 0.51, 0.7]
+[decoder] test qwk_only_fellow_eye        QWK 0.7469 acc 0.7391 F1 0.4567 recall [0.9, 0.17, 0.25, 0.49, 0.68]
+[saved] outputs/study/seed7/fellow_head/decoder_on_fellowhead.json

@@ -1,0 +1,75 @@
+[02:59:22] ==============================================================================
+[02:59:22] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[02:59:24] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[02:59:24] disk: 105 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[02:59:25] preflight OK
+[02:59:25] == selftest: already done (15.5s) - skipping
+[02:59:25] == download_eyepacs: already done (1.5s) - skipping
+[02:59:25] == download_retfound: already done (0.0s) - skipping
+[02:59:25] == download_lesions: already done (1.7s) - skipping
+[02:59:25] == download_fdr26: already done (145.5s) - skipping
+[02:59:25] == preprocess: already done (2389.6s) - skipping
+[02:59:25] == preprocess_external: already done (374.3s) - skipping
+[02:59:25] == lesion_pretrain: already done (687.1s) - skipping
+[02:59:25] == train_seed1337: staged training, seed 1337 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[train_seed1337] [setup] device = cuda  threads = 28
+[train_seed1337] [data] train=24575  val=5000
+[train_seed1337] [data] cache 1024px -> global 512px + 8 local crops of 320px fed at 288px
+[train_seed1337] [data] train grade counts = [18045, 1701, 3719, 619, 491]
+[train_seed1337] /home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+[train_seed1337]   self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[train_seed1337] [A4] backbone: vit_large_patch16_224
+[train_seed1337] [A4] RETFound weights loaded from /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin (matched 294, missing 0, unexpected 0, backbone coverage 100.0%)
+[train_seed1337] [A4] gradient checkpointing ON for the backbone blocks
+[train_seed1337] [A3] lesion encoder transferred from /home/retfound-laft-xai-dr/outputs/study/lesion_pretrain/lesion_encoder.pt (124 tensors; missing 0, unexpected 0; pretrained on {'ddr': {'images': 757, 'masks_per_channel': {'MA': 757, 'HE': 757, 'EX_H': 757, 'EX_S': 757}}}, val Dice 0.0501)
+[train_seed1337] [A4] calibrating GLA-LoRA importance on 4 images at 512px (device cuda)
+[train_seed1337] [A4] GLA-LoRA importance S_l:  [0.8149, 0.4335, 0.3751, 0.393, 0.4249, 0.4156, 0.4626, 0.4412, 0.4362, 0.4648, 0.499, 0.4854, 0.5389, 0.4924, 0.4852, 0.4782, 0.5719, 0.4531, 0.3858, 0.373, 0.4204, 0.3763, 0.3402, 0.0581]
+[train_seed1337] [A4]   gradient  G_l:          [1.0, 0.1708, 0.1977, 0.157, 0.2191, 0.1906, 0.1488, 0.0967, 0.1535, 0.1628, 0.1424, 0.1592, 0.0977, 0.0742, 0.0383, 0.0377, 0.0522, 0.0502, 0.0322, 0.0205, 0.0127, 0.0099, 0.0041, 0.0]
+[train_seed1337] [A4]   lesion    L_l:          [0.5887, 0.7673, 0.6798, 0.6726, 0.6951, 0.6748, 0.7553, 0.7987, 0.826, 0.7687, 0.8471, 0.8691, 0.9751, 1.0, 0.9822, 0.9982, 0.9493, 0.8669, 0.7716, 0.7282, 0.7335, 0.6787, 0.6614, 0.0]
+[train_seed1337] [A4]   attention A_l:          [1.0, 0.1424, 0.0, 0.1769, 0.1769, 0.2261, 0.3529, 0.2399, 0.054, 0.3098, 0.3396, 0.1928, 0.3297, 0.0818, 0.1491, 0.0791, 0.6322, 0.2272, 0.1363, 0.1908, 0.4296, 0.337, 0.2054, 0.2906]
+[train_seed1337] [A4] allocated ranks:          [13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]
+[train_seed1337] [A4] 0 blocks pinned to r_max; 1,210,368 LoRA parameters
+[train_seed1337] [A6] CORAL ladder re-initialised from the training class prior (Objective 1 fix)
+[train_seed1337] [A6]   b_k before (uniform init): [0.0, -0.9740999937057495, -1.948199987411499, -2.9221999645233154]
+[train_seed1337] [A6]   b_k after  (prior-matched): [-1.0164999961853027, -1.4083000421524048, -3.051100015640259, -3.892899990081787]
+[train_seed1337] [A6] ordinal ladder trains at head_lr * 10 (1.0 reproduces the old, effectively-frozen behaviour)
+[train_seed1337] 
+[train_seed1337] ======================================================================
+[train_seed1337] [stage 1/5] s1_frozen | 5 epochs
+[train_seed1337]   A2 ALPP frozen (avoids a full-depth backward)
+[train_seed1337]   unfrozen blocks 0/24, LoRA off
+[train_seed1337]   LRs: head 1.0e-04 | ladder 1.0e-03 | lora 0.0e+00 | backbone 0.0e+00
+[train_seed1337]   trainable 14,220,571 / 319,637,363 (4.449%)
+[train_seed1337] ======================================================================
+[train_seed1337] [amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[train_seed1337]   s1e1 step 0/375 loss=28.0957 (ord 0.665 hier 1.159 bnd 1.554 con 3.518 les 82.622 pa 2.200 xai 0.000@0.000) 3.46 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 25/375 loss=28.6261 (ord 0.483 hier 0.950 bnd 1.151 con 3.565 les 85.927 pa 2.018 xai 0.000@0.000) 16.85 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 50/375 loss=28.1057 (ord 0.440 hier 0.908 bnd 1.054 con 3.479 les 84.835 pa 1.546 xai 0.000@0.000) 18.42 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 75/375 loss=27.2810 (ord 0.424 hier 0.884 bnd 0.998 con 3.440 les 82.510 pa 1.140 xai 0.000@0.000) 19.08 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 100/375 loss=26.5199 (ord 0.425 hier 0.862 bnd 0.975 con 3.424 les 80.167 pa 0.904 xai 0.000@0.000) 19.30 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 125/375 loss=25.6830 (ord 0.424 hier 0.844 bnd 0.966 con 3.412 les 77.513 pa 0.752 xai 0.000@0.000) 19.54 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 150/375 loss=24.8767 (ord 0.417 hier 0.843 bnd 0.955 con 3.400 les 74.927 pa 0.642 xai 0.000@0.000) 19.68 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 175/375 loss=24.1253 (ord 0.412 hier 0.838 bnd 0.939 con 3.386 les 72.520 pa 0.559 xai 0.000@0.000) 19.81 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 200/375 loss=23.4123 (ord 0.414 hier 0.849 bnd 0.936 con 3.382 les 70.162 pa 0.496 xai 0.000@0.000) 19.91 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 225/375 loss=22.7364 (ord 0.413 hier 0.848 bnd 0.934 con 3.370 les 67.963 pa 0.446 xai 0.000@0.000) 19.93 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 250/375 loss=22.0813 (ord 0.411 hier 0.842 bnd 0.929 con 3.368 les 65.837 pa 0.404 xai 0.000@0.000) 19.98 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 275/375 loss=21.4906 (ord 0.411 hier 0.834 bnd 0.930 con 3.370 les 63.904 pa 0.370 xai 0.000@0.000) 20.04 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 300/375 loss=20.9066 (ord 0.408 hier 0.827 bnd 0.923 con 3.366 les 62.013 pa 0.341 xai 0.000@0.000) 20.09 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 325/375 loss=20.3595 (ord 0.405 hier 0.822 bnd 0.913 con 3.360 les 60.249 pa 0.317 xai 0.000@0.000) 20.09 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s1e1 step 350/375 loss=19.8479 (ord 0.408 hier 0.822 bnd 0.921 con 3.359 les 58.534 pa 0.296 xai 0.000@0.000) 20.09 img/s
+[train_seed1337]            [checkpoint] stage 1 epoch 1 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.613, 0.1, 0.2, 0.049, 0.038] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]

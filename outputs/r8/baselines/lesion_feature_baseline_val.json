@@ -1,0 +1,64 @@
+{
+ "features": [
+  "MA_burden",
+  "MA_peak",
+  "MA_area",
+  "MA_blobs",
+  "HE_burden",
+  "HE_peak",
+  "HE_area",
+  "HE_blobs",
+  "EX_H_burden",
+  "EX_H_peak",
+  "EX_H_area",
+  "EX_H_blobs",
+  "EX_S_burden",
+  "EX_S_peak",
+  "EX_S_area",
+  "EX_S_blobs",
+  "q_quality",
+  "q_domain",
+  "q_lesion",
+  "q_blur",
+  "q_illumination",
+  "q_gradability",
+  "detail_energy"
+ ],
+ "cutoffs_fitted_on": "train out-of-fold",
+ "cutoffs": [
+  0.825,
+  1.575,
+  2.613,
+  3.094
+ ],
+ "train_oof": {
+  "balanced": 0.5718844787535409,
+  "qwk": 0.6677003009972856,
+  "f1": 0.4281607453879239,
+  "acc": 0.7129603255340794,
+  "recall": [
+   0.831,
+   0.323,
+   0.435,
+   0.454,
+   0.143
+  ],
+  "auc_referable": 0.8985919898805114,
+  "auc_g1_vs_g0": 0.701726870360841
+ },
+ "val": {
+  "balanced": 0.5737732043732906,
+  "qwk": 0.6671833138251718,
+  "f1": 0.43365804019546894,
+  "acc": 0.7188152648566546,
+  "recall": [
+   0.835,
+   0.355,
+   0.433,
+   0.461,
+   0.144
+  ],
+  "auc_referable": 0.8986924979069987,
+  "auc_g1_vs_g0": 0.6992491708882028
+ }
+}

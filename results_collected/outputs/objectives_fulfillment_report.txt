@@ -1,0 +1,452 @@
+==============================================================================
+Research objectives - status report
+Study run (run_all.py: seeds 1337 / 2024 / 7, final recipe R7 = seed 7) completed 3 Dec 2026, 1:35 PM IST; R8 methodology in progress. Generated 3 Dec, 2:37 PM IST. Every number below is read from the pipeline's own output files. Primary metric: balanced = 0.6 QWK + 0.4 macro-F1, always shown with per-grade recall.
+==============================================================================
+
+
+EXECUTIVE SUMMARY
+-----------------
+  * 1337 old - test balanced: 0.619  (QWK 0.691 | G1 rec 0.24)
+  * 2024 new - test balanced: 0.632  (QWK 0.712 | G1 rec 0.11)
+  * 7 (R7) - test balanced: 0.624  (QWK 0.700 | G1 rec 0.13)
+  * 3-seed ensemble: 0.639  (QWK 0.716)
+
+  - All three seeds finished: 1337 (old recipe, 48 epochs, best epoch 41), 2024 (new recipe, 45
+    epochs, best epoch 35) and 7 = R7 (final recipe, 45 epochs, best epoch 30). Seed 2024's extra
+    epochs 44-45 did not change its selected checkpoint.
+  - R7 did NOT beat seed 2024: on the EyePACS test set R7 is 0.012 lower on QWK (significant) and
+    0.008 lower on balanced (not significant). R7 wins only on FDR26 and on grade-3 recall.
+  - Both newer recipes trade sensitivity for specificity versus 1337: G0 recall 0.80 -> 0.90-0.91
+    and calibration ECE 0.09 -> 0.03, but G1 recall 0.24 -> 0.11-0.13 and G2 recall 0.51 ->
+    0.40-0.44.
+  - Referable-DR AUC is 0.89-0.90 internally and 0.90-0.97 on Messidor-2 / IDRiD; sight-threatening
+    AUC 0.95-0.98. The 3-seed ensemble has the best internal test balanced score (0.639).
+  - The matched-budget baseline comparison favours the proposed model over every trained CNN/ViT
+    (QWK +0.09 to +0.18, Holm p = 0.021); five transformer baselines collapsed to QWK 0 and are
+    under investigation, so they are not valid comparisons.
+  - Stage-5 corrections on a copy of seed 7 raised G1 recall to 0.25-0.26 but lowered balanced 0.624
+    -> 0.588-0.602 on test; R7 stays the reference.
+  - R8 (new self-contained methodology addressing 17 measured problems) is running: data, segmenter,
+    label-noise and all pre-run tests are done; the preprocessing screen is training now.
+
+OBJECTIVE SCORECARD
+-------------------
+  [PARTIAL] Objective 1 - Class imbalance: Ordinal CORAL head + class-balanced focal + hierarchical
+      + boundary losses, sampling power and label-noise weights. Severe/PDR recall 0.49-0.60 and QWK
+      0.69-0.71 on test, but grade 1 (mild) recall stays 0.11-0.24 in every recipe; G0-G1 is a
+      trade-off curve, not solved.
+  [PARTIAL] Objective 2 - Image quality & lesion visibility: A1 quality gate + A2 enhancement on all
+      35,108 images, lesion pre-training, corruption robustness 0.74-0.79 accuracy (96% of clean).
+      Grade shifts across sites remain (FDR26 -0.9, IDRiD +0.3-0.4, Messidor-2 ~0). R8 replaces this
+      with RMLN preprocessing and a DDR lesion segmenter.
+  [MET] Objective 3 - Hybrid features & efficient fine-tuning: RETFound ViT-L + GLA-LoRA + lesion-
+      expert crops + pathology-anatomy fusion. Beats every valid trained baseline on a matched
+      budget (QWK 0.741 vs 0.651 best CNN) and removing the local crop pathway costs 0.098 QWK. Five
+      collapsed baselines still need fixing.
+  [PARTIAL] Objective 4 - Explainability, trust, deployment: Calibrated (ECE 0.024-0.053), decision
+      gate (6-8% to human review), STDR screening NPV 0.99 at 93% cleared, 178 ms/image. Lesion
+      attribution vs expert masks is weak (Dice 0.02-0.03, pointing 0.02-0.05; attribution AUROC
+      0.77 for R7). R8 adds high-resolution crop attribution and expert-mask validation.
+
+1. HOW THE STUDY WAS RUN - RUN_ALL.PY
+-------------------------------------
+One orchestrator (run_all.py) runs every step in order, records status/time in
+outputs/study/steps.csv, logs each step to outputs/study/logs/<step>.log, resumes from mid-epoch
+checkpoints after a crash, and skips finished steps. The final launch command
+(outputs/study/tools/run_all_cmdline.txt):
+
+python run_all.py --seeds 7,2024,1337 --limit 35108 --grad-checkpoint --stage-epochs 5,12,14,14,0
+--force paper_tables,parameters,report --train-extra "--sampling-power -0.25 --class-weight-power 0
+--select-weights qwk=0.6,macro_f1=0.4 --noise-weights outputs/study/noise_weights_g1soft.csv --drop-
+path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass"
+
+Seeds 1337 and 2024 were trained earlier with their own recipes (finished checkpoints are re-used,
+never retrained); seed 7 is the primary seed for screening, XAI, final statistics and the report.
+
+
+## Pipeline steps in order
+  | Step | Phase | What it does | Time | Started | Status |
+  | selftest | Setup | unit self-tests of every module | 16 s | 30 Nov, 3:52 PM IST | done |
+  | download_eyepacs | Data download | EyePACS 35,108 images (Kaggle) | 2 s | 30 Nov, 5:29 PM IST | done |
+  | download_retfound | Data download | RETFound MAE ViT-L weights | 0 s | 30 Nov, 5:29 PM IST | done |
+  | download_lesions | Data download | IDRiD/DDR lesion masks | 2 s | 30 Nov, 5:29 PM IST | done |
+  | download_fdr26 | Data download | FDR26 external cohort | 2 min | 30 Nov, 7:21 PM IST | done |
+  | preprocess | Preprocessing | quality gate A1 + enhancement A2, 1024 px cache | 40 min | 30 Nov, 5:52 PM IST | done |
+  | preprocess_external | Preprocessing | same preprocessing for externals | 6 min | 30 Nov, 7:24 PM IST | done |
+  | lesion_pretrain | Lesion pre-training | lesion encoder on expert masks | 11 min | 30 Nov, 6:32 PM IST | done |
+  | train_seed1337 | Training | train seed1337 | 4.3 h | 1 Dec, 1:59 AM IST | done |
+  | eval_val_seed1337 | Evaluation | evaluate val seed 1337 | 6 min | 1 Dec, 6:19 AM IST | done |
+  | eval_test_seed1337 | Evaluation | evaluate test seed 1337 | 15 min | 1 Dec, 9:01 AM IST | done |
+  | eval_external_seed1337 | Evaluation | evaluate external seed 1337 | 4 min | 1 Dec, 6:43 AM IST | done |
+  | label_noise | Label noise | flag suspect labels (noise weights) | 1 s | 1 Dec, 9:01 AM IST | done |
+  | train_seed2024 | Training | train seed2024 | 13.0 h | 1 Dec, 9:16 AM IST | done |
+  | eval_val_seed2024 | Evaluation | evaluate val seed 2024 | 7 min | 1 Dec, 10:14 PM IST | done |
+  | eval_test_seed2024 | Evaluation | evaluate test seed 2024 | 15 min | 1 Dec, 10:20 PM IST | done |
+  | eval_external_seed2024 | Evaluation | evaluate external seed 2024 | 4 min | 1 Dec, 10:36 PM IST | done |
+  | train_seed7 | Training | train seed7 | 10.3 h | 1 Dec, 10:40 PM IST | done |
+  | eval_val_seed7 | Evaluation | evaluate val seed 7 | 8 min | 2 Dec, 8:57 AM IST | done |
+  | eval_test_seed7 | Evaluation | evaluate test seed 7 | 15 min | 2 Dec, 9:04 AM IST | done |
+  | eval_external_seed7 | Evaluation | evaluate external seed 7 | 4 min | 2 Dec, 9:19 AM IST | done |
+  | screening | Screening | referable / STDR screening thresholds | 1.3 h | 2 Dec, 9:24 AM IST | done |
+  | xai_expert_masks | XAI vs expert masks | attribution vs expert lesion masks | 15 min | 2 Dec, 6:31 PM IST | done |
+  | train_predictions | Analysis | train-set predictions for analysis | 56 min | 2 Dec, 6:46 PM IST | done |
+  | comparison | Baselines comparison | 18 baselines + ablations, matched 6-epoch budget | 2 min | 3 Dec, 1:26 PM IST | done |
+  | ensemble_val | Ensemble | ensemble val | 2 s | 3 Dec, 1:29 PM IST | done |
+  | ensemble_test | Ensemble | ensemble test | 2 s | 3 Dec, 1:29 PM IST | done |
+  | ensemble_external | Ensemble | ensemble external | 2 s | 3 Dec, 1:29 PM IST | done |
+  | final_ensemble | Final statistics | 3-seed ensemble decoders + CIs | 37 s | 3 Dec, 1:29 PM IST | done |
+  | fellow_eye_decoder | Fellow-eye decoder | both-eye decoder | 3 min | 3 Dec, 1:30 PM IST | done |
+  | matched_stats | Final statistics | paired stats vs baselines (Holm) | 83 s | 3 Dec, 1:34 PM IST | done |
+  | final_stats | Final statistics | final statistics | 38 s | 3 Dec, 1:30 PM IST | done |
+  | paper_tables | Report / tables | paper tables | 1 s | 3 Dec, 1:35 PM IST | done |
+  | parameters | Report / tables | 38-parameter registry | 4 s | 3 Dec, 1:35 PM IST | done |
+  | report | Report / tables | run_report.pdf | 4 s | 3 Dec, 1:35 PM IST | done |
+
+
+## The three recipes
+Shared by all: RETFound ViT-L backbone, GLA-LoRA, lesion-expert crops, fusion, CORAL ordinal head,
+stages S1 frozen (5) / S2 LoRA (12) / S3 top third (14) / S4 full (14), 6,000 sampled images per
+epoch, frozen patient split (train 24,575 / val 5,267 / test 5,266 images), TTA at test.
+
+  | Setting | Seed 1337 (old recipe) | Seed 2024 (new recipe) | Seed 7 = R7 (final recipe, primary) |
+  | Checkpoint selection | 0.5 QWK + 0.3 macro-F1 + 0.2 min recall | 0.6 QWK + 0.4 macro-F1 (balanced) | 0.6 QWK + 0.4 macro-F1 (balanced) |
+  | Class sampling power | -0.5 (strong re-balancing) | -0.25 | -0.25 |
+  | Class-weight power | -0.25 | 0 (none) | 0 (none) |
+  | Label-noise weights | none | flagged images x0.3 | g1-soft: flagged grade-1 x0.6, others x0.3 |
+  | Stage 5 | cRT head re-balance (3 epochs) | none | none (stage-5 corrections run separately on a copy) |
+  | Drop-path / layer decay | off / off | off / off | 0.2 on trained blocks / 0.65, top backbone LR 2e-5 |
+  | XAI loss | Dice version (attribution + Grad-CAM bugs, metrics re-measured after fix) | Dice version (non-functional) | mass (attribution-mass inside lesions) |
+  | Epochs | 48 (5/12/14/14 + 3 cRT) | 45 (5/12/14/14) | 45 (5/12/14/14) |
+
+
+2. INTERNAL RESULTS - SEED BY SEED
+----------------------------------
+
+## Validation (5,267 images, 2,634 patients)
+  | Metric | 1337 old | 2024 new | 7 (R7) |
+  | Balanced | 0.614 [0.590-0.635] | 0.638 [0.613-0.660] | 0.634 [0.610-0.655] |
+  | QWK | 0.681 [0.654-0.708] | 0.725 [0.698-0.750] | 0.723 [0.695-0.749] |
+  | Macro-F1 | 0.512 [0.485-0.536] | 0.507 [0.477-0.532] | 0.500 [0.471-0.525] |
+  | Accuracy | 0.702 [0.688-0.716] | 0.776 [0.762-0.789] | 0.766 [0.752-0.780] |
+  | Ref. AUC | 0.899 [0.885-0.913] | 0.907 [0.894-0.920] | 0.906 [0.891-0.918] |
+  | Rec G0 | 0.786 [0.771-0.799] | 0.911 [0.901-0.921] | 0.911 [0.901-0.921] |
+  | Rec G1 | 0.268 [0.222-0.312] | 0.136 [0.104-0.172] | 0.122 [0.090-0.158] |
+  | Rec G2 | 0.544 [0.508-0.580] | 0.507 [0.470-0.544] | 0.432 [0.395-0.469] |
+  | Rec G3 | 0.523 [0.432-0.618] | 0.398 [0.302-0.489] | 0.500 [0.401-0.593] |
+  | Rec G4 | 0.558 [0.458-0.652] | 0.519 [0.406-0.626] | 0.510 [0.402-0.622] |
+
+
+## Test (5,266 images, 2,634 patients) - the headline split
+  | Metric | 1337 old | 2024 new | 7 (R7) |
+  | Balanced | 0.619 [0.594-0.641] | 0.632 [0.607-0.655] | 0.624 [0.599-0.647] |
+  | QWK | 0.691 [0.665-0.717] | 0.712 [0.683-0.738] | 0.700 [0.672-0.728] |
+  | Macro-F1 | 0.509 [0.480-0.534] | 0.513 [0.480-0.539] | 0.510 [0.479-0.538] |
+  | Accuracy | 0.706 [0.692-0.720] | 0.770 [0.757-0.783] | 0.759 [0.745-0.771] |
+  | Ref. AUC | 0.893 [0.879-0.906] | 0.899 [0.886-0.911] | 0.894 [0.880-0.906] |
+  | Rec G0 | 0.801 [0.786-0.816] | 0.914 [0.905-0.925] | 0.904 [0.893-0.914] |
+  | Rec G1 | 0.239 [0.193-0.288] | 0.111 [0.080-0.146] | 0.130 [0.096-0.166] |
+  | Rec G2 | 0.505 [0.470-0.538] | 0.439 [0.402-0.475] | 0.395 [0.360-0.430] |
+  | Rec G3 | 0.488 [0.392-0.582] | 0.528 [0.427-0.633] | 0.576 [0.478-0.672] |
+  | Rec G4 | 0.602 [0.490-0.705] | 0.549 [0.437-0.657] | 0.549 [0.435-0.659] |
+
+Cell colours compare the three seeds on each row: green = best, red = worst.
+
+
+## Per-grade recall on the test set
+  | Grade | Support | 1337 old P / R / F1 | 2024 new P / R / F1 | 7 (R7) P / R / F1 |
+  | G0 No DR | 3878 | 0.893 / 0.801 / 0.845 | 0.866 / 0.914 / 0.889 | 0.862 / 0.904 / 0.883 |
+  | G1 Mild | 368 | 0.120 / 0.239 / 0.160 | 0.126 / 0.111 / 0.118 | 0.126 / 0.130 / 0.128 |
+  | G2 Moderate | 782 | 0.514 / 0.505 / 0.509 | 0.592 / 0.439 / 0.504 | 0.572 / 0.395 / 0.467 |
+  | G3 Severe | 125 | 0.323 / 0.488 / 0.389 | 0.369 / 0.528 / 0.434 | 0.362 / 0.576 / 0.444 |
+  | G4 PDR | 113 | 0.694 / 0.602 / 0.645 | 0.705 / 0.549 / 0.617 | 0.738 / 0.549 / 0.629 |
+
+
+## Confusion matrices, test (row-normalised)
+
+## Calibration and referable-DR operating points (test)
+  | Seed | ECE uncal. | ECE calibrated | Brier | Ref AUC | STDR AUC | MAE grade | Adjacent acc |
+  | 1337 old | 0.091 | 0.053 | 0.367 | 0.893 | 0.948 | 0.388 | 0.912 |
+  | 2024 new | 0.029 | 0.028 | 0.318 | 0.899 | 0.952 | 0.323 | 0.914 |
+  | 7 (R7) | 0.034 | 0.024 | 0.325 | 0.894 | 0.958 | 0.338 | 0.910 |
+
+
+3. PAIRED COMPARISONS (SAME PATIENTS, 1,000 BOOTSTRAP DRAWS)
+------------------------------------------------------------
+Difference = first minus second. ✱ and green/red = 95% CI excludes zero (green = better, red =
+worse); grey = not significant.
+
+
+## Test
+  | Metric | 2024 - 1337 | 7 - 1337 | 7 - 2024 |
+  | Balanced | +0.014 [-0.001,+0.027] | +0.006 [-0.010,+0.022] | -0.008 [-0.019,+0.004] |
+  | QWK | +0.021 [+0.007,+0.036] ✱ | +0.009 [-0.007,+0.025] | -0.012 [-0.023,-0.001] ✱ |
+  | Macro-F1 | +0.003 [-0.020,+0.026] | +0.001 [-0.024,+0.026] | -0.002 [-0.022,+0.017] |
+  | Accuracy | +0.064 [+0.053,+0.075] ✱ | +0.052 [+0.042,+0.064] ✱ | -0.012 [-0.020,-0.004] ✱ |
+  | Ref. AUC | +0.006 [+0.001,+0.012] ✱ | +0.001 [-0.007,+0.008] | -0.005 [-0.012,+0.001] |
+  | Rec G0 | +0.113 [+0.101,+0.125] ✱ | +0.102 [+0.091,+0.114] ✱ | -0.011 [-0.018,-0.003] ✱ |
+  | Rec G1 | -0.128 [-0.176,-0.078] ✱ | -0.109 [-0.159,-0.056] ✱ | +0.019 [-0.019,+0.055] |
+  | Rec G2 | -0.066 [-0.097,-0.037] ✱ | -0.110 [-0.143,-0.075] ✱ | -0.043 [-0.071,-0.013] ✱ |
+  | Rec G3 | +0.040 [-0.050,+0.131] | +0.088 [-0.008,+0.188] | +0.048 [-0.021,+0.121] |
+  | Rec G4 | -0.053 [-0.122,+0.008] | -0.053 [-0.127,+0.011] | +0.000 [-0.054,+0.054] |
+
+
+## Validation
+  | Metric | 2024 - 1337 | 7 - 1337 | 7 - 2024 |
+  | Balanced | +0.024 [+0.009,+0.039] ✱ | +0.020 [+0.005,+0.035] ✱ | -0.004 [-0.018,+0.009] |
+  | QWK | +0.044 [+0.030,+0.058] ✱ | +0.042 [+0.027,+0.057] ✱ | -0.002 [-0.014,+0.009] |
+  | Macro-F1 | -0.005 [-0.029,+0.018] | -0.013 [-0.036,+0.010] | -0.008 [-0.032,+0.016] |
+  | Accuracy | +0.074 [+0.063,+0.084] ✱ | +0.064 [+0.053,+0.075] ✱ | -0.010 [-0.017,-0.002] ✱ |
+  | Ref. AUC | +0.008 [+0.003,+0.013] ✱ | +0.006 [-0.001,+0.013] | -0.002 [-0.007,+0.004] |
+  | Rec G0 | +0.125 [+0.114,+0.137] ✱ | +0.126 [+0.114,+0.138] ✱ | +0.000 [-0.007,+0.008] |
+  | Rec G1 | -0.133 [-0.181,-0.082] ✱ | -0.146 [-0.195,-0.096] ✱ | -0.014 [-0.048,+0.026] |
+  | Rec G2 | -0.037 [-0.068,-0.007] ✱ | -0.112 [-0.145,-0.078] ✱ | -0.075 [-0.101,-0.049] ✱ |
+  | Rec G3 | -0.125 [-0.213,-0.048] ✱ | -0.023 [-0.107,+0.058] | +0.102 [+0.032,+0.178] ✱ |
+  | Rec G4 | -0.038 [-0.115,+0.029] | -0.048 [-0.115,+0.019] | -0.010 [-0.083,+0.068] |
+
+
+4. EXTERNAL VALIDATION - MESSIDOR-2, IDRID, FDR26
+-------------------------------------------------
+Saved TTA predictions with the EyePACS-fitted decoder; 95% CIs by patient bootstrap. Messidor-2 has
+adjudicated ICDR grades (1,744 images, 874 patients), IDRiD expert ICDR grades (516 images), FDR26
+ALFEDIAM grades (2,999 images, cropped, no laterality).
+
+  | Cohort | Model | Balanced | QWK | F1 | Ref AUC | STDR AUC | Grade bias | Recall G0-G4 |
+  | EyePACS test | seed 1337 | 0.619 | 0.691 | 0.509 | 0.893 | 0.948 | +0.09 | 0.80 0.24 0.51 0.49 0.60 |
+  |  | seed 2024 | 0.632 | 0.712 | 0.513 | 0.899 | 0.952 | -0.07 | 0.91 0.11 0.44 0.53 0.55 |
+  |  | seed 7 | 0.624 | 0.700 | 0.510 | 0.894 | 0.958 | -0.07 | 0.90 0.13 0.40 0.58 0.55 |
+  |  | 3-seed ensemble | 0.639 | 0.716 | 0.524 | 0.902 | 0.957 | -0.04 | 0.89 0.16 0.43 0.58 0.56 |
+  | Messidor-2 | seed 1337 | 0.614 | 0.688 | 0.504 | 0.914 | 0.962 | +0.15 | 0.71 0.25 0.58 0.53 0.60 |
+  |  | seed 2024 | 0.650 | 0.744 | 0.509 | 0.920 | 0.976 | -0.02 | 0.85 0.13 0.42 0.68 0.71 |
+  |  | seed 7 | 0.634 | 0.721 | 0.503 | 0.905 | 0.975 | -0.02 | 0.84 0.15 0.41 0.64 0.71 |
+  |  | 3-seed ensemble | 0.644 | 0.729 | 0.515 | 0.920 | 0.977 | +0.02 | 0.82 0.17 0.47 0.61 0.71 |
+  | IDRiD | seed 1337 | 0.611 | 0.740 | 0.417 | 0.962 | 0.876 | +0.40 | 0.57 0.20 0.52 0.23 0.73 |
+  |  | seed 2024 | 0.648 | 0.789 | 0.435 | 0.973 | 0.899 | +0.30 | 0.81 0.08 0.35 0.38 0.73 |
+  |  | seed 7 | 0.624 | 0.772 | 0.403 | 0.970 | 0.894 | +0.44 | 0.79 0.12 0.24 0.33 0.77 |
+  |  | 3-seed ensemble | 0.642 | 0.781 | 0.433 | 0.971 | 0.895 | +0.38 | 0.74 0.12 0.35 0.39 0.74 |
+  | FDR26 | seed 1337 | 0.462 | 0.582 | 0.280 | 0.831 | 0.872 | -0.85 | 0.88 0.07 0.21 0.23 0.26 |
+  |  | seed 2024 | 0.474 | 0.595 | 0.292 | 0.851 | 0.889 | -0.88 | 0.96 0.03 0.16 0.22 0.42 |
+  |  | seed 7 | 0.487 | 0.614 | 0.296 | 0.874 | 0.910 | -0.89 | 0.97 0.01 0.16 0.28 0.39 |
+  |  | 3-seed ensemble | 0.480 | 0.604 | 0.293 | 0.858 | 0.897 | -0.88 | 0.95 0.04 0.18 0.26 0.34 |
+
+  - Messidor-2 (cleanest labels): no grade shift (bias ~0), referable AUC 0.905-0.920, STDR AUC
+    0.96-0.98; seed 2024 best (balanced 0.650).
+  - FDR26 is under-graded by ~0.9 grade and IDRiD over-graded by +0.3-0.4: a grading-
+    convention/domain effect, not a ranking failure (referable AUC stays 0.83-0.97).
+  - R7 is best on FDR26 (balanced 0.487, ref AUC 0.874) but behind 2024 on Messidor-2 and IDRiD.
+
+5. ENSEMBLE, DECODERS AND SCREENING
+-----------------------------------
+
+## 3-seed ensemble: decoders compared (test + FDR26)
+  | Cohort | Decoder | QWK | Macro-F1 | Accuracy | Min recall | Ref AUC |
+  | EyePACS test | as_saved | 0.716 [0.687, 0.743] | 0.524 [0.495, 0.551] | 0.754 [0.740, 0.768] | 0.163 [0.125, 0.204] | 0.902 [0.889, 0.915] |
+  | EyePACS test | tuned_cuts | 0.737 [0.712, 0.761] | 0.430 [0.404, 0.454] | 0.713 [0.699, 0.728] | 0.171 [0.144, 0.199] | 0.902 [0.889, 0.915] |
+  | EyePACS test | logit_adjust | 0.702 [0.675, 0.728] | 0.482 [0.457, 0.505] | 0.690 [0.676, 0.704] | 0.250 [0.210, 0.295] | 0.902 [0.889, 0.915] |
+  | EyePACS test | eye_fusion | 0.754 [0.727, 0.778] | 0.445 [0.419, 0.473] | 0.739 [0.724, 0.753] | 0.141 [0.100, 0.184] | 0.902 [0.889, 0.915] |
+  | FDR26 | as_saved | 0.604 [0.578, 0.630] | 0.293 [0.277, 0.310] | 0.324 [0.307, 0.343] | 0.043 [0.029, 0.058] | 0.858 [0.841, 0.873] |
+  | FDR26 | tuned_cuts | 0.638 [0.612, 0.662] | 0.325 [0.309, 0.341] | 0.365 [0.346, 0.385] | 0.060 [0.041, 0.075] | 0.858 [0.841, 0.873] |
+  | FDR26 | logit_adjust | 0.651 [0.626, 0.675] | 0.344 [0.326, 0.360] | 0.371 [0.352, 0.390] | 0.053 [0.037, 0.070] | 0.858 [0.841, 0.873] |
+
+as_saved = model's own decoder; tuned_cuts = QWK cut-points fitted on validation; logit_adjust =
+prior correction; eye_fusion = both eyes of a patient decoded together. Eye fusion gives the highest
+QWK (0.754) but lower macro-F1; the balanced objective prefers as_saved.
+
+
+## STDR screening (grade >= 3), ensemble, threshold fitted on val
+  | NPV target | Cleared | NPV [95% CI] | Sensitivity | Specificity | PPV | Missed | Prevalence |
+  | 0.985 | 0.949 | 0.9850 [0.9812, 0.9882] | 0.685 | 0.979 | 0.606 | 75 | 0.045 |
+  | 0.99 | 0.930 | 0.9900 [0.9868, 0.9926] | 0.794 | 0.964 | 0.512 | 49 | 0.045 |
+
+At NPV 0.99, 93% of patients are cleared automatically and 49 of 238 sight-threatening eyes are
+missed (sensitivity 0.79); this is the clinical-deployment operating point to review.
+
+
+## Seed 7 (R7) screening, threshold on val -> test -> FDR26
+  | Task | Constraint | Test sens | Test spec | Test NPV | Workload cut | Missed | FDR26 sens | FDR26 NPV |
+  | referable_dr | sensitivity 0.9 | 0.888 | 0.685 | 0.962 | 0.574 | 114 | 0.746 | 0.693 |
+  | referable_dr | sensitivity 0.95 | 0.948 | 0.477 | 0.974 | 0.395 | 53 | 0.812 | 0.722 |
+  | referable_dr | npv 0.98 | 0.964 | 0.366 | 0.977 | 0.303 | 37 | 0.844 | 0.742 |
+  | referable_dr | npv 0.985 | 0.969 | 0.320 | 0.977 | 0.264 | 32 | 0.861 | 0.751 |
+  | referable_dr | npv 0.99 | 0.990 | 0.108 | 0.979 | 0.089 | 10 | 0.934 | 0.793 |
+  | sight_threatening | sensitivity 0.9 | 0.903 | 0.911 | 0.995 | 0.874 | 23 | 0.761 | 0.851 |
+  | sight_threatening | sensitivity 0.95 | 0.920 | 0.837 | 0.996 | 0.802 | 19 | 0.824 | 0.881 |
+  | sight_threatening | npv 0.98 | 0.597 | 0.985 | 0.981 | 0.959 | 96 | 0.512 | 0.748 |
+  | sight_threatening | npv 0.985 | 0.702 | 0.974 | 0.986 | 0.943 | 71 | 0.609 | 0.786 |
+  | sight_threatening | npv 0.99 | 0.769 | 0.963 | 0.989 | 0.930 | 55 | 0.658 | 0.806 |
+
+
+6. BASELINES AND ABLATIONS (OBJECTIVE 3 EVIDENCE)
+-------------------------------------------------
+  | Model | Family | Trainable | Min | QWK | Macro-F1 | Acc | Ref AUC | STDR AUC | ECE |
+  | abl_no_crop_moe | Proposed | 13.61 M | 70 | 0.775 | 0.540 | 0.794 | 0.920 | 0.952 | 0.038 |
+  | complete | Proposed | 13.62 M | 135 | 0.741 | 0.515 | 0.753 | 0.916 | 0.955 | 0.057 |
+  | abl_no_fusion | Proposed | 13.62 M | 134 | 0.731 | 0.477 | 0.751 | 0.913 | 0.953 | 0.069 |
+  | regnety_016 | CNN | 10.32 M | 19 | 0.650 | 0.499 | 0.770 | 0.883 | 0.952 | 0.036 |
+  | abl_no_local | Proposed | 13.61 M | 18 | 0.643 | 0.478 | 0.687 | 0.868 | 0.952 | 0.073 |
+  | densenet121 | CNN | 6.96 M | 19 | 0.636 | 0.474 | 0.733 | 0.870 | 0.953 | 0.063 |
+  | resnext50 | CNN | 22.99 M | 20 | 0.629 | 0.473 | 0.742 | 0.883 | 0.946 | 0.039 |
+  | mobilenetv3_large | CNN | 4.21 M | 18 | 0.624 | 0.479 | 0.747 | 0.862 | 0.949 | 0.029 |
+  | efficientnet_b0 | CNN | 4.01 M | 20 | 0.606 | 0.479 | 0.747 | 0.863 | 0.934 | 0.046 |
+  | vit_small_lora | Adaptation | 0.22 M | 19 | 0.580 | 0.461 | 0.743 | 0.845 | 0.935 | 0.115 |
+  | resnet50 | CNN | 23.52 M | 11 | 0.571 | 0.456 | 0.709 | 0.855 | 0.939 | 0.038 |
+  | resnet18 | CNN | 11.18 M | 11 | 0.560 | 0.428 | 0.711 | 0.826 | 0.927 | 0.061 |
+  | vit_small_linear | Adaptation | 1925 | 19 | 0.474 | 0.393 | 0.734 | 0.799 | 0.911 | 0.237 |
+  | vit_tiny | Transformer | 5.53 M | 19 | 0.327 | 0.313 | 0.710 | 0.731 | 0.832 | 0.240 |
+  | retfound_linear | Foundation | 5125 | 20 | 0.231 | 0.275 | 0.705 | 0.696 | 0.776 | 0.312 |
+  | vit_small | Transformer | 21.67 M | 20 | 0.156 | 0.242 | 0.669 | 0.625 | 0.682 | 0.271 |
+  | retfound_full | Foundation | 303.31 M | 115 | 0.118 | 0.222 | 0.711 | 0.635 | 0.667 | 0.313 |
+  | vit_base | Transformer | 85.80 M | 23 | 0.000 | 0.170 | 0.736 | 0.554 | 0.586 | 0.301 |
+  | convnext_tiny | CNN | 27.82 M | 24 | 0.000 | 0.170 | 0.736 | 0.517 | 0.542 | 0.353 |
+  | deit_small | Transformer | 21.67 M | 19 | 0.000 | 0.170 | 0.736 | 0.491 | 0.497 | 0.340 |
+  | swin_tiny | Transformer | 27.52 M | 21 | 0.000 | 0.170 | 0.736 | 0.494 | 0.506 | 0.329 |
+  | dinov2_small | Transformer | 21.63 M | 23 | 0.000 | 0.170 | 0.736 | 0.553 | 0.575 | 0.379 |
+
+  - 'complete' = the proposed model at the matched budget: QWK 0.741 [0.715-0.764]. Paired vs every
+    valid trained baseline: QWK +0.09 (regnety_016) to +0.18 (resnet18), Holm-adjusted p = 0.021.
+  - Ablations: removing the local crop pathway (abl_no_local) costs 0.098 QWK and 0.038 F1
+    (significant). Removing the crop mixture-of-experts (abl_no_crop_moe) scored higher QWK (+0.034)
+    - the crop MoE is not justified at this budget. Removing fusion: QWK n.s., F1 -0.038
+    (significant).
+  - vit_base, convnext_tiny, deit_small, swin_tiny and dinov2_small predicted grade 0 for every
+    image (QWK 0, balanced accuracy 0.20); retfound_full (0.118) and vit_small (0.156) nearly
+    collapsed. These runs are invalid as comparisons and are being investigated on CPU; R8's P13
+    baselines replace them.
+  - 10 further R7 ablations were dropped on 3 Dec (user decision, ~20 h GPU) in favour of R8's P13
+    ablations.
+
+7. STAGE-5 CORRECTIONS ON A COPY OF SEED 7
+------------------------------------------
+Approved 2 Dec to fix every measured R7 drawback except larger lesion crops: colour/white-
+balance/gamma, JPEG/noise/blur augmentation, under-grading penalty 0.5, lambda-XAI 0.05 -> 0.10,
+sampling -0.5, 50% backbone + LoRA trainable, 14 epochs without early stopping; best epoch and
+uniform weight average (epochs >= 3) both evaluated.
+
+  | Metric | R7 (seed 7) | S5 best | S5 average |
+  | Balanced | 0.624 [0.599-0.647] | 0.602 [0.579-0.623] | 0.588 [0.566-0.609] |
+  | QWK | 0.700 [0.672-0.728] | 0.686 [0.660-0.712] | 0.675 [0.648-0.700] |
+  | Macro-F1 | 0.510 [0.479-0.538] | 0.476 [0.449-0.500] | 0.458 [0.432-0.480] |
+  | Accuracy | 0.759 [0.745-0.771] | 0.666 [0.653-0.680] | 0.633 [0.620-0.648] |
+  | Ref. AUC | 0.894 [0.880-0.906] | 0.898 [0.885-0.910] | 0.898 [0.885-0.910] |
+  | Rec G0 | 0.904 [0.893-0.914] | 0.765 [0.751-0.781] | 0.716 [0.701-0.732] |
+  | Rec G1 | 0.130 [0.096-0.166] | 0.247 [0.199-0.294] | 0.264 [0.220-0.307] |
+  | Rec G2 | 0.395 [0.360-0.430] | 0.391 [0.357-0.424] | 0.404 [0.368-0.439] |
+  | Rec G3 | 0.576 [0.478-0.672] | 0.576 [0.471-0.674] | 0.528 [0.425-0.627] |
+  | Rec G4 | 0.549 [0.435-0.659] | 0.637 [0.527-0.738] | 0.681 [0.578-0.781] |
+
+
+## Paired differences, test
+  | Metric | 7_s5_avg - 7 | 7_s5_best - 7 | 7_s5_best - 7_s5_avg |
+  | Balanced | -0.036 [-0.051,-0.020] ✱ | -0.022 [-0.035,-0.008] ✱ | +0.014 [+0.007,+0.021] ✱ |
+  | QWK | -0.026 [-0.040,-0.010] ✱ | -0.014 [-0.027,-0.001] ✱ | +0.012 [+0.005,+0.017] ✱ |
+  | Macro-F1 | -0.052 [-0.076,-0.025] ✱ | -0.035 [-0.055,-0.012] ✱ | +0.018 [+0.007,+0.030] ✱ |
+  | Accuracy | -0.126 [-0.138,-0.113] ✱ | -0.092 [-0.103,-0.081] ✱ | +0.033 [+0.027,+0.040] ✱ |
+  | Ref. AUC | +0.004 [+0.001,+0.008] ✱ | +0.004 [+0.001,+0.008] ✱ | -0.000 [-0.001,+0.001] |
+  | Rec G0 | -0.187 [-0.201,-0.174] ✱ | -0.138 [-0.150,-0.127] ✱ | +0.049 [+0.042,+0.056] ✱ |
+  | Rec G1 | +0.133 [+0.077,+0.190] ✱ | +0.117 [+0.068,+0.165] ✱ | -0.016 [-0.042,+0.011] |
+  | Rec G2 | +0.009 [-0.026,+0.044] | -0.004 [-0.033,+0.026] | -0.013 [-0.032,+0.005] |
+  | Rec G3 | -0.048 [-0.157,+0.068] | +0.000 [-0.096,+0.090] | +0.048 [-0.000,+0.102] |
+  | Rec G4 | +0.133 [+0.069,+0.209] ✱ | +0.088 [+0.034,+0.158] ✱ | -0.044 [-0.083,-0.009] ✱ |
+
+  - Stage 5 moves R7 along the same G0-G1 trade-off curve: G1 recall 0.13 -> 0.25-0.26 and G4 0.55
+    -> 0.64-0.68, but G0 recall 0.90 -> 0.72-0.77, so balanced falls 0.624 -> 0.602 / 0.588. It does
+    not replace R7; this result motivated R8 (problem P2: better features, not re-sampling).
+
+8. EXPLAINABILITY, ROBUSTNESS AND DEPLOYMENT
+--------------------------------------------
+  | Measure (test) | 1337 old | 2024 new | 7 (R7) |
+  | Lesion attribution Dice | 0.033 | 0.033 | 0.019 |
+  | Pointing game | 0.050 | 0.042 | 0.017 |
+  | Counterfactual delta-p | 0.009 | 0.000 | 0.001 |
+  | Lesion-expert AUROC | 0.894 | 0.838 | 0.811 |
+  | ECE (calibrated) | 0.053 | 0.028 | 0.024 |
+  | Mean corruption accuracy | 0.741 | 0.786 | 0.761 |
+  | Relative robustness | 0.965 | 0.976 | 0.966 |
+  | Quality-stratified spread | 0.061 | 0.010 | 0.040 |
+  | Worst subgroup accuracy | 0.697 | 0.758 | 0.745 |
+  | Max subgroup gap | 0.086 | 0.097 | 0.151 |
+  | Latency ms / image | 177.9 | 178.2 | 178.2 |
+  | Model size MB | 1278.5 | 1278.8 | 1279.2 |
+  | Decision gate: AI / human / retake (of 200) | 185 / 15 / 0 | 188 / 12 / 0 | 187 / 13 / 0 |
+
+
+## R7 attribution vs expert lesion masks (195 images with pixel-level masks)
+  | Metric | Mean | Median | P25 | P75 |
+  | area_saliency_ge_0.5 | 0.025 | 0.020 | 0.012 | 0.033 |
+  | area_lesion_union | 0.015 | 0.006 | 0.002 | 0.020 |
+  | dice_at_0.5 | 0.065 | 0.038 | 0.000 | 0.101 |
+  | dice_ceiling | 0.482 | 0.457 | 0.191 | 0.756 |
+  | dice_normalised | 0.155 | 0.089 | 0.000 | 0.246 |
+  | attribution_auroc | 0.769 | 0.788 | 0.707 | 0.853 |
+  | attribution_auprc | 0.061 | 0.032 | 0.009 | 0.081 |
+  | auprc_prevalence_baseline | 0.015 | 0.006 | 0.002 | 0.020 |
+  | auprc_lift | 11.980 | 3.468 | 2.047 | 6.248 |
+  | energy_pointing_game | 0.035 | 0.017 | 0.005 | 0.046 |
+  | concentration_ratio | 2.825 | 2.501 | 1.869 | 3.324 |
+  | pointing_game | 0.103 | 0.000 | 0.000 | 0.000 |
+  | pointing_game_tol | 0.174 | 0.000 | 0.000 | 0.000 |
+
+  - Attribution ranks lesion pixels well above chance (AUROC 0.77, AUPRC lift x12) but is spatially
+    diffuse: Dice at 0.5 = 0.06 against a ceiling of 0.48; pointing game 0.10.
+  - Calibration is good internally (ECE 0.024 for R7) but does not transfer to FDR26 (ECE ~0.42).
+  - Robustness: accuracy under 5 corruptions = 96-97% of clean; JPEG and Gaussian noise are the
+    weakest (0.72 for R7); camera-domain subgroup gap 0.09-0.15.
+
+9. R8 - THE NEXT METHODOLOGY (IN PROGRESS)
+------------------------------------------
+R8 is a self-contained fork (r8/, outputs/r8/) with its own seeds 101 / 202 / 303, lesion segmenter,
+label-noise estimates and decoders. It shares only the frozen patient split and the external
+cohorts. The user confirmed the R8 recipe as final (3 Dec); all three seeds will use the same
+recipe. Its bar under identical decoding is seed 2024's internal balanced 0.658.
+
+  | # | Problem measured in the study | R8 answer |
+  | P1/P2 | Grade 1 barely detected; one G0-vs-G1 trade-off | RMLN preprocessing, 320 px lesion crops, real lesion maps |
+  | P3/P4 | Lesions hard to see; two preprocessing paths | One RMLN path for every image and cohort |
+  | P5 | Site-dependent grade shifts | Exposure-robust RMLN + robustness augmentation |
+  | P6 | Lesion guidance was noise (AUROC 0.48-0.55) | DDR U-Net segmenter: G1-vs-G0 AUROC 0.705 |
+  | P7 | Loss dominated by off-task terms | Lesion-expert prior init (322 -> 6.8), contrastive 0.1 |
+  | P8/P9 | Ungradable images trusted; label noise | Ungradable rule (233 at x0.3), OOF noise weights (149 at x0.5) |
+  | P10/P11 | Lucky-epoch selection; short training | 3-epoch window + weight averaging; 8,000 img/epoch, 48 epochs |
+  | P12/P13 | One eye at a time; untested additions | Fellow-eye head; every choice tested vs a seed-noise floor |
+  | P16/P17 | Post-training chain untested; claims | Decoding/referral/TTA/XAI built and tested; same-protocol claims |
+
+
+## R8 progress
+  [DONE] Caches, colour audit, duplicates: finished 2 Dec, 5:49 PM IST
+  [DONE] Segmenter test + lesion maps (EyePACS, Messidor-2, IDRiD, FDR26): finished 2 Dec, 6:29 PM
+      IST
+  [DONE] Out-of-fold label noise: finished 2 Dec, 7:12 PM IST
+  [DONE] Group-A pre-run tests (21 tests): 5 problems found and fixed (ungradable rule, label-noise
+      rule, loss balance, resume window, dry-run bug)
+  [RUNNING] S1 preprocessing screen: raw: started 3 Dec, 1:37 PM IST; 4 of 8 epochs logged, last val
+      balanced 0.391
+  [QUEUED] S1 screen: RMLN-G, RMLN-LC: 8 epochs each; winner = best mean of last 3 val epochs
+  [QUEUED] Sensitivity study S0 / S2 / S3 / S7: noise floor (seed 202), ALPP off, lesion 0.1, lesion
+      off
+  [QUEUED] Pilot (16 epochs) + report: GO: val balanced >= 0.629, G1 >= 0.25 with G0 >= 0.85
+  [WAITING] Main seeds 101 / 202 / 303: start only on the user's confirmation (--confirm-main), ~20
+      h each
+  [WAITING] P13 baseline + ablations: plain RETFound, original Graham, no lesion maps, ALPP flipped
+
+## Evidence already measured for R8
+  | Test | Result |
+  | Segmenter, DDR test (held out) | Dice MA 0.29, HE 0.37, EX 0.60, SE 0.42 |
+  | Lesion maps carry signal | MA burden: referable AUROC 0.80, G1-vs-G0 0.705 (old maps 0.48-0.55) |
+  | Lesion visibility (MA contrast) | raw 0.34 -> original Graham 1.08 -> RMLN-G 1.20 -> RMLN-LC 1.42 |
+  | Edge halo | original Graham 1.66 -> RMLN-G 0.17 (-90%) |
+  | Lesion-feature GBM baseline (val) | balanced 0.574, QWK 0.667, ref AUC 0.899, G1 recall 0.355 |
+  | New decoding on R7 predictions | internal balanced 0.624 -> 0.640, QWK 0.700 -> 0.737; Messidor-2 0.634 -> 0.650 |
+  | Overfit test (16 images, no regularisation) | QWK 1.0 by epoch 26 - no pipeline bug |
+
+
+10. CONCLUSIONS
+---------------
+  - The study pipeline is complete and fully reproducible from run_all.py; all results above come
+    from it.
+  - Best single recipe overall: seed 2024 (test balanced 0.632, QWK 0.712; best on Messidor-2 and
+    IDRiD). R7, the intended final recipe, is statistically tied on balanced and slightly lower on
+    QWK.
+  - Objective 3 is met; Objectives 1, 2 and 4 are partially met - mild DR (G1) detection, cross-site
+    grade shift and spatially precise explanations are the open problems, and are exactly what R8
+    targets.
+  - Open items: fix the collapsed baselines; R8 screen -> sensitivity -> pilot -> user decision ->
+    main seeds.

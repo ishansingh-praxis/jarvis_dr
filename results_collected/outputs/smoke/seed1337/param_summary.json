@@ -1,0 +1,52 @@
+{
+  "backbone_params": 5600448,
+  "model_total_params": 18812979,
+  "retfound_load_report": {
+    "loaded": false
+  },
+  "s1_frozen": {
+    "epochs": 1,
+    "trainable_params": 13155611,
+    "total_params": 18812979,
+    "trainable_pct": 69.928,
+    "unfrozen_blocks": 0,
+    "total_blocks": 12,
+    "lora_trainable": false,
+    "lr": {
+      "head": 0.0001,
+      "ladder": 0.001,
+      "lora": 0.0,
+      "backbone": 0.0
+    }
+  },
+  "s2_lora": {
+    "epochs": 1,
+    "trainable_params": 13323123,
+    "total_params": 18812979,
+    "trainable_pct": 70.819,
+    "unfrozen_blocks": 0,
+    "total_blocks": 12,
+    "lora_trainable": true,
+    "lr": {
+      "head": 0.0001,
+      "ladder": 0.001,
+      "lora": 5e-05,
+      "backbone": 0.0
+    }
+  },
+  "s3_unfreeze": {
+    "epochs": 1,
+    "trainable_params": 15102579,
+    "total_params": 18812979,
+    "trainable_pct": 80.277,
+    "unfrozen_blocks": 4,
+    "total_blocks": 12,
+    "lora_trainable": true,
+    "lr": {
+      "head": 5e-05,
+      "ladder": 0.0005,
+      "lora": 5e-05,
+      "backbone": 5e-05
+    }
+  }
+}

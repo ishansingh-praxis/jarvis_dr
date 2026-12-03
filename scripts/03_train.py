@@ -66,6 +66,7 @@ from dr.modules.a6_ordinal import (boundary_loss, coral_decode,  # noqa: E402
                                    class_balanced_focal_loss, dqk_loss,
                                    hierarchical_loss, ordinal_contrastive_loss,
                                    ordinal_loss, LossQueue)
+from dr.modules.a9_xai import attribution_mass_loss  # noqa: E402
 from dr.modules.a9_xai import (attribution_consistency_loss,  # noqa: E402
                                xai_weight_for_stage)
 from dr.modules.a10_uncertainty import build_calibrator  # noqa: E402
@@ -250,7 +251,53 @@ def evaluate_split(model, loader, device, n_grades: int = 5,
     return m, probs, y, logits
 
 
-def compute_losses(out: dict, b: dict, cfg, counts_t, w_xai: float, model=None):
+def apply_drop_path_to_trained_blocks(model) -> tuple[int, int]:
+    """Stochastic depth only on ViT blocks whose own weights are training.
+
+    The training loop puts the whole model in train mode, so with --drop-path > 0 a FROZEN
+    block would still drop its residual branches at random: the head would learn on degraded
+    features in stages 1-2 and be validated on clean ones. Blocks whose base weights are frozen
+    (LoRA adapters alone don't count) get drop_prob 0; trained blocks keep their scheduled
+    rate. Returns (blocks with drop-path active, blocks with a non-zero scheduled rate).
+    """
+    blocks = model.backbone.vit.blocks
+    active = scheduled = 0
+    for b in blocks:
+        trains = any(p.requires_grad for n, p in b.named_parameters()
+                     if not (n.endswith(".A") or n.endswith(".B")))
+        has = False
+        for name in ("drop_path1", "drop_path2", "drop_path"):
+            m = getattr(b, name, None)
+            if m is None or not hasattr(m, "drop_prob"):
+                continue
+            if not hasattr(m, "_dp_scheduled"):
+                m._dp_scheduled = float(m.drop_prob)
+            if m._dp_scheduled > 0:
+                has = True
+            m.drop_prob = m._dp_scheduled if trains else 0.0
+        scheduled += has
+        active += has and trains
+    return active, scheduled
+
+
+def undergrade_loss(ordi, y: torch.Tensor) -> torch.Tensor:
+    """Asymmetric penalty for grading BELOW the true grade (correction stage only).
+
+    relu(y - E[grade])^2 punishes the expected grade falling short of the label (over-grading is
+    not penalised here), and 1[y>k] * softplus(-cum_logit_k) adds the positive-threshold half of
+    the CORAL BCE again, i.e. an extra cost on every threshold the image should have crossed but
+    did not. Targets: grade 2 called 0, grade 3-4 called < 3, the external cohort graded too low.
+    """
+    yf = y.to(ordi.expected_grade.dtype)
+    short = F.relu(yf - ordi.expected_grade).pow(2).mean()
+    t = (y.unsqueeze(1) > torch.arange(ordi.cum_logits.shape[1],
+                                       device=y.device).unsqueeze(0)).to(ordi.cum_logits.dtype)
+    missed = (t * F.softplus(-ordi.cum_logits)).mean()
+    return short + missed
+
+
+def compute_losses(out: dict, b: dict, cfg, counts_t, w_xai: float, model=None,
+                   w_under: float = 0.0):
     """The full objective; returns (total, per-term dict, per-sample loss).
 
     When cfg.loss.learned_weights is set, the seven hand-tuned LossCfg
@@ -284,7 +331,11 @@ def compute_losses(out: dict, b: dict, cfg, counts_t, w_xai: float, model=None):
                                       lo.focal_gamma,
                                       weight_power=cfg.sampling.class_weight_power)
     if w_xai > 0:
-        l_xai = attribution_consistency_loss(out["attribution"], b["lesion_masks"])
+        if getattr(cfg.xai, "loss", "dice") == "mass":
+            _grid = getattr(getattr(model, "fusion", None), "pool_grid", 7) if model is not None else 7
+            l_xai = attribution_mass_loss(out["attribution"], b["lesion_masks"], grid=_grid)
+        else:
+            l_xai = attribution_consistency_loss(out["attribution"], b["lesion_masks"])
     else:
         # keep the term in the log but out of the graph while lambda is zero
         l_xai = out["attribution"].sum().detach() * 0.0
@@ -308,6 +359,12 @@ def compute_losses(out: dict, b: dict, cfg, counts_t, w_xai: float, model=None):
                  + lo.w_cbf * l_cbf + w_xai * l_xai)
         if l_dqk is not None:
             total = total + lo.w_dqk * l_dqk
+
+    if w_under > 0:
+        # correction stage only (StageCfg.corrections); outside it w_under is 0 and this is skipped
+        l_under = undergrade_loss(ordi, y)
+        terms["under"] = l_under
+        total = total + w_under * l_under
 
     # --- DR-NOVA: DAFA domain-adversarial term, attacking the domain-shift --
     # weakness. A genuine no-op whenever the batch carries no domain label -
@@ -461,6 +518,19 @@ def main() -> None:
                          "~1e-4 over a full run at 1x, which is why Mild/"
                          "Severe recall is pinned at zero regardless of "
                          "sampling or loss re-weighting.")
+    ap.add_argument("--xai-loss", choices=("dice", "mass"), default=None,
+                    help="attribution-consistency loss: 'dice' (original, floors near 0.99 at a "
+                         "7x7 attribution grid) or 'mass' (-log attribution mass on lesion cells "
+                         "at the attribution grid; see a9_xai.attribution_mass_loss)")
+    ap.add_argument("--s5-correct", type=int, default=None, metavar="EPOCHS",
+                    help="replace the s5_crt stage with the correction stage 's5_correct' of EPOCHS "
+                         "epochs: starts from best.pt, last half of the backbone + LoRA + heads "
+                         "trainable at low LR, sampling power -0.5, and (CorrectionCfg) colour/"
+                         "white-balance + JPEG/noise/blur augmentation, the under-grading penalty "
+                         "and a uniform average of the stage's epoch weights (scored on validation; "
+                         "kept as best.pt only if it beats every epoch)")
+    ap.add_argument("--undergrade-weight", type=float, default=None,
+                    help="weight of the under-grading penalty in the correction stage (default 0.5)")
     ap.add_argument("--xai-weight", type=str, default=None,
                     help="override the lambda_XAI stage schedule, e.g. '0.02' for a "
                          "constant weight in every stage or '0,0.02,0.05,0.05' for a "
@@ -520,9 +590,7 @@ def main() -> None:
     if args.stage_epochs:
         eps = [int(x) for x in args.stage_epochs.split(",")]
         cfg.train.stages = tuple(
-            StageCfg(s.name, e, s.train_backbone, s.train_lora, s.unfreeze_frac,
-                     s.head_lr, s.lora_lr, s.backbone_lr, s.train_alpp, s.sampling_power)
-            for s, e in zip(cfg.train.stages, eps))
+            dataclasses.replace(s, epochs=e) for s, e in zip(cfg.train.stages, eps))
     if args.crt_epochs is not None:
         cfg.train.stages = tuple(
             s for s in (StageCfg(**{**s.__dict__, "epochs": args.crt_epochs})
@@ -543,6 +611,7 @@ def main() -> None:
     if args.loss_queue is not None: cfg.loss.queue_size = max(0, int(args.loss_queue))
     if args.amp: cfg.train.amp = True
     if args.ema_decay is not None: cfg.train.ema_decay = args.ema_decay
+    if args.xai_loss: cfg.xai.loss = args.xai_loss
     if args.drop_path is not None: cfg.backbone.drop_path = args.drop_path
     if args.layer_decay is not None: cfg.train.layer_decay = args.layer_decay
     if args.backbone_lr is not None:
@@ -555,6 +624,22 @@ def main() -> None:
         n = len(cfg.train.stages)
         cfg.xai.weight_schedule = vals if len(vals) > 1 else vals * n
         print(f"[setup] lambda_XAI schedule overridden -> {cfg.xai.weight_schedule}")
+    if args.undergrade_weight is not None: cfg.correct.w_undergrade = args.undergrade_weight
+    if args.s5_correct is not None:
+        # after --backbone-lr on purpose: that flag rewrites every stage's backbone LR, and the
+        # correction stage must keep its own (lower) one
+        if args.s5_correct < 1:
+            ap.error("--s5-correct needs at least 1 epoch")
+        if not any(s.name == "s5_crt" for s in cfg.train.stages):
+            ap.error("--s5-correct replaces the s5_crt stage, which this stage plan does not have")
+        cfg.train.stages = tuple(
+            StageCfg("s5_correct", args.s5_correct, train_backbone=True, train_lora=True,
+                     unfreeze_frac=0.5, head_lr=2e-5, lora_lr=1e-5, backbone_lr=5e-6,
+                     train_alpp=True, sampling_power=-0.5, corrections=True)
+            if s.name == "s5_crt" else s for s in cfg.train.stages)
+        print(f"[setup] stage 5 -> s5_correct, {args.s5_correct} epochs "
+              f"(under-grading weight {cfg.correct.w_undergrade}, weight averaging from stage "
+              f"epoch {cfg.correct.swa_start})")
     if args.npv_target: cfg.screening.npv_target = args.npv_target
     if args.no_unfreeze:
         cfg.train.stages = tuple(
@@ -961,6 +1046,9 @@ def main() -> None:
         else:
             sampling_now["cfg"] = cfg.sampling
         gi = model.set_stage(stage)
+        _dp_on, _dp_sched = apply_drop_path_to_trained_blocks(model)
+        if _dp_sched:
+            print(f"  drop-path active on {_dp_on}/{_dp_sched} scheduled blocks (trained blocks only)")
         pr = model.param_report()
         print(f"\n{'='*70}\n[stage {si+1}/{len(cfg.train.stages)}] {stage.name} "
               f"| {stage.epochs} epochs")
@@ -991,6 +1079,16 @@ def main() -> None:
             print("  nothing trainable in this stage, skipping")
             continue
         opt = torch.optim.AdamW(groups)
+        corrections = bool(getattr(stage, "corrections", False))
+        # set BEFORE the loader is built: each epoch's DataLoader forks fresh workers from train_ds
+        train_ds.robust_aug = corrections
+        w_under = cfg.correct.w_undergrade if corrections else 0.0
+        if corrections:
+            cc = cfg.correct
+            print(f"  [corrections] colour temp +-{cc.color_temp} gamma {cc.gamma_range} (p {cc.color_p}) | "
+                  f"JPEG q{cc.jpeg_quality} p {cc.jpeg_p} | noise {cc.noise_sigma} p {cc.noise_p} | "
+                  f"blur {cc.blur_sigma} p {cc.blur_p} | under-grading weight {w_under} | "
+                  f"weight averaging from stage epoch {cc.swa_start}", flush=True)
         # Seeded by the global epoch count (unique per real epoch across the
         # whole run) so this epoch's realised sample order is reproducible
         # from that seed alone on resume - see build_train_loader/make_sampler.
@@ -1006,8 +1104,12 @@ def main() -> None:
 
         start_epoch = 0
         if resume is not None and si == resume_stage and not resume_state_applied:
-            opt.load_state_dict(resume["optimizer"])
-            sched.load_state_dict(resume["scheduler"])
+            # a hand-built checkpoint may carry no optimizer state (e.g. to start the next
+            # stage fresh from given weights); a normal resume always has both
+            if resume.get("optimizer") is not None:
+                opt.load_state_dict(resume["optimizer"])
+            if resume.get("scheduler") is not None:
+                sched.load_state_dict(resume["scheduler"])
             if ema is not None and resume.get("ema_shadow") is not None:
                 ema.shadow = [s.to(device) for s in resume["ema_shadow"]]
             start_epoch = resume_epoch_in_stage + 1
@@ -1035,6 +1137,22 @@ def main() -> None:
                       f"epochs stale from the previous stage) - this stage "
                       f"gets its own {cfg.train.patience}-epoch budget")
             stale = 0
+
+        # ---- correction stage bookkeeping: best epoch of THIS stage + running weight average ----
+        # best_<stage>.pt keeps the stage's own best epoch even when it does not beat the global
+        # best (so the corrections can be evaluated either way); the average is persisted every
+        # epoch so a resume mid-stage continues it instead of restarting it.
+        swa_path = out_dir / f"swa_state_{stage.name}.pt"
+        swa_state, swa_n = None, 0
+        stage_best = -float("inf")
+        if corrections:
+            stage_best = max((h["selection_score"] for h in history
+                              if h.get("stage") == stage.name and np.isfinite(h["selection_score"])),
+                             default=-float("inf"))
+            if start_epoch > 0 and swa_path.exists():
+                _sw = torch.load(swa_path, map_location="cpu", weights_only=False)
+                swa_state, swa_n = _sw["state"], int(_sw["n"])
+                print(f"[resume] weight average restored ({swa_n} epochs averaged so far)")
 
         for ep in range(start_epoch, stage.epochs):
             progress = (ep + 1) / max(stage.epochs, 1)
@@ -1091,7 +1209,7 @@ def main() -> None:
                         out = model(model_inputs(b))
                         y = b["grade"]
                         total, terms, per_sample = compute_losses(
-                            out, b, cfg, counts_t, w_xai, model)
+                            out, b, cfg, counts_t, w_xai, model, w_under=w_under)
 
                     scaled = total / cfg.train.grad_accum
                     if scaler.is_enabled():
@@ -1336,6 +1454,34 @@ def main() -> None:
                     print(f"           early stop: {stale} epochs without gain")
                     stop = True
 
+            if corrections:
+                if np.isfinite(score) and score > stage_best:
+                    stage_best = score
+                    sb = ema.swap_in() if (ema is not None and used_ema) else None
+                    torch.save({"model": model.state_dict(), "config": cfg.__dict__,
+                                "gla_lora": info, "epoch": epoch_global,
+                                "stage": stage.name, "val": vm, "score": score,
+                                "ema": used_ema}, out_dir / f"best_{stage.name}.pt")
+                    if sb is not None:
+                        ema.swap_out(sb)
+                    print(f"           saved best of {stage.name} (score {score:.4f}) -> "
+                          f"best_{stage.name}.pt")
+                if ep + 1 >= cfg.correct.swa_start:
+                    # uniform running mean of the raw end-of-epoch weights (float tensors only;
+                    # integer buffers such as BatchNorm's num_batches_tracked keep the last value)
+                    sd = model.state_dict()
+                    swa_n += 1
+                    if swa_state is None:
+                        swa_state = {k: v.detach().float().cpu().clone() for k, v in sd.items()}
+                    else:
+                        for k, v in sd.items():
+                            if v.is_floating_point():
+                                swa_state[k] += (v.detach().float().cpu() - swa_state[k]) / swa_n
+                            else:
+                                swa_state[k] = v.detach().cpu().clone()
+                    torch.save({"n": swa_n, "state": swa_state}, swa_path)
+                    print(f"           weight average updated ({swa_n} epochs)")
+
             # ---- checkpoint: written after EVERY epoch (not just new-best
             # epochs) so an unattended machine that shuts down mid-run never
             # loses more than the epoch in progress - re-running the exact
@@ -1357,6 +1503,46 @@ def main() -> None:
                 stop = True
                 budget_stop = True
                 break
+
+        # ---- correction stage: score the averaged weights on validation ---------------------
+        # Runs once the stage's epochs are over (also after a resume that lands at its end, since
+        # the average is persisted). The averaged model is saved as swa_<stage>.pt either way and
+        # replaces best.pt ONLY if its selection score beats every epoch of the whole run.
+        swa_done = out_dir / f"swa_{stage.name}.pt"
+        if corrections and swa_n >= 2 and not budget_stop and not swa_done.exists():
+            last_sd = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            model.load_state_dict(swa_state)
+            vm, vprob, vyy, _ = evaluate_split(model, val_ld, device, cfg.head.n_grades,
+                                               args.decode, amp_enabled, amp_dtype)
+            scr = screening_selection_score(vyy, vprob, cfg.screening)
+            vm.update({f"screen_{k}": v for k, v in scr.items()})
+            score = (scr["score"] if cfg.train.select_objective == "screening"
+                     else selection_score(vm, cfg.train.select_weights, cfg.train.minority_grades))
+            epoch_global += 1
+            rec = {"epoch": epoch_global, "stage": f"{stage.name}_avg", "stage_epoch": 0,
+                   "lambda_xai": 0.0, "train_loss": float("nan"), "epoch_sec": 0.0,
+                   "selection_score": score, "averaged_epochs": swa_n,
+                   **{f"val_{k}": v for k, v in vm.items()}}
+            history.append(rec)
+            (out_dir / "history.json").write_text(json.dumps(history, indent=2))
+            save_csv_alongside(history, out_dir / "history.json")
+            payload = {"model": model.state_dict(), "config": cfg.__dict__, "gla_lora": info,
+                       "epoch": epoch_global, "stage": f"{stage.name}_avg", "val": vm,
+                       "score": score, "ema": False, "averaged_epochs": swa_n}
+            torch.save(payload, swa_done)
+            print(f"[{stage.name} weight average of {swa_n} epochs] "
+                  f"QWK {vm['quadratic_weighted_kappa']:.4f} F1 {vm['f1_macro']:.4f} "
+                  f"| score {score:.4f} | per-grade recall "
+                  f"{[round(vm[f'recall_grade_{g}'], 3) for g in range(5)]} -> {swa_done.name}")
+            if np.isfinite(score) and score > best:
+                best, best_epoch = score, epoch_global
+                torch.save(payload, out_dir / "best.pt")
+                print(f"           the weight average is the new best (score {best:.4f})")
+            if np.isfinite(score) and score > stage_best:
+                torch.save(payload, out_dir / f"best_{stage.name}.pt")
+                print(f"           the weight average is also the best of {stage.name}")
+            model.load_state_dict(last_sd)
+            del last_sd
 
     # ---- guardrail: Objective 4's exact failure mode, made impossible to ----
     # ---- miss a second time -------------------------------------------------
@@ -1403,6 +1589,28 @@ def main() -> None:
                out_dir / "calibrator.pt")
     if hasattr(cal, "temperature"):
         print(f"[A10] fitted temperature T = {cal.temperature:.4f}")
+
+    # correction stage: its own best epoch and its weight average are evaluated as separate models,
+    # so each gets its own calibrator, fitted the same way on the same validation split
+    for _s in cfg.train.stages:
+        if not getattr(_s, "corrections", False):
+            continue
+        for _name in (f"best_{_s.name}", f"swa_{_s.name}"):
+            _p = out_dir / f"{_name}.pt"
+            if not _p.exists():
+                continue
+            model.load_state_dict(torch.load(_p, map_location=device, weights_only=False)["model"])
+            _, _vp, _vy, _ = evaluate_split(model, val_ld, device, cfg.head.n_grades, args.decode,
+                                            amp_enabled, amp_dtype)
+            _cal = build_calibrator(cfg.uncertainty.calibrator, cfg.head.n_grades)
+            _cal.fit(torch.log(torch.as_tensor(_vp, dtype=torch.float32).clamp_min(1e-8)),
+                     torch.as_tensor(_vy))
+            torch.save({"kind": cfg.uncertainty.calibrator, "head": "class_probs",
+                        "state": _cal.state_dict() if hasattr(_cal, "state_dict") else None},
+                       out_dir / f"calibrator_{_name}.pt")
+            print(f"[A10] {_name}: fitted temperature T = "
+                  f"{getattr(_cal, 'temperature', float('nan')):.4f} -> calibrator_{_name}.pt")
+    model.load_state_dict(ckpt["model"])
 
     np.save(out_dir / "hardness.npy", hard.hardness)
     print(f"\n[done] best selection score {best:.4f} at epoch {best_epoch} "

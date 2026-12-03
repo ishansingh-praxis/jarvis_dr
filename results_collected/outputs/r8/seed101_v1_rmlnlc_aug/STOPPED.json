@@ -1,0 +1,1 @@
+{"stopped": "manually at s2e10 step 450 (overall epoch 15), 3 Dec 2026 ~8:10 PM IST, user said go ahead", "reason": "replaced by the FINAL R8 recipe (raw, robust aug stage 5 only, contrastive off) before its epoch-16 check; it could no longer pass C3 (ahead of R7 in >= 9 of epochs 1-16)", "best_val_score": 0.5914, "epoch": 13}

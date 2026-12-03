@@ -1,0 +1,12 @@
+[validation] n=5267 balanced 0.671 [0.646-0.693] QWK 0.765 | QWK-point QWK 0.773 | ECE 0.035->0.020 | pairs 5266 | auto 0.89 FN 312->276 FP 137->79
+[internal] n=5266 balanced 0.658 [0.633-0.680] QWK 0.749 | QWK-point QWK 0.755 | ECE 0.029->0.020 | pairs 5264 | auto 0.89 FN 355->316 FP 146->81
+[messidor2] n=1744 balanced 0.657 [0.623-0.687] QWK 0.757 | QWK-point QWK 0.754 | ECE 0.051->0.069 | pairs 1740 | auto 0.81 FN 103->95 FP 101->64
+[idrid] n=516 balanced 0.650 [0.617-0.680] QWK 0.791 | QWK-point QWK 0.771 | ECE 0.116->0.080 | pairs 0 | auto 0.61 FN 22->22 FP 29->10
+[fdr26] n=2999 balanced 0.485 [0.465-0.505] QWK 0.604 | QWK-point QWK 0.629 | ECE 0.427->0.469 | pairs 0 | auto 0.76 FN 704->701 FP 33->9
+[idrid_official] n=103 balanced 0.628 [0.552-0.693] QWK 0.766 | QWK-point QWK 0.770 | ECE 0.144->0.120 | pairs 0 | auto 0.60 FN 8->8 FP 8->3
+[validation] n=5267 balanced 0.666 [0.641-0.687] QWK 0.761 | QWK-point QWK 0.765 | ECE 0.099->0.020 | pairs 5266 | auto 0.89 FN 352->297 FP 113->67
+[internal] n=5266 balanced 0.653 [0.629-0.676] QWK 0.747 | QWK-point QWK 0.751 | ECE 0.091->0.018 | pairs 5264 | auto 0.89 FN 384->318 FP 135->69
+[messidor2] n=1744 balanced 0.643 [0.605-0.674] QWK 0.746 | QWK-point QWK 0.748 | ECE 0.063->0.065 | pairs 1740 | auto 0.84 FN 120->100 FP 85->38
+[idrid] n=516 balanced 0.631 [0.598-0.662] QWK 0.770 | QWK-point QWK 0.769 | ECE 0.153->0.096 | pairs 0 | auto 0.76 FN 20->17 FP 31->13
+[fdr26] n=2999 balanced 0.454 [0.434-0.474] QWK 0.575 | QWK-point QWK 0.598 | ECE 0.382->0.494 | pairs 0 | auto 0.78 FN 699->689 FP 45->16
+[idrid_official] n=103 balanced 0.576 [0.495-0.646] QWK 0.714 | QWK-point QWK 0.734 | ECE 0.188->0.123 | pairs 0 | auto 0.73 FN 5->4 FP 7->4

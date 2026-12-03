@@ -1,0 +1,10 @@
+[messidor2] 1744 gradable images found, 4 ungradable dropped, 0 labelled images with no file under /home/retfound-laft-xai-dr/data/raw/messidor2
+[messidor2] exam pairing applied to 1740 of 1744 images
+[r8 cache] messidor2: 1744 images, 874 patients, split {'test': 1744}
+[A1] reusing quality reference /home/retfound-laft-xai-dr/data/cache_r8/eyepacs/quality_reference.json
+[r8 cache] 0 rows already done, 1744 to process with 5 workers
+  500/1744  3.3 img/s  eta 6.3 min
+  1000/1744  3.6 img/s  eta 3.4 min
+  1500/1744  3.4 img/s  eta 1.2 min
+[r8 cache] done: 1744 ok, 0 failed, 8.5 min -> /home/retfound-laft-xai-dr/data/cache_r8/messidor2
+[r8 cache] quality decisions: {'enhance': 1363, 'accept': 380, 'retake': 1}

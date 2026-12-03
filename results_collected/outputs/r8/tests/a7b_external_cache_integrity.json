@@ -1,0 +1,62 @@
+{
+ "messidor2": {
+  "n": 1744,
+  "missing_files": 0,
+  "lesions_rows": 1744,
+  "anatomy_rows": 1744,
+  "crops_rows": 1744,
+  "cache_idx_is_position": true,
+  "grades": {
+   "0": 1017,
+   "1": 270,
+   "2": 347,
+   "3": 75,
+   "4": 35
+  },
+  "split_all_test": true,
+  "two_image_patients": 870,
+  "ungradable_rule": 4,
+  "detail_median": 0.083,
+  "PASSED": true
+ },
+ "idrid": {
+  "n": 516,
+  "missing_files": 0,
+  "lesions_rows": 516,
+  "anatomy_rows": 516,
+  "crops_rows": 516,
+  "cache_idx_is_position": true,
+  "grades": {
+   "0": 168,
+   "1": 25,
+   "2": 168,
+   "3": 93,
+   "4": 62
+  },
+  "split_all_test": true,
+  "two_image_patients": 0,
+  "ungradable_rule": 3,
+  "detail_median": 0.0769,
+  "PASSED": true
+ },
+ "fdr26": {
+  "n": 2999,
+  "missing_files": 0,
+  "lesions_rows": 2999,
+  "anatomy_rows": 2999,
+  "crops_rows": 2999,
+  "cache_idx_is_position": true,
+  "grades": {
+   "0": 504,
+   "1": 701,
+   "2": 583,
+   "3": 632,
+   "4": 579
+  },
+  "split_all_test": true,
+  "two_image_patients": 742,
+  "ungradable_rule": 0,
+  "detail_median": 0.0523,
+  "PASSED": true
+ }
+}

@@ -1,0 +1,6 @@
+[05:15:47 UTC] stopped tools/seed2024_ext45\.sh (pid 317278)
+[05:15:47 UTC] stopped tools/final_chain\.sh (pid 284829)
+[05:15:47 UTC] stopped ^python run_all\.py (pid 301466)
+[05:15:47 UTC] waiting for the GPU to be idle
+[05:16:07 UTC] backed up epoch-30 artefacts to outputs/study/seed7/pre_ext914
+[05:16:07 UTC] resuming seed 7 from the S4 epoch-8 checkpoint (S4 epochs 9-14)

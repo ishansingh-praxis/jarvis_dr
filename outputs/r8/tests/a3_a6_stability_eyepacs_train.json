@@ -1,0 +1,37 @@
+{
+ "warm+gamma0.8": {
+  "raw": 1.25,
+  "colornorm": 0.095,
+  "graham_original": 0.146,
+  "graham": 0.124,
+  "masked_local_norm": 0.079
+ },
+ "cool+gamma1.25": {
+  "raw": 1.379,
+  "colornorm": 0.122,
+  "graham_original": 0.157,
+  "graham": 0.139,
+  "masked_local_norm": 0.09
+ },
+ "dark x0.7": {
+  "raw": 1.784,
+  "colornorm": 0.066,
+  "graham_original": 0.303,
+  "graham": 0.303,
+  "masked_local_norm": 0.12
+ },
+ "green-cast": {
+  "raw": 0.396,
+  "colornorm": 0.098,
+  "graham_original": 0.084,
+  "graham": 0.087,
+  "masked_local_norm": 0.064
+ },
+ "MEAN": {
+  "raw": 1.202,
+  "colornorm": 0.095,
+  "graham_original": 0.172,
+  "graham": 0.163,
+  "masked_local_norm": 0.088
+ }
+}

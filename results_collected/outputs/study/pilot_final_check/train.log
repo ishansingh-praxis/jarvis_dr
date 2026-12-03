@@ -1,0 +1,75 @@
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[setup] device = cuda  threads = 28
+[data] train=24575  val=1000
+[data] cache 1024px -> global 512px + 8 local crops of 320px fed at 288px
+[data] train grade counts = [18045, 1701, 3719, 619, 491]
+[noise] 900 of 24575 training images down-weighted (min weight 0.30)
+[A4] backbone: vit_large_patch16_224
+[resume] found outputs/study/pilot_final_check/checkpoint.pt - continuing the run instead of starting over
+[resume] LoRA adapters reinjected from saved ranks [13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]; model weights restored
+[A4] RETFound weights loaded from data/checkpoints/RETFound_MAE/pytorch_model.bin (matched 294, missing 0, unexpected 0, backbone coverage 100.0%)
+[A4] gradient checkpointing ON for the backbone blocks
+[A3] resuming: lesion-encoder transfer (if any) is already reflected in the loaded checkpoint
+[A4] resuming: LoRA ranks already reinjected above, skipping the calibration pass
+[A6] resuming: CORAL ladder already reflects the loaded checkpoint's model state
+[A6] ordinal ladder trains at head_lr * 10 (1.0 reproduces the old, effectively-frozen behaviour)
+[resume] continuing after stage 3 epoch 14 (global epoch 41, best score -1.0000 at epoch 0)
+
+======================================================================
+[stage 3/5] s3_unfreeze | 14 epochs
+  A2 ALPP trainable
+  unfrozen blocks 8/24, LoRA on
+  LRs: head 5.0e-05 | ladder 5.0e-04 | lora 5.0e-05 | backbone 2.0e-05
+  trainable 116,257,651 / 319,637,363 (36.372%)
+======================================================================
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[resume] optimizer/scheduler/EMA state restored for stage 3; continuing at epoch 15/14
+
+======================================================================
+[stage 4/5] s4_full | 1 epochs
+  A2 ALPP trainable
+  unfrozen blocks 24/24, LoRA on
+  LRs: head 2.0e-05 | ladder 2.0e-04 | lora 2.0e-05 | backbone 2.0e-05
+  trainable 318,586,739 / 319,637,363 (99.671%)
+======================================================================
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+  s4e1 step 0/200 loss=3.8139 (ord 0.543 hier 1.220 bnd 1.132 con 3.005 les 2.638 pa 0.002 xai 2.522@0.050) 1.60 img/s
+           [checkpoint] stage 4 epoch 1 step 25/200 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_final_check/checkpoint.pt
+  s4e1 step 25/200 loss=2.5992 (ord 0.349 hier 0.506 bnd 0.665 con 2.641 les 2.578 pa 0.002 xai 2.543@0.050) 3.44 img/s
+           [checkpoint] stage 4 epoch 1 step 50/200 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_final_check/checkpoint.pt
+  s4e1 step 50/200 loss=2.5130 (ord 0.323 hier 0.493 bnd 0.628 con 2.535 les 2.598 pa 0.002 xai 2.527@0.050) 3.57 img/s
+           [checkpoint] stage 4 epoch 1 step 75/200 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_final_check/checkpoint.pt
+  s4e1 step 75/200 loss=2.5420 (ord 0.331 hier 0.526 bnd 0.630 con 2.528 les 2.598 pa 0.002 xai 2.548@0.050) 3.62 img/s
+           [checkpoint] stage 4 epoch 1 step 100/200 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_final_check/checkpoint.pt
+  s4e1 step 100/200 loss=2.5665 (ord 0.341 hier 0.535 bnd 0.649 con 2.536 les 2.596 pa 0.002 xai 2.529@0.050) 3.74 img/s
+           [checkpoint] stage 4 epoch 1 step 125/200 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_final_check/checkpoint.pt
+  s4e1 step 125/200 loss=2.5660 (ord 0.340 hier 0.537 bnd 0.649 con 2.531 les 2.604 pa 0.002 xai 2.504@0.050) 3.74 img/s
+           [checkpoint] stage 4 epoch 1 step 150/200 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_final_check/checkpoint.pt
+  s4e1 step 150/200 loss=2.5313 (ord 0.333 hier 0.520 bnd 0.635 con 2.510 les 2.603 pa 0.002 xai 2.483@0.050) 3.76 img/s
+           [checkpoint] stage 4 epoch 1 step 175/200 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_final_check/checkpoint.pt
+  s4e1 step 175/200 loss=2.5490 (ord 0.336 hier 0.541 bnd 0.640 con 2.517 les 2.602 pa 0.002 xai 2.474@0.050) 3.78 img/s
+           [checkpoint] stage 4 epoch 1 step 200/200 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_final_check/checkpoint.pt
+  [sampling] realised class mix this epoch [0.491, 0.156, 0.239, 0.068, 0.046] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[s4_full e1] loss=2.5253 | QWK 0.7280 F1 0.5048 minRec 0.3926 | score 0.6388 | acc 0.7520 refAUC 0.9157 (557.4s)
+           screening: cleared  92.9% at NPV 0.9860 (target 0.985, MET) | thr 0.299 missed 13 | STDR AUC 0.9540
+           per-grade recall [0.863, 0.188, 0.562, 0.429, 0.471] | miner p90 H 1.47 boundary 0.14
+           saved new best (score 0.6388)
+           [checkpoint] stage 4 epoch 1 saved -> outputs/study/pilot_final_check/checkpoint.pt
+[stage 5] s5_crt: loaded best checkpoint (epoch 42); class-balanced sampling power -1.0
+
+======================================================================
+[stage 5/5] s5_crt | 0 epochs
+  A2 ALPP frozen (avoids a full-depth backward)
+  unfrozen blocks 0/24, LoRA off
+  LRs: head 3.0e-05 | ladder 3.0e-04 | lora 0.0e+00 | backbone 0.0e+00
+  trainable 14,220,571 / 319,637,363 (4.449%)
+======================================================================
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+
+[A9] lambda_XAI reached a peak of 0.0500 during this run - the attribution-consistency loss WAS applied.
+
+[A10] fitting calibrator on the validation split
+[A10] fitted temperature T = 0.8515
+
+[done] best selection score 0.6388 at epoch 42 | total 10.6 min | artefacts in outputs/study/pilot_final_check

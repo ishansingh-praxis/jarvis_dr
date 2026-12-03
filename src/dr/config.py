@@ -219,6 +219,10 @@ class XaiCfg:
     weight_schedule: tuple = (0.0, 0.0, 0.02, 0.05)
     ramp_within_stage: bool = True     # linearly ramp to the stage's value
     grounding_topk: int = 3            # lesion classes cited per explanation
+    # "dice": 1 - soft Dice at mask resolution (original; floors near 0.99 because the
+    # attribution is a 7x7 grid against ~0.1%-area lesions). "mass": -log of the
+    # attribution mass on lesion cells at the attribution grid (attribution_mass_loss).
+    loss: str = "dice"
 
 
 @dataclass
@@ -328,6 +332,10 @@ class StageCfg:
     # head stage sets -1.0 (class-balanced) so only the classifier is re-fit on balanced
     # data while the representation, learned under moderate resampling, stays untouched.
     sampling_power: float | None = None
+    # Correction stage (see CorrectionCfg): robustness augmentation, the under-grading penalty and
+    # epoch-level weight averaging are switched on ONLY in a stage with this set. False everywhere
+    # by default, so every existing stage plan behaves exactly as before.
+    corrections: bool = False
 
 
 def default_stages() -> tuple[StageCfg, ...]:
@@ -416,6 +424,33 @@ class DomainAdaptCfg:
 
 
 @dataclass
+class CorrectionCfg:
+    """The stage-5 correction stage (03_train.py --s5-correct N). Active only in a stage whose
+    StageCfg.corrections is True; inert otherwise. Each knob targets a measured seed-7 drawback:
+
+    * colour-temperature / white-balance + gamma jitter -> camera-colour subgroup gap, external shift
+    * JPEG / Gaussian-noise / Gaussian-blur corruption  -> compression / noise / low-quality fragility
+    * under-grading penalty (w_undergrade)              -> grade 2 sent to 0, grade 3-4 called < 3,
+                                                           external cohort graded too low
+    * uniform average of the stage's epoch weights       -> flat validation score (a flatter optimum)
+    All corruptions are applied inside the retinal circle only (the black surround stays exactly 0).
+    """
+    color_temp: float = 0.12              # R gain 1+t, B gain 1-t, t ~ U(-c, c)
+    green_gain: float = 0.05              # G gain ~ U(1-g, 1+g)
+    gamma_range: tuple = (0.8, 1.25)
+    color_p: float = 0.8
+    jpeg_p: float = 0.3
+    jpeg_quality: tuple = (30, 90)
+    noise_p: float = 0.3
+    noise_sigma: tuple = (0.01, 0.05)     # on the [0,1] scale
+    blur_p: float = 0.25
+    blur_sigma: tuple = (0.5, 1.5)        # pixels at the 1024 px cache resolution
+    # L_under = mean relu(y - E[grade])^2 + mean_k 1[y>k] * softplus(-cum_logit_k)
+    w_undergrade: float = 0.5
+    swa_start: int = 3                    # average the weights of stage epochs >= this (1-based)
+
+
+@dataclass
 class Config:
     quality: QualityCfg = field(default_factory=QualityCfg)
     preproc: PreprocCfg = field(default_factory=PreprocCfg)
@@ -430,6 +465,7 @@ class Config:
     sampling: SamplingCfg = field(default_factory=SamplingCfg)
     train: TrainCfg = field(default_factory=TrainCfg)
     domain_adapt: DomainAdaptCfg = field(default_factory=DomainAdaptCfg)
+    correct: CorrectionCfg = field(default_factory=CorrectionCfg)
     device: str = "auto"
     # component ablations for the model-comparison study; any of
     # {"moe", "fusion", "ordinal", "clinical", "xai", "local", "alpp",

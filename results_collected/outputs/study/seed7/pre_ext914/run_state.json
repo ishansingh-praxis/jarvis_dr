@@ -1,0 +1,247 @@
+{
+  "steps": {
+    "selftest": {
+      "status": "done",
+      "critical": true,
+      "seconds": 15.5,
+      "returncode": 0,
+      "started": "2026-11-30T10:22:44",
+      "log": "logs/selftest.log",
+      "note": ""
+    },
+    "download_eyepacs": {
+      "status": "done",
+      "critical": true,
+      "seconds": 1.5,
+      "returncode": 0,
+      "started": "2026-11-30T11:59:44",
+      "log": "logs/download_eyepacs.log",
+      "note": ""
+    },
+    "final_stats": {
+      "status": "failed_optional",
+      "critical": false,
+      "seconds": 0.0,
+      "returncode": 1,
+      "started": "2026-11-30T20:23:58",
+      "log": "logs/final_stats.log",
+      "note": "FileNotFoundError: no validation predictions in /home/retfound-laft-xai-dr/outputs/study/seed1337 - the evaluation step that writes them has not completed (see its log under /home/retfound-laft-xai-dr/outputs/study/logs)"
+    },
+    "paper_tables": {
+      "status": "done",
+      "critical": false,
+      "seconds": 0.8,
+      "returncode": 0,
+      "started": "2026-11-30T20:23:58",
+      "log": "logs/paper_tables.log",
+      "note": ""
+    },
+    "parameters": {
+      "status": "done",
+      "critical": false,
+      "seconds": 4.4,
+      "returncode": 0,
+      "started": "2026-11-30T10:25:52",
+      "log": "logs/parameters.log",
+      "note": ""
+    },
+    "report": {
+      "status": "done",
+      "critical": false,
+      "seconds": 1.0,
+      "returncode": 0,
+      "started": "2026-11-30T10:25:57",
+      "log": "logs/report.log",
+      "note": ""
+    },
+    "download_retfound": {
+      "status": "done",
+      "critical": true,
+      "seconds": 0.0,
+      "returncode": 0,
+      "started": "2026-11-30T11:59:46",
+      "log": "logs/download_retfound.log",
+      "note": ""
+    },
+    "download_lesions": {
+      "status": "done",
+      "critical": false,
+      "seconds": 1.7,
+      "returncode": 0,
+      "started": "2026-11-30T11:59:46",
+      "log": "logs/download_lesions.log",
+      "note": ""
+    },
+    "download_fdr26": {
+      "status": "done",
+      "critical": false,
+      "seconds": 145.5,
+      "returncode": 0,
+      "started": "2026-11-30T13:51:57",
+      "log": "logs/download_fdr26.log",
+      "note": ""
+    },
+    "preprocess": {
+      "status": "done",
+      "critical": true,
+      "seconds": 2389.6,
+      "returncode": 0,
+      "started": "2026-11-30T12:22:21",
+      "log": "logs/preprocess.log",
+      "note": ""
+    },
+    "preprocess_external": {
+      "status": "done",
+      "critical": false,
+      "seconds": 374.3,
+      "returncode": 0,
+      "started": "2026-11-30T13:54:23",
+      "log": "logs/preprocess_external.log",
+      "note": ""
+    },
+    "lesion_pretrain": {
+      "status": "done",
+      "critical": false,
+      "seconds": 687.1,
+      "returncode": 0,
+      "started": "2026-11-30T13:02:12",
+      "log": "logs/lesion_pretrain.log",
+      "note": ""
+    },
+    "train_seed1337": {
+      "status": "done",
+      "critical": true,
+      "seconds": 15618.7,
+      "returncode": 0,
+      "started": "2026-11-30T20:29:35",
+      "log": "logs/train_seed1337.log",
+      "note": ""
+    },
+    "eval_val_seed1337": {
+      "status": "done",
+      "critical": true,
+      "seconds": 386.7,
+      "returncode": 0,
+      "started": "2026-12-01T00:49:54",
+      "log": "logs/eval_val_seed1337.log",
+      "note": ""
+    },
+    "eval_test_seed1337": {
+      "status": "done",
+      "critical": true,
+      "seconds": 890.1,
+      "returncode": 0,
+      "started": "2026-12-01T03:31:16",
+      "log": "logs/eval_test_seed1337.log",
+      "note": ""
+    },
+    "eval_external_seed1337": {
+      "status": "done",
+      "critical": false,
+      "seconds": 251.8,
+      "returncode": 0,
+      "started": "2026-12-01T01:13:06",
+      "log": "logs/eval_external_seed1337.log",
+      "note": ""
+    },
+    "train_predictions": {
+      "status": "done",
+      "critical": false,
+      "seconds": 1249.6,
+      "returncode": 0,
+      "started": "2026-12-01T03:10:20",
+      "log": "logs/train_predictions.log",
+      "note": ""
+    },
+    "label_noise": {
+      "status": "done",
+      "critical": false,
+      "seconds": 1.4,
+      "returncode": 0,
+      "started": "2026-12-01T03:31:10",
+      "log": "logs/label_noise.log",
+      "note": ""
+    },
+    "train_seed2024": {
+      "status": "done",
+      "critical": true,
+      "seconds": 46689.0,
+      "returncode": 0,
+      "started": "2026-12-01T03:46:06",
+      "log": "logs/train_seed2024.log",
+      "note": ""
+    },
+    "eval_val_seed2024": {
+      "status": "done",
+      "critical": true,
+      "seconds": 393.5,
+      "returncode": 0,
+      "started": "2026-12-01T16:44:15",
+      "log": "logs/eval_val_seed2024.log",
+      "note": ""
+    },
+    "eval_test_seed2024": {
+      "status": "done",
+      "critical": true,
+      "seconds": 924.4,
+      "returncode": 0,
+      "started": "2026-12-01T16:50:49",
+      "log": "logs/eval_test_seed2024.log",
+      "note": ""
+    },
+    "eval_external_seed2024": {
+      "status": "done",
+      "critical": false,
+      "seconds": 249.5,
+      "returncode": 0,
+      "started": "2026-12-01T17:06:13",
+      "log": "logs/eval_external_seed2024.log",
+      "note": ""
+    },
+    "train_seed7": {
+      "status": "done",
+      "critical": true,
+      "seconds": 36994.4,
+      "returncode": 0,
+      "started": "2026-12-01T17:10:29",
+      "log": "logs/train_seed7.log",
+      "note": ""
+    },
+    "eval_val_seed7": {
+      "status": "done",
+      "critical": true,
+      "seconds": 459.6,
+      "returncode": 0,
+      "started": "2026-12-02T03:27:03",
+      "log": "logs/eval_val_seed7.log",
+      "note": ""
+    },
+    "eval_test_seed7": {
+      "status": "done",
+      "critical": true,
+      "seconds": 915.6,
+      "returncode": 0,
+      "started": "2026-12-02T03:34:43",
+      "log": "logs/eval_test_seed7.log",
+      "note": ""
+    },
+    "eval_external_seed7": {
+      "status": "done",
+      "critical": false,
+      "seconds": 248.7,
+      "returncode": 0,
+      "started": "2026-12-02T03:49:58",
+      "log": "logs/eval_external_seed7.log",
+      "note": ""
+    },
+    "screening": {
+      "status": "done",
+      "critical": false,
+      "seconds": 4721.2,
+      "returncode": 0,
+      "started": "2026-12-02T03:54:07",
+      "log": "logs/screening.log",
+      "note": ""
+    }
+  }
+}

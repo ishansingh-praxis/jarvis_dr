@@ -1,0 +1,8 @@
+
+===== 2026-11-30T11:59:46  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/11_download_lesions.py --out /home/retfound-laft-xai-dr/data/raw/lesion
+[skip] ddr already extracted at /home/retfound-laft-xai-dr/data/raw/lesion/ddr
+
+[lesion] annotations available:
+         ddr   :   757 images  {'MA': 757, 'HE': 757, 'EX_H': 757, 'EX_S': 757}
+
+[next] python scripts/10_lesion_pretrain.py

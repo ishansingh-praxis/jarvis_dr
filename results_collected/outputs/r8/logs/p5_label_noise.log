@@ -1,0 +1,85 @@
+===== 2026-12-02T12:52:37 /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r8/scripts/r8_05_label_noise.py --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --out /home/retfound-laft-xai-dr/outputs/r8/label_noise
+[noise] backbone: RETFound weights loaded from /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin (matched 294, missing 0, unexpected 0, backbone coverage 100.0%)
+    train: 16 imgs  12.8 img/s
+    train: 336 imgs  16.6 img/s
+    train: 656 imgs  16.6 img/s
+    train: 976 imgs  16.8 img/s
+    train: 1296 imgs  16.9 img/s
+    train: 1616 imgs  16.6 img/s
+    train: 1936 imgs  16.4 img/s
+    train: 2256 imgs  16.2 img/s
+    train: 2576 imgs  16.1 img/s
+    train: 2896 imgs  15.9 img/s
+    train: 3216 imgs  15.9 img/s
+    train: 3536 imgs  15.8 img/s
+    train: 3856 imgs  15.8 img/s
+    train: 4176 imgs  15.8 img/s
+    train: 4496 imgs  15.8 img/s
+    train: 4816 imgs  15.7 img/s
+    train: 5136 imgs  15.7 img/s
+    train: 5456 imgs  15.7 img/s
+    train: 5776 imgs  15.7 img/s
+    train: 6096 imgs  15.7 img/s
+    train: 6416 imgs  15.7 img/s
+    train: 6736 imgs  15.7 img/s
+    train: 7056 imgs  15.7 img/s
+    train: 7376 imgs  15.7 img/s
+    train: 7696 imgs  15.6 img/s
+    train: 8016 imgs  15.7 img/s
+    train: 8336 imgs  15.7 img/s
+    train: 8656 imgs  15.6 img/s
+    train: 8976 imgs  15.5 img/s
+    train: 9296 imgs  15.5 img/s
+    train: 9616 imgs  15.4 img/s
+    train: 9936 imgs  15.3 img/s
+    train: 10256 imgs  15.3 img/s
+    train: 10576 imgs  15.2 img/s
+    train: 10896 imgs  15.2 img/s
+    train: 11216 imgs  15.2 img/s
+    train: 11536 imgs  15.2 img/s
+    train: 11856 imgs  15.1 img/s
+    train: 12176 imgs  15.1 img/s
+    train: 12496 imgs  15.0 img/s
+    train: 12816 imgs  15.0 img/s
+    train: 13136 imgs  15.0 img/s
+    train: 13456 imgs  15.0 img/s
+    train: 13776 imgs  14.9 img/s
+    train: 14096 imgs  14.9 img/s
+    train: 14416 imgs  14.9 img/s
+    train: 14736 imgs  14.9 img/s
+    train: 15056 imgs  14.9 img/s
+    train: 15376 imgs  14.8 img/s
+    train: 15696 imgs  14.8 img/s
+    train: 16016 imgs  14.8 img/s
+    train: 16336 imgs  14.7 img/s
+    train: 16656 imgs  14.7 img/s
+    train: 16976 imgs  14.7 img/s
+    train: 17296 imgs  14.7 img/s
+    train: 17616 imgs  14.7 img/s
+    train: 17936 imgs  14.7 img/s
+    train: 18256 imgs  14.7 img/s
+    train: 18576 imgs  14.7 img/s
+    train: 18896 imgs  14.7 img/s
+    train: 19216 imgs  14.6 img/s
+    train: 19536 imgs  14.7 img/s
+    train: 19856 imgs  14.7 img/s
+    train: 20176 imgs  14.7 img/s
+    train: 20496 imgs  14.7 img/s
+    train: 20816 imgs  14.7 img/s
+    train: 21136 imgs  14.7 img/s
+    train: 21456 imgs  14.6 img/s
+    train: 21776 imgs  14.6 img/s
+    train: 22096 imgs  14.5 img/s
+    train: 22416 imgs  14.5 img/s
+    train: 22736 imgs  14.5 img/s
+    train: 23056 imgs  14.4 img/s
+    train: 23376 imgs  14.4 img/s
+    train: 23696 imgs  14.4 img/s
+    train: 24016 imgs  14.4 img/s
+    train: 24336 imgs  14.4 img/s
+[noise] fold 1/5 done
+[noise] fold 2/5 done
+[noise] fold 3/5 done
+[noise] fold 4/5 done
+[noise] fold 5/5 done
+[noise] {"n_train": 24575, "oof_qwk": 0.44207840011627575, "suspect": 2406, "suspect_with_fellow_support": 243, "retake_downweighted": 110, "weight_counts": {"1.0": 22085, "0.7": 2139, "0.4": 241, "0.3": 110}, "suspect_by_grade": {"0": 1805, "1": 135, "2": 358, "3": 58, "4": 50}}

@@ -1,0 +1,58 @@
+{
+  "backbone_params": 305359872,
+  "model_total_params": 319637363,
+  "retfound_load_report": {
+    "loaded": true,
+    "path": "data/checkpoints/RETFound_MAE/pytorch_model.bin",
+    "matched_tensors": 294,
+    "checkpoint_tensors": 294,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "backbone_coverage": 1.0
+  },
+  "s3_unfreeze": {
+    "epochs": 14,
+    "trainable_params": 116257651,
+    "total_params": 319637363,
+    "trainable_pct": 36.372,
+    "unfrozen_blocks": 8,
+    "total_blocks": 24,
+    "lora_trainable": true,
+    "lr": {
+      "head": 5e-05,
+      "ladder": 0.0005,
+      "lora": 5e-05,
+      "backbone": 2e-05
+    }
+  },
+  "s4_full": {
+    "epochs": 4,
+    "trainable_params": 318586739,
+    "total_params": 319637363,
+    "trainable_pct": 99.671,
+    "unfrozen_blocks": 24,
+    "total_blocks": 24,
+    "lora_trainable": true,
+    "lr": {
+      "head": 2e-05,
+      "ladder": 0.0002,
+      "lora": 2e-05,
+      "backbone": 2e-05
+    }
+  },
+  "s5_crt": {
+    "epochs": 0,
+    "trainable_params": 14220571,
+    "total_params": 319637363,
+    "trainable_pct": 4.449,
+    "unfrozen_blocks": 0,
+    "total_blocks": 24,
+    "lora_trainable": false,
+    "lr": {
+      "head": 3e-05,
+      "ladder": 0.00030000000000000003,
+      "lora": 0.0,
+      "backbone": 0.0
+    }
+  }
+}

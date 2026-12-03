@@ -1,0 +1,38 @@
+
+===== 2026-12-03T08:04:02  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/26_final_evaluation.py --test /home/retfound-laft-xai-dr/outputs/study/comparison/predictions_complete.npz --out /home/retfound-laft-xai-dr/outputs/study/final_matched --baseline abl_no_crop_moe=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_abl_no_crop_moe.npz --baseline abl_no_fusion=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_abl_no_fusion.npz --baseline abl_no_local=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_abl_no_local.npz --baseline convnext_tiny=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_convnext_tiny.npz --baseline deit_small=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_deit_small.npz --baseline densenet121=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_densenet121.npz --baseline dinov2_small=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_dinov2_small.npz --baseline efficientnet_b0=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_efficientnet_b0.npz --baseline mobilenetv3_large=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_mobilenetv3_large.npz --baseline regnety_016=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_regnety_016.npz --baseline resnet18=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_resnet18.npz --baseline resnet50=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_resnet50.npz --baseline resnext50=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_resnext50.npz --baseline retfound_full=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_retfound_full.npz --baseline retfound_linear=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_retfound_linear.npz --baseline swin_tiny=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_swin_tiny.npz --baseline vit_base=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_vit_base.npz --baseline vit_small=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_vit_small.npz --baseline vit_small_linear=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_vit_small_linear.npz --baseline vit_small_lora=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_vit_small_lora.npz --baseline vit_tiny=/home/retfound-laft-xai-dr/outputs/study/comparison/predictions_vit_tiny.npz
+[val] no validation predictions: only the saved argmax decoder is used
+# Final evaluation
+
+Patient-level bootstrap 95% CI, 1000 resamples. QWK cut-points fitted on validation: `n/a (no validation set given)`.
+
+| cohort | decoder | n | QWK | macro-F1 | accuracy | min recall | refAUC | STDR AUC |
+|---|---|---|---|---|---|---|---|---|
+| EyePACS test | as_saved | 5266 | 0.741 [0.715, 0.764] | 0.515 [0.485, 0.541] | 0.753 [0.739, 0.766] | 0.274 [0.227, 0.323] | 0.916 [0.904, 0.928] | 0.955 [0.940, 0.967] |
+
+## Paired comparison vs baselines (primary minus baseline, Holm-adjusted p)
+
+| baseline | dQWK [CI] | p_holm | dMacro-F1 [CI] | p_holm | refAUC p_holm | STDR AUC p_holm | McNemar p_holm |
+|---|---|---|---|---|---|---|---|
+| abl_no_crop_moe | -0.034 [-0.050, -0.018] | 0.021 | -0.025 [-0.051, -0.000] | 0.088 | 0.443 | 1 | 1.7e-15 |
+| abl_no_fusion | +0.009 [-0.006, +0.025] | 0.198 | +0.038 [+0.014, +0.062] | 0.021 | 0.443 | 1 | 1 |
+| abl_no_local | +0.098 [+0.077, +0.116] | 0.021 | +0.038 [+0.014, +0.061] | 0.021 | 7.2e-16 | 1 | 3.09e-23 |
+| convnext_tiny | +0.741 [+0.715, +0.764] | 0.021 | +0.346 [+0.316, +0.372] | 0.021 | 3.08e-276 | 5e-88 | 0.138 |
+| deit_small | +0.741 [+0.715, +0.764] | 0.021 | +0.346 [+0.316, +0.372] | 0.021 | 3.13e-297 | 2.69e-105 | 0.138 |
+| densenet121 | +0.105 [+0.080, +0.129] | 0.021 | +0.042 [+0.012, +0.067] | 0.021 | 3.45e-11 | 1 | 0.0553 |
+| dinov2_small | +0.741 [+0.715, +0.764] | 0.021 | +0.346 [+0.316, +0.372] | 0.021 | 5.94e-228 | 8.26e-77 | 0.138 |
+| efficientnet_b0 | +0.134 [+0.108, +0.161] | 0.021 | +0.036 [+0.008, +0.063] | 0.064 | 3.22e-14 | 0.14 | 1 |
+| mobilenetv3_large | +0.116 [+0.092, +0.142] | 0.021 | +0.037 [+0.005, +0.067] | 0.064 | 1.19e-13 | 1 | 1 |
+| regnety_016 | +0.090 [+0.063, +0.117] | 0.021 | +0.017 [-0.014, +0.045] | 0.276 | 1.07e-06 | 1 | 0.108 |
+| resnet18 | +0.180 [+0.149, +0.208] | 0.021 | +0.087 [+0.057, +0.117] | 0.021 | 1.19e-29 | 0.0203 | 2.13e-08 |
+| resnet50 | +0.169 [+0.141, +0.197] | 0.021 | +0.059 [+0.028, +0.089] | 0.021 | 1.22e-16 | 0.286 | 1.03e-08 |
+| resnext50 | +0.112 [+0.086, +0.136] | 0.021 | +0.042 [+0.013, +0.070] | 0.05 | 1.52e-06 | 1 | 0.728 |
+| retfound_full | +0.623 [+0.578, +0.664] | 0.021 | +0.293 [+0.258, +0.323] | 0.021 | 4.16e-152 | 2.78e-52 | 2.13e-08 |
+| retfound_linear | +0.509 [+0.461, +0.548] | 0.021 | +0.240 [+0.205, +0.272] | 0.021 | 3.09e-109 | 1.11e-25 | 6.14e-11 |
+| swin_tiny | +0.741 [+0.715, +0.764] | 0.021 | +0.346 [+0.316, +0.372] | 0.021 | 0 | 1.14e-111 | 0.138 |
+| vit_base | +0.741 [+0.715, +0.764] | 0.021 | +0.346 [+0.316, +0.372] | 0.021 | 1.2e-226 | 1.53e-77 | 0.138 |
+| vit_small | +0.585 [+0.545, +0.624] | 0.021 | +0.273 [+0.240, +0.305] | 0.021 | 5.15e-165 | 4.02e-48 | 6.75e-30 |
+| vit_small_linear | +0.267 [+0.228, +0.303] | 0.021 | +0.122 [+0.091, +0.152] | 0.021 | 3.34e-47 | 0.000273 | 0.057 |
+| vit_small_lora | +0.160 [+0.131, +0.189] | 0.021 | +0.054 [+0.020, +0.084] | 0.021 | 3.8e-22 | 0.286 | 0.728 |
+| vit_tiny | +0.414 [+0.372, +0.454] | 0.021 | +0.202 [+0.169, +0.232] | 0.021 | 1.02e-86 | 2.25e-16 | 6.2e-09 |
+
+[saved] /home/retfound-laft-xai-dr/outputs/study/final_matched/final_evaluation.json

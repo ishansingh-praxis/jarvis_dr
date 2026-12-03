@@ -1,0 +1,39 @@
+===== 2026-12-02T12:17:01 /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r8/scripts/r8_01_audit.py --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --out /home/retfound-laft-xai-dr/outputs/r8/audit
+{
+ "n_images": 35108,
+ "split": {
+  "train": 24575,
+  "val": 5267,
+  "test": 5266
+ },
+ "near_duplicate_pairs": 676830,
+ "cross_split_pairs_different_patient": 312472,
+ "duplicate_pairs_with_different_grade": 283951,
+ "usual_disc_side": {
+  "left": "left",
+  "right": "right"
+ },
+ "possibly_inverted": {
+  "test": 2020,
+  "train": 9574,
+  "val": 2026
+ },
+ "quality_decision": {
+  "test": {
+   "accept": 3458,
+   "enhance": 1797,
+   "retake": 11
+  },
+  "train": {
+   "accept": 16419,
+   "enhance": 8046,
+   "retake": 110
+  },
+  "val": {
+   "accept": 3543,
+   "enhance": 1690,
+   "retake": 34
+  }
+ }
+}
+[colour ref] LAB mean [107.0, 141.2, 149.3] std [25.9, 6.8, 7.2]

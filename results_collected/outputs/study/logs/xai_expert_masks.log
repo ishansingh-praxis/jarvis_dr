@@ -1,0 +1,54 @@
+
+===== 2026-12-02T05:12:48  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/21_xai_evaluation.py --ckpt /home/retfound-laft-xai-dr/outputs/study/seed7/best.pt --cache /home/retfound-laft-xai-dr/data/cache --ref-masks idrid_ddr --lesion-root /home/retfound-laft-xai-dr/data/raw/lesion --pretrain-sources /home/retfound-laft-xai-dr/outputs/study/lesion_pretrain/sources.json --n 120 --device cuda --out /home/retfound-laft-xai-dr/outputs/study/seed7/xai_evaluation_expert_masks.json
+
+===== 2026-12-02T13:01:50  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/21_xai_evaluation.py --ckpt /home/retfound-laft-xai-dr/outputs/study/seed7/best.pt --cache /home/retfound-laft-xai-dr/data/cache --ref-masks idrid_ddr --lesion-root /home/retfound-laft-xai-dr/data/raw/lesion --pretrain-sources /home/retfound-laft-xai-dr/outputs/study/lesion_pretrain/sources.json --n 120 --device cuda --out /home/retfound-laft-xai-dr/outputs/study/seed7/xai_evaluation_expert_masks.json
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[setup] device=cuda  ckpt epoch=30 stage=s3_unfreeze
+[data] lesion sources found: ['ddr', 'idrid']; lesion pretraining used: ['ddr'] (/home/retfound-laft-xai-dr/outputs/study/lesion_pretrain/sources.json)
+[data]   ddr   :  120 images scored (held_out, held-out split of lesion pretraining)
+[data]   idrid :   81 images scored (external, never seen by lesion pretraining)
+[data] idrid_ddr: scoring attribution on 201 ophthalmologist-annotated images
+    1/201  0.18 img/s
+    21/201  0.26 img/s
+    41/201  0.26 img/s
+    61/201  0.27 img/s
+    81/201  0.27 img/s
+    101/201  0.27 img/s
+    121/201  0.26 img/s
+    141/201  0.25 img/s
+    161/201  0.23 img/s
+    181/201  0.23 img/s
+    201/201  0.23 img/s
+
+[write] /home/retfound-laft-xai-dr/outputs/study/seed7/xai_evaluation_expert_masks.json
+
+metric                           mean   median
+area_saliency_ge_0.5           0.0249   0.0203
+area_lesion_union              0.0153   0.0064
+dice_at_0.5                    0.0647   0.0385
+dice_ceiling                   0.4816   0.4571
+dice_normalised                0.1548   0.0886
+attribution_auroc              0.7691   0.7885
+attribution_auprc              0.0609   0.0319
+auprc_lift                    11.9797   3.4684
+energy_pointing_game           0.0345   0.0166
+concentration_ratio            2.8247   2.5013
+pointing_game                  0.1026   0.0000
+
+mean by source                   ddr (held)   idrid (exte)
+dice_normalised                      0.1453         0.1681
+attribution_auroc                    0.7668         0.7723
+auprc_lift                          16.1372         6.1285
+energy_pointing_game                 0.0218         0.0525
+pointing_game                        0.0526         0.1728
+n                                       114             81
+
+mean by explanation method          gradcam  lesion_evidence        attention
+attribution_auroc                     0.7691           0.7962           0.5462
+auprc_lift                           11.9797          10.8888           1.8854
+concentration_ratio                   2.8247           9.9654           0.9267
+energy_pointing_game                  0.0345           0.1138           0.0160
+dice_normalised                       0.1548           0.1757           0.0197
+pointing_game                         0.1026           0.2000           0.0000
+pointing_game_tol                     0.1744           0.2974           0.0308

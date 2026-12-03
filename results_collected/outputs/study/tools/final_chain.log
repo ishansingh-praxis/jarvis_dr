@@ -1,0 +1,16 @@
+[14:30:35 UTC] waiting for seed 2024 to be fully evaluated
+[14:39:54 UTC] restarted with the design A ensemble steps added (user approved)
+[14:39:54 UTC] waiting for seed 2024 to be fully evaluated
+[15:06:14 UTC] restarted with error analysis for seeds 2024 and 7 (user approved)
+[15:06:14 UTC] waiting for seed 2024 to be fully evaluated
+[17:11:17 UTC] seed 2024 evaluated
+[17:11:44 UTC] comparison 1337 vs 2024 written
+[17:11:49 UTC] error analysis seed 2024 written
+[17:11:49 UTC] design A seed 2024: extracting embeddings
+[18:55:49 UTC] design A seed 2024: training head
+[18:55:56 UTC] design A seed 2024: balanced decoder on the head
+[18:56:46 UTC] design A seed 2024: done -> outputs/study/seed2024/fellow_head
+[18:56:46 UTC] waiting for seed 7 to be fully evaluated
+[03:54:52 UTC] seed 7 evaluated
+[03:54:58 UTC] error analysis seed 7 written
+[03:54:58 UTC] design A seed 7: extracting embeddings

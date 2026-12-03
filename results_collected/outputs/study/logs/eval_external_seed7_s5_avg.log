@@ -1,0 +1,11 @@
+===== 2026-12-02T12:53:47  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/04_evaluate.py --ckpt /home/retfound-laft-xai-dr/outputs/study/seed7_s5/seed7_s5_avg/best.pt --cache /home/retfound-laft-xai-dr/data/cache_external --split test --predictions-only --tta --pred-tag external --out /home/retfound-laft-xai-dr/outputs/study/seed7_s5/seed7_s5_avg/evaluation_external.json --device auto
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[amp] inference autocast bf16
+[setup] device=cuda  checkpoint epoch=60 stage=s5_correct_avg  GLA-LoRA ranks=[16, 10, 9, 10, 11, 10, 10, 10, 9, 10, 11, 10, 8, 9, 9, 8, 10, 8, 9, 8, 9, 9, 7, 4]
+[setup] global 512px + 8 crops of 320px fed at 288px
+[data] test split: 2999 images, 1918 patients
+[infer] TTA enabled: averaging original + horizontal-flip views
+[infer] 2999 images in 420.2s
+[saved] per-image predictions -> /home/retfound-laft-xai-dr/outputs/study/seed7_s5/seed7_s5_avg/predictions_test_tta_external.npz
+[done] predictions-only pass: QWK=0.6979 -> /home/retfound-laft-xai-dr/outputs/study/seed7_s5/seed7_s5_avg/evaluation_external.json

@@ -1,0 +1,13 @@
+{
+ "r8_preproc": "raw",
+ "no_alpp": true,
+ "lesion_weight": 0.3,
+ "lesion_on": true,
+ "robust_from_stage": 0,
+ "contrastive_weight": 0.0,
+ "crop_size": 320,
+ "source": "FINAL R8 recipe, decided 3 Dec 2026 ~8:15 PM IST (user: 'use your intelligence to decide the final one'). Changes vs v1 (final_settings_v1_3dec.json, stopped at the epoch-16 check): raw instead of RMLN-LC, robustness augmentation only in the stage-5 corrections (as R7), contrastive loss off. Everything else unchanged. | 3 Dec ~9 PM IST (user: 'fix it now'): stage 4 made a real full fine-tune (backbone lr 1e-4, layer decay 0.75) - with the global 0.65 its newly unfrozen blocks trained at <=2% of the LR and stage 4 plateaued in every run.",
+ "stage_overrides": [
+  "s4_full:backbone_lr=1e-4,layer_decay=0.75"
+ ]
+}

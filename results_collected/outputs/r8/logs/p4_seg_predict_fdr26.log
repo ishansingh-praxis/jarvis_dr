@@ -1,0 +1,4 @@
+===== 2026-12-02T12:56:36 /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r8/scripts/r8_04_lesion_segmenter.py predict --cache /home/retfound-laft-xai-dr/data/cache_r8/fdr26
+  8/2999 (6.7 img/s)
+  1608/2999 (15.4 img/s)
+[seg predict] 2999 images -> /home/retfound-laft-xai-dr/data/cache_r8/fdr26/lesions.npy, crops.npy (3.2 min)

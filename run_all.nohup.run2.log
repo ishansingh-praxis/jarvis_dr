@@ -1,0 +1,1114 @@
+[20:29:33] ==============================================================================
+[20:29:33] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[20:29:35] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[20:29:35] disk: 106 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[20:29:35] preflight OK
+[20:29:35] == selftest: already done (15.5s) - skipping
+[20:29:35] == download_eyepacs: already done (1.5s) - skipping
+[20:29:35] == download_retfound: already done (0.0s) - skipping
+[20:29:35] == download_lesions: already done (1.7s) - skipping
+[20:29:35] == download_fdr26: already done (145.5s) - skipping
+[20:29:35] == preprocess: already done (2389.6s) - skipping
+[20:29:35] == preprocess_external: already done (374.3s) - skipping
+[20:29:35] == lesion_pretrain: already done (687.1s) - skipping
+[20:29:35] == train_seed1337: staged training, seed 1337 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[train_seed1337] [setup] device = cuda  threads = 28
+[train_seed1337] [data] train=24575  val=5000
+[train_seed1337] [data] cache 1024px -> global 512px + 8 local crops of 320px fed at 288px
+[train_seed1337] [data] train grade counts = [18045, 1701, 3719, 619, 491]
+[train_seed1337] /home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+[train_seed1337]   self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[train_seed1337] [A4] backbone: vit_large_patch16_224
+[train_seed1337] [resume] found /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt - continuing the run instead of starting over
+[train_seed1337] [resume] LoRA adapters reinjected from saved ranks [13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]; model weights restored
+[train_seed1337] [A4] RETFound weights loaded from /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin (matched 294, missing 0, unexpected 0, backbone coverage 100.0%)
+[train_seed1337] [A4] gradient checkpointing ON for the backbone blocks
+[train_seed1337] [A3] resuming: lesion-encoder transfer (if any) is already reflected in the loaded checkpoint
+[train_seed1337] [A4] resuming: LoRA ranks already reinjected above, skipping the calibration pass
+[train_seed1337] [A6] resuming: CORAL ladder already reflects the loaded checkpoint's model state
+[train_seed1337] [A6] ordinal ladder trains at head_lr * 10 (1.0 reproduces the old, effectively-frozen behaviour)
+[train_seed1337] [resume] continuing after stage 3 epoch 14 (global epoch 31, best score 0.5773 at epoch 24)
+[train_seed1337] 
+[train_seed1337] ======================================================================
+[train_seed1337] [stage 3/5] s3_unfreeze | 14 epochs
+[train_seed1337]   A2 ALPP trainable
+[train_seed1337]   unfrozen blocks 8/24, LoRA on
+[train_seed1337]   LRs: head 5.0e-05 | ladder 5.0e-04 | lora 5.0e-05 | backbone 5.0e-06
+[train_seed1337]   trainable 116,257,651 / 319,637,363 (36.372%)
+[train_seed1337] ======================================================================
+[train_seed1337] [amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[train_seed1337] [resume] optimizer/scheduler/EMA state restored for stage 3; continuing at epoch 15/14
+[train_seed1337] 
+[train_seed1337] ======================================================================
+[train_seed1337] [stage 4/5] s4_full | 14 epochs
+[train_seed1337]   A2 ALPP trainable
+[train_seed1337]   unfrozen blocks 24/24, LoRA on
+[train_seed1337]   LRs: head 2.0e-05 | ladder 2.0e-04 | lora 2.0e-05 | backbone 5.0e-06
+[train_seed1337]   trainable 318,586,739 / 319,637,363 (99.671%)
+[train_seed1337] ======================================================================
+[train_seed1337] [amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[train_seed1337] [stage 4] resetting patience counter (was 7 epochs stale from the previous stage) - this stage gets its own 8-epoch budget
+[train_seed1337]   s4e1 step 0/375 loss=1.9104 (ord 0.186 hier 0.305 bnd 0.300 con 2.707 les 2.621 pa 0.001 xai 0.991@0.022) 2.42 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 25/375 loss=2.1064 (ord 0.247 hier 0.291 bnd 0.441 con 2.884 les 2.610 pa 0.001 xai 0.990@0.022) 8.10 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 50/375 loss=2.1266 (ord 0.247 hier 0.298 bnd 0.449 con 2.930 les 2.611 pa 0.001 xai 0.990@0.022) 8.56 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 75/375 loss=2.1245 (ord 0.250 hier 0.291 bnd 0.452 con 2.933 les 2.606 pa 0.001 xai 0.990@0.022) 8.63 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 100/375 loss=2.1544 (ord 0.257 hier 0.299 bnd 0.468 con 2.969 les 2.606 pa 0.001 xai 0.990@0.022) 8.68 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 125/375 loss=2.1632 (ord 0.259 hier 0.304 bnd 0.473 con 2.970 les 2.611 pa 0.001 xai 0.990@0.022) 8.72 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 150/375 loss=2.1717 (ord 0.263 hier 0.307 bnd 0.478 con 2.976 les 2.611 pa 0.001 xai 0.990@0.022) 8.74 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 175/375 loss=2.1797 (ord 0.265 hier 0.313 bnd 0.484 con 2.978 les 2.609 pa 0.001 xai 0.990@0.022) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 200/375 loss=2.1779 (ord 0.266 hier 0.311 bnd 0.484 con 2.976 les 2.613 pa 0.001 xai 0.990@0.022) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 225/375 loss=2.1795 (ord 0.267 hier 0.309 bnd 0.487 con 2.975 les 2.618 pa 0.001 xai 0.990@0.022) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 250/375 loss=2.1862 (ord 0.268 hier 0.312 bnd 0.491 con 2.989 les 2.616 pa 0.001 xai 0.990@0.022) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 275/375 loss=2.1911 (ord 0.270 hier 0.315 bnd 0.494 con 2.989 les 2.618 pa 0.001 xai 0.990@0.022) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 300/375 loss=2.1933 (ord 0.269 hier 0.316 bnd 0.494 con 2.994 les 2.618 pa 0.001 xai 0.990@0.022) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 325/375 loss=2.2024 (ord 0.272 hier 0.320 bnd 0.500 con 3.001 les 2.617 pa 0.001 xai 0.990@0.022) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e1 step 350/375 loss=2.1993 (ord 0.270 hier 0.321 bnd 0.496 con 2.999 les 2.617 pa 0.001 xai 0.990@0.022) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 1 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.383, 0.201, 0.251, 0.104, 0.061] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1863 >= 1.1859 raw)
+[train_seed1337] [s4_full e1] loss=2.1973 | QWK 0.7101 F1 0.4860 minRec 0.3270 | score 0.5663 | acc 0.7420 refAUC 0.8960 (971.9s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9852 (target 0.985, MET) | thr 0.492 missed 70 | STDR AUC 0.9533
+[train_seed1337]            per-grade recall [0.876, 0.158, 0.423, 0.4, 0.58] | miner p90 H 1.56 boundary 0.16
+[train_seed1337]            [checkpoint] stage 4 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 0/375 loss=2.0177 (ord 0.219 hier 0.349 bnd 0.384 con 2.663 les 2.612 pa 0.001 xai 0.990@0.024) 4.91 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 25/375 loss=2.1858 (ord 0.267 hier 0.319 bnd 0.494 con 2.967 les 2.612 pa 0.001 xai 0.990@0.024) 8.41 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 50/375 loss=2.1880 (ord 0.266 hier 0.323 bnd 0.497 con 2.946 les 2.620 pa 0.001 xai 0.990@0.024) 8.66 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 75/375 loss=2.2040 (ord 0.270 hier 0.317 bnd 0.505 con 2.981 les 2.611 pa 0.001 xai 0.990@0.024) 8.75 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 100/375 loss=2.2186 (ord 0.270 hier 0.321 bnd 0.505 con 3.004 les 2.616 pa 0.001 xai 0.990@0.024) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 125/375 loss=2.2375 (ord 0.275 hier 0.325 bnd 0.517 con 3.026 les 2.622 pa 0.001 xai 0.990@0.024) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 150/375 loss=2.2195 (ord 0.271 hier 0.322 bnd 0.504 con 3.013 les 2.619 pa 0.001 xai 0.990@0.024) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 175/375 loss=2.2194 (ord 0.271 hier 0.323 bnd 0.503 con 3.014 les 2.620 pa 0.001 xai 0.990@0.024) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 200/375 loss=2.2057 (ord 0.269 hier 0.319 bnd 0.496 con 2.997 les 2.617 pa 0.001 xai 0.990@0.024) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 225/375 loss=2.2091 (ord 0.270 hier 0.319 bnd 0.501 con 3.000 les 2.621 pa 0.001 xai 0.990@0.024) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 250/375 loss=2.2156 (ord 0.272 hier 0.324 bnd 0.505 con 3.004 les 2.620 pa 0.001 xai 0.990@0.024) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 275/375 loss=2.2181 (ord 0.273 hier 0.325 bnd 0.507 con 3.008 les 2.621 pa 0.001 xai 0.990@0.024) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 300/375 loss=2.2219 (ord 0.273 hier 0.326 bnd 0.507 con 3.015 les 2.622 pa 0.001 xai 0.990@0.024) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 325/375 loss=2.2215 (ord 0.273 hier 0.325 bnd 0.507 con 3.015 les 2.622 pa 0.001 xai 0.990@0.024) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e2 step 350/375 loss=2.2208 (ord 0.272 hier 0.326 bnd 0.505 con 3.015 les 2.624 pa 0.001 xai 0.990@0.024) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 2 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.378, 0.198, 0.261, 0.099, 0.063] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1887 >= 1.1795 raw)
+[train_seed1337] [s4_full e2] loss=2.2224 | QWK 0.7098 F1 0.4861 minRec 0.3344 | score 0.5676 | acc 0.7348 refAUC 0.8996 (973.5s)
+[train_seed1337]            screening: cleared  95.0% at NPV 0.9851 (target 0.985, MET) | thr 0.499 missed 71 | STDR AUC 0.9542
+[train_seed1337]            per-grade recall [0.864, 0.149, 0.436, 0.417, 0.57] | miner p90 H 1.55 boundary 0.16
+[train_seed1337]            [checkpoint] stage 4 epoch 2 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 0/375 loss=2.1189 (ord 0.253 hier 0.299 bnd 0.367 con 2.813 les 2.756 pa 0.001 xai 0.989@0.026) 4.33 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 25/375 loss=2.3488 (ord 0.299 hier 0.396 bnd 0.576 con 3.116 les 2.633 pa 0.001 xai 0.990@0.026) 8.17 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 50/375 loss=2.2841 (ord 0.284 hier 0.365 bnd 0.533 con 3.074 les 2.638 pa 0.001 xai 0.990@0.026) 8.40 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 75/375 loss=2.2829 (ord 0.282 hier 0.353 bnd 0.531 con 3.076 les 2.640 pa 0.001 xai 0.990@0.026) 8.51 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 100/375 loss=2.2570 (ord 0.273 hier 0.348 bnd 0.513 con 3.045 les 2.634 pa 0.001 xai 0.990@0.026) 8.55 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 125/375 loss=2.2345 (ord 0.271 hier 0.339 bnd 0.504 con 3.008 les 2.636 pa 0.001 xai 0.990@0.026) 8.56 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 150/375 loss=2.2600 (ord 0.275 hier 0.356 bnd 0.513 con 3.026 les 2.633 pa 0.001 xai 0.990@0.026) 8.58 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 175/375 loss=2.2542 (ord 0.273 hier 0.352 bnd 0.509 con 3.031 les 2.631 pa 0.001 xai 0.990@0.026) 8.59 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 200/375 loss=2.2587 (ord 0.275 hier 0.352 bnd 0.513 con 3.035 les 2.629 pa 0.001 xai 0.990@0.026) 8.61 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 225/375 loss=2.2539 (ord 0.276 hier 0.348 bnd 0.515 con 3.030 les 2.629 pa 0.001 xai 0.990@0.026) 8.63 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 250/375 loss=2.2566 (ord 0.278 hier 0.349 bnd 0.517 con 3.026 les 2.633 pa 0.001 xai 0.990@0.026) 8.65 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 275/375 loss=2.2615 (ord 0.278 hier 0.353 bnd 0.519 con 3.028 les 2.636 pa 0.001 xai 0.990@0.026) 8.67 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 300/375 loss=2.2503 (ord 0.275 hier 0.348 bnd 0.512 con 3.020 les 2.636 pa 0.001 xai 0.990@0.026) 8.68 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 325/375 loss=2.2468 (ord 0.275 hier 0.347 bnd 0.511 con 3.021 les 2.634 pa 0.001 xai 0.990@0.026) 8.68 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e3 step 350/375 loss=2.2427 (ord 0.274 hier 0.347 bnd 0.508 con 3.017 les 2.635 pa 0.001 xai 0.990@0.026) 8.68 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 3 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.39, 0.191, 0.257, 0.096, 0.065] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1881 >= 1.1877 raw)
+[train_seed1337] [s4_full e3] loss=2.2409 | QWK 0.7181 F1 0.5003 minRec 0.3684 | score 0.5828 | acc 0.7418 refAUC 0.9020 (979.0s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9850 (target 0.985, MET) | thr 0.495 missed 71 | STDR AUC 0.9588
+[train_seed1337]            per-grade recall [0.867, 0.181, 0.446, 0.478, 0.56] | miner p90 H 1.55 boundary 0.16
+[train_seed1337]            saved new best (score 0.5828, EMA weights)
+[train_seed1337]            [checkpoint] stage 4 epoch 3 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 0/375 loss=2.0346 (ord 0.191 hier 0.243 bnd 0.326 con 3.004 les 2.810 pa 0.001 xai 0.990@0.029) 4.68 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 25/375 loss=2.2689 (ord 0.263 hier 0.381 bnd 0.493 con 3.105 les 2.623 pa 0.001 xai 0.990@0.029) 8.42 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 50/375 loss=2.2466 (ord 0.270 hier 0.362 bnd 0.492 con 3.053 les 2.622 pa 0.001 xai 0.990@0.029) 8.59 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 75/375 loss=2.2230 (ord 0.267 hier 0.344 bnd 0.487 con 3.034 les 2.629 pa 0.001 xai 0.990@0.029) 8.66 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 100/375 loss=2.2488 (ord 0.274 hier 0.351 bnd 0.506 con 3.037 les 2.634 pa 0.001 xai 0.990@0.029) 8.72 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 125/375 loss=2.2382 (ord 0.273 hier 0.346 bnd 0.503 con 3.022 les 2.634 pa 0.001 xai 0.990@0.029) 8.75 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 150/375 loss=2.2242 (ord 0.271 hier 0.345 bnd 0.499 con 2.993 les 2.627 pa 0.001 xai 0.990@0.029) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 175/375 loss=2.2106 (ord 0.270 hier 0.338 bnd 0.491 con 2.977 les 2.630 pa 0.001 xai 0.990@0.029) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 200/375 loss=2.1986 (ord 0.266 hier 0.334 bnd 0.483 con 2.960 les 2.633 pa 0.001 xai 0.990@0.029) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 225/375 loss=2.2062 (ord 0.268 hier 0.333 bnd 0.488 con 2.970 les 2.627 pa 0.001 xai 0.990@0.029) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 250/375 loss=2.2092 (ord 0.268 hier 0.335 bnd 0.489 con 2.979 les 2.626 pa 0.001 xai 0.990@0.029) 8.78 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 275/375 loss=2.2037 (ord 0.267 hier 0.331 bnd 0.486 con 2.977 les 2.627 pa 0.001 xai 0.990@0.029) 8.78 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 300/375 loss=2.2100 (ord 0.268 hier 0.337 bnd 0.488 con 2.982 les 2.625 pa 0.001 xai 0.990@0.029) 8.78 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 325/375 loss=2.2030 (ord 0.266 hier 0.333 bnd 0.485 con 2.977 les 2.625 pa 0.001 xai 0.990@0.029) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e4 step 350/375 loss=2.2003 (ord 0.266 hier 0.331 bnd 0.484 con 2.973 les 2.625 pa 0.001 xai 0.990@0.029) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 4 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.378, 0.204, 0.252, 0.102, 0.064] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337] [s4_full e4] loss=2.2034 | QWK 0.6952 F1 0.4908 minRec 0.3678 | score 0.5684 | acc 0.7274 refAUC 0.8890 (970.8s)
+[train_seed1337]            screening: cleared  95.0% at NPV 0.9851 (target 0.985, MET) | thr 0.557 missed 71 | STDR AUC 0.9517
+[train_seed1337]            per-grade recall [0.849, 0.164, 0.435, 0.504, 0.6] | miner p90 H 1.55 boundary 0.16
+[train_seed1337]            [checkpoint] stage 4 epoch 4 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 0/375 loss=2.1595 (ord 0.228 hier 0.248 bnd 0.376 con 3.004 les 2.836 pa 0.001 xai 0.990@0.031) 5.01 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 25/375 loss=2.1679 (ord 0.274 hier 0.315 bnd 0.480 con 2.889 les 2.620 pa 0.001 xai 0.990@0.031) 8.41 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 50/375 loss=2.1106 (ord 0.250 hier 0.285 bnd 0.440 con 2.872 les 2.636 pa 0.001 xai 0.990@0.031) 8.55 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 75/375 loss=2.1200 (ord 0.250 hier 0.290 bnd 0.440 con 2.901 les 2.623 pa 0.001 xai 0.990@0.031) 8.65 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 100/375 loss=2.1010 (ord 0.245 hier 0.286 bnd 0.431 con 2.876 les 2.624 pa 0.001 xai 0.990@0.031) 8.71 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 125/375 loss=2.1168 (ord 0.251 hier 0.293 bnd 0.444 con 2.899 les 2.621 pa 0.001 xai 0.990@0.031) 8.75 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 150/375 loss=2.1259 (ord 0.252 hier 0.293 bnd 0.449 con 2.911 les 2.620 pa 0.001 xai 0.990@0.031) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 175/375 loss=2.1311 (ord 0.254 hier 0.295 bnd 0.454 con 2.917 les 2.615 pa 0.001 xai 0.990@0.031) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 200/375 loss=2.1244 (ord 0.252 hier 0.291 bnd 0.450 con 2.912 les 2.617 pa 0.001 xai 0.990@0.031) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 225/375 loss=2.1279 (ord 0.253 hier 0.294 bnd 0.453 con 2.913 les 2.620 pa 0.001 xai 0.990@0.031) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 250/375 loss=2.1257 (ord 0.252 hier 0.290 bnd 0.451 con 2.909 les 2.622 pa 0.001 xai 0.990@0.031) 8.78 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 275/375 loss=2.1285 (ord 0.254 hier 0.292 bnd 0.454 con 2.911 les 2.621 pa 0.001 xai 0.990@0.031) 8.78 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 300/375 loss=2.1227 (ord 0.253 hier 0.288 bnd 0.451 con 2.902 les 2.623 pa 0.001 xai 0.990@0.031) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 325/375 loss=2.1333 (ord 0.255 hier 0.293 bnd 0.456 con 2.913 les 2.622 pa 0.001 xai 0.990@0.031) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e5 step 350/375 loss=2.1358 (ord 0.255 hier 0.293 bnd 0.456 con 2.921 les 2.622 pa 0.001 xai 0.990@0.031) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 5 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.381, 0.206, 0.249, 0.101, 0.063] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1821 >= 1.1814 raw)
+[train_seed1337] [s4_full e5] loss=2.1360 | QWK 0.7075 F1 0.4968 minRec 0.3503 | score 0.5729 | acc 0.7452 refAUC 0.8970 (971.8s)
+[train_seed1337]            screening: cleared  94.4% at NPV 0.9854 (target 0.985, MET) | thr 0.475 missed 69 | STDR AUC 0.9539
+[train_seed1337]            per-grade recall [0.876, 0.149, 0.441, 0.461, 0.58] | miner p90 H 1.55 boundary 0.16
+[train_seed1337]            [checkpoint] stage 4 epoch 5 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 0/375 loss=2.0691 (ord 0.223 hier 0.269 bnd 0.326 con 3.065 les 2.565 pa 0.001 xai 0.991@0.033) 4.92 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 25/375 loss=2.0792 (ord 0.237 hier 0.271 bnd 0.420 con 2.923 les 2.603 pa 0.001 xai 0.990@0.033) 8.50 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 50/375 loss=2.0601 (ord 0.234 hier 0.276 bnd 0.413 con 2.862 les 2.595 pa 0.001 xai 0.990@0.033) 8.51 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 75/375 loss=2.1260 (ord 0.244 hier 0.299 bnd 0.437 con 2.924 les 2.605 pa 0.001 xai 0.990@0.033) 8.60 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 100/375 loss=2.1314 (ord 0.248 hier 0.300 bnd 0.445 con 2.925 les 2.608 pa 0.001 xai 0.990@0.033) 8.63 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 125/375 loss=2.1300 (ord 0.250 hier 0.295 bnd 0.449 con 2.929 les 2.607 pa 0.001 xai 0.990@0.033) 8.66 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 150/375 loss=2.1237 (ord 0.248 hier 0.294 bnd 0.445 con 2.916 les 2.612 pa 0.001 xai 0.990@0.033) 8.68 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 175/375 loss=2.1318 (ord 0.251 hier 0.301 bnd 0.449 con 2.912 les 2.615 pa 0.001 xai 0.990@0.033) 8.69 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 200/375 loss=2.1446 (ord 0.255 hier 0.306 bnd 0.454 con 2.916 les 2.621 pa 0.001 xai 0.990@0.033) 8.71 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 225/375 loss=2.1415 (ord 0.253 hier 0.303 bnd 0.454 con 2.915 les 2.623 pa 0.001 xai 0.990@0.033) 8.72 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 250/375 loss=2.1419 (ord 0.253 hier 0.303 bnd 0.455 con 2.919 les 2.622 pa 0.001 xai 0.990@0.033) 8.73 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 275/375 loss=2.1372 (ord 0.252 hier 0.301 bnd 0.455 con 2.917 les 2.619 pa 0.001 xai 0.990@0.033) 8.74 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 300/375 loss=2.1453 (ord 0.254 hier 0.302 bnd 0.460 con 2.926 les 2.618 pa 0.001 xai 0.990@0.033) 8.75 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 325/375 loss=2.1422 (ord 0.253 hier 0.300 bnd 0.458 con 2.926 les 2.616 pa 0.001 xai 0.990@0.033) 8.75 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e6 step 350/375 loss=2.1401 (ord 0.252 hier 0.300 bnd 0.456 con 2.928 les 2.615 pa 0.001 xai 0.990@0.033) 8.75 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 6 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.39, 0.196, 0.25, 0.101, 0.063] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1863 >= 1.1809 raw)
+[train_seed1337] [s4_full e6] loss=2.1316 | QWK 0.7097 F1 0.4945 minRec 0.3574 | score 0.5747 | acc 0.7508 refAUC 0.8960 (974.5s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9852 (target 0.985, MET) | thr 0.473 missed 70 | STDR AUC 0.9514
+[train_seed1337]            per-grade recall [0.882, 0.175, 0.445, 0.452, 0.52] | miner p90 H 1.55 boundary 0.16
+[train_seed1337]            [checkpoint] stage 4 epoch 6 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 0/375 loss=2.0948 (ord 0.236 hier 0.253 bnd 0.416 con 3.105 les 2.601 pa 0.001 xai 0.991@0.035) 5.25 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 25/375 loss=2.0574 (ord 0.246 hier 0.249 bnd 0.432 con 2.827 les 2.620 pa 0.001 xai 0.990@0.035) 8.48 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 50/375 loss=2.0830 (ord 0.244 hier 0.274 bnd 0.427 con 2.828 les 2.625 pa 0.001 xai 0.990@0.035) 8.69 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 75/375 loss=2.0841 (ord 0.243 hier 0.281 bnd 0.431 con 2.831 les 2.625 pa 0.001 xai 0.990@0.035) 8.75 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 100/375 loss=2.0933 (ord 0.248 hier 0.282 bnd 0.433 con 2.841 les 2.622 pa 0.001 xai 0.990@0.035) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 125/375 loss=2.0856 (ord 0.245 hier 0.280 bnd 0.431 con 2.835 les 2.614 pa 0.001 xai 0.990@0.035) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 150/375 loss=2.0759 (ord 0.242 hier 0.274 bnd 0.426 con 2.832 les 2.615 pa 0.001 xai 0.990@0.035) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 175/375 loss=2.0697 (ord 0.240 hier 0.272 bnd 0.423 con 2.826 les 2.618 pa 0.001 xai 0.990@0.035) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 200/375 loss=2.0666 (ord 0.240 hier 0.272 bnd 0.421 con 2.820 les 2.614 pa 0.001 xai 0.990@0.035) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 225/375 loss=2.0605 (ord 0.239 hier 0.268 bnd 0.417 con 2.815 les 2.616 pa 0.001 xai 0.990@0.035) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 250/375 loss=2.0689 (ord 0.239 hier 0.271 bnd 0.418 con 2.828 les 2.614 pa 0.001 xai 0.990@0.035) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 275/375 loss=2.0692 (ord 0.239 hier 0.273 bnd 0.417 con 2.829 les 2.615 pa 0.001 xai 0.990@0.035) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 300/375 loss=2.0767 (ord 0.240 hier 0.274 bnd 0.421 con 2.836 les 2.615 pa 0.001 xai 0.990@0.035) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 325/375 loss=2.0737 (ord 0.239 hier 0.272 bnd 0.418 con 2.838 les 2.616 pa 0.001 xai 0.990@0.035) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e7 step 350/375 loss=2.0673 (ord 0.238 hier 0.269 bnd 0.414 con 2.829 les 2.617 pa 0.001 xai 0.990@0.035) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 7 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.386, 0.2, 0.251, 0.104, 0.06] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1856 >= 1.1824 raw)
+[train_seed1337] [s4_full e7] loss=2.0625 | QWK 0.7100 F1 0.5077 minRec 0.3691 | score 0.5811 | acc 0.7484 refAUC 0.8984 (968.9s)
+[train_seed1337]            screening: cleared  94.7% at NPV 0.9850 (target 0.985, MET) | thr 0.457 missed 71 | STDR AUC 0.9536
+[train_seed1337]            per-grade recall [0.87, 0.178, 0.477, 0.452, 0.58] | miner p90 H 1.55 boundary 0.16
+[train_seed1337]            [checkpoint] stage 4 epoch 7 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 0/375 loss=2.2702 (ord 0.285 hier 0.296 bnd 0.467 con 3.113 les 2.743 pa 0.001 xai 0.990@0.037) 4.74 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 25/375 loss=2.0787 (ord 0.237 hier 0.258 bnd 0.420 con 2.850 les 2.655 pa 0.001 xai 0.990@0.037) 8.45 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 50/375 loss=2.0920 (ord 0.234 hier 0.269 bnd 0.417 con 2.896 les 2.633 pa 0.001 xai 0.990@0.037) 8.65 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 75/375 loss=2.1053 (ord 0.238 hier 0.274 bnd 0.423 con 2.908 les 2.637 pa 0.001 xai 0.990@0.037) 8.72 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 100/375 loss=2.0983 (ord 0.244 hier 0.269 bnd 0.427 con 2.881 les 2.630 pa 0.001 xai 0.990@0.037) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 125/375 loss=2.0647 (ord 0.237 hier 0.258 bnd 0.410 con 2.833 les 2.632 pa 0.001 xai 0.990@0.037) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 150/375 loss=2.0788 (ord 0.241 hier 0.260 bnd 0.420 con 2.853 les 2.631 pa 0.001 xai 0.990@0.037) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 175/375 loss=2.0702 (ord 0.238 hier 0.260 bnd 0.414 con 2.849 les 2.629 pa 0.001 xai 0.990@0.037) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 200/375 loss=2.0725 (ord 0.239 hier 0.263 bnd 0.415 con 2.852 les 2.623 pa 0.001 xai 0.990@0.037) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 225/375 loss=2.0706 (ord 0.239 hier 0.261 bnd 0.413 con 2.855 les 2.619 pa 0.001 xai 0.990@0.037) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 250/375 loss=2.0649 (ord 0.237 hier 0.259 bnd 0.412 con 2.844 les 2.619 pa 0.001 xai 0.990@0.037) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 275/375 loss=2.0699 (ord 0.238 hier 0.260 bnd 0.412 con 2.851 les 2.619 pa 0.001 xai 0.990@0.037) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 300/375 loss=2.0638 (ord 0.237 hier 0.258 bnd 0.408 con 2.843 les 2.617 pa 0.001 xai 0.990@0.037) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 325/375 loss=2.0588 (ord 0.236 hier 0.257 bnd 0.405 con 2.840 les 2.616 pa 0.001 xai 0.990@0.037) 8.84 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e8 step 350/375 loss=2.0584 (ord 0.235 hier 0.256 bnd 0.405 con 2.841 les 2.617 pa 0.001 xai 0.990@0.037) 8.84 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 8 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.393, 0.199, 0.254, 0.094, 0.06] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337] [s4_full e8] loss=2.0589 | QWK 0.7055 F1 0.4918 minRec 0.3445 | score 0.5692 | acc 0.7434 refAUC 0.8970 (970.0s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9857 (target 0.985, MET) | thr 0.393 missed 68 | STDR AUC 0.9547
+[train_seed1337]            per-grade recall [0.865, 0.152, 0.499, 0.383, 0.53] | miner p90 H 1.55 boundary 0.15
+[train_seed1337]            [checkpoint] stage 4 epoch 8 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 0/375 loss=1.7768 (ord 0.184 hier 0.181 bnd 0.267 con 2.479 les 2.552 pa 0.001 xai 0.990@0.039) 4.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 25/375 loss=1.9377 (ord 0.215 hier 0.209 bnd 0.351 con 2.691 les 2.608 pa 0.001 xai 0.990@0.039) 8.46 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 50/375 loss=1.9876 (ord 0.219 hier 0.237 bnd 0.371 con 2.765 les 2.610 pa 0.001 xai 0.990@0.039) 8.64 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 75/375 loss=1.9948 (ord 0.222 hier 0.238 bnd 0.375 con 2.762 les 2.604 pa 0.001 xai 0.990@0.039) 8.70 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 100/375 loss=2.0103 (ord 0.224 hier 0.246 bnd 0.377 con 2.796 les 2.607 pa 0.001 xai 0.990@0.039) 8.73 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 125/375 loss=2.0259 (ord 0.229 hier 0.250 bnd 0.387 con 2.809 les 2.609 pa 0.001 xai 0.990@0.039) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 150/375 loss=2.0253 (ord 0.228 hier 0.247 bnd 0.387 con 2.812 les 2.609 pa 0.001 xai 0.990@0.039) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 175/375 loss=2.0332 (ord 0.230 hier 0.250 bnd 0.391 con 2.820 les 2.606 pa 0.001 xai 0.990@0.039) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 200/375 loss=2.0206 (ord 0.227 hier 0.246 bnd 0.384 con 2.801 les 2.601 pa 0.001 xai 0.990@0.039) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 225/375 loss=2.0219 (ord 0.228 hier 0.245 bnd 0.387 con 2.797 les 2.602 pa 0.001 xai 0.990@0.039) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 250/375 loss=2.0194 (ord 0.228 hier 0.244 bnd 0.386 con 2.797 les 2.601 pa 0.001 xai 0.990@0.039) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 275/375 loss=2.0135 (ord 0.227 hier 0.240 bnd 0.385 con 2.789 les 2.602 pa 0.001 xai 0.990@0.039) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 300/375 loss=2.0146 (ord 0.227 hier 0.241 bnd 0.384 con 2.789 les 2.603 pa 0.001 xai 0.990@0.039) 8.84 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 325/375 loss=2.0154 (ord 0.228 hier 0.241 bnd 0.385 con 2.781 les 2.606 pa 0.001 xai 0.990@0.039) 8.85 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e9 step 350/375 loss=2.0165 (ord 0.229 hier 0.244 bnd 0.386 con 2.779 les 2.606 pa 0.001 xai 0.990@0.039) 8.85 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 9 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.387, 0.198, 0.248, 0.103, 0.063] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1865 >= 1.1865 raw)
+[train_seed1337] [s4_full e9] loss=2.0117 | QWK 0.7060 F1 0.4998 minRec 0.3709 | score 0.5771 | acc 0.7480 refAUC 0.8964 (967.8s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9850 (target 0.985, MET) | thr 0.451 missed 71 | STDR AUC 0.9532
+[train_seed1337]            per-grade recall [0.87, 0.155, 0.488, 0.47, 0.53] | miner p90 H 1.55 boundary 0.15
+[train_seed1337]            [checkpoint] stage 4 epoch 9 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 0/375 loss=2.1829 (ord 0.281 hier 0.328 bnd 0.530 con 2.909 les 2.597 pa 0.001 xai 0.990@0.041) 5.08 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 25/375 loss=2.0148 (ord 0.216 hier 0.233 bnd 0.366 con 2.855 les 2.623 pa 0.001 xai 0.990@0.041) 8.54 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 50/375 loss=2.0400 (ord 0.220 hier 0.248 bnd 0.379 con 2.864 les 2.626 pa 0.001 xai 0.990@0.041) 8.74 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 75/375 loss=2.0166 (ord 0.221 hier 0.241 bnd 0.372 con 2.817 les 2.619 pa 0.001 xai 0.990@0.041) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 100/375 loss=2.0285 (ord 0.226 hier 0.242 bnd 0.380 con 2.817 les 2.618 pa 0.001 xai 0.990@0.041) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 125/375 loss=2.0198 (ord 0.223 hier 0.237 bnd 0.374 con 2.809 les 2.623 pa 0.001 xai 0.990@0.041) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 150/375 loss=2.0237 (ord 0.228 hier 0.237 bnd 0.378 con 2.804 les 2.620 pa 0.001 xai 0.990@0.041) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 175/375 loss=2.0219 (ord 0.227 hier 0.238 bnd 0.377 con 2.795 les 2.624 pa 0.001 xai 0.990@0.041) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 200/375 loss=2.0210 (ord 0.228 hier 0.237 bnd 0.379 con 2.790 les 2.620 pa 0.001 xai 0.990@0.041) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 225/375 loss=2.0215 (ord 0.228 hier 0.238 bnd 0.380 con 2.793 les 2.619 pa 0.001 xai 0.990@0.041) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 250/375 loss=2.0177 (ord 0.227 hier 0.238 bnd 0.379 con 2.787 les 2.618 pa 0.001 xai 0.990@0.041) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 275/375 loss=2.0197 (ord 0.229 hier 0.238 bnd 0.381 con 2.790 les 2.615 pa 0.001 xai 0.990@0.041) 8.84 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 300/375 loss=2.0158 (ord 0.228 hier 0.236 bnd 0.379 con 2.784 les 2.615 pa 0.001 xai 0.990@0.041) 8.85 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 325/375 loss=2.0157 (ord 0.228 hier 0.235 bnd 0.379 con 2.785 les 2.613 pa 0.001 xai 0.990@0.041) 8.85 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e10 step 350/375 loss=2.0133 (ord 0.227 hier 0.236 bnd 0.378 con 2.783 les 2.612 pa 0.001 xai 0.990@0.041) 8.86 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 10 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.378, 0.212, 0.247, 0.106, 0.058] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337] [s4_full e10] loss=2.0085 | QWK 0.6807 F1 0.5130 minRec 0.4493 | score 0.5842 | acc 0.7064 refAUC 0.8960 (967.7s)
+[train_seed1337]            screening: cleared  95.0% at NPV 0.9850 (target 0.985, MET) | thr 0.531 missed 71 | STDR AUC 0.9524
+[train_seed1337]            per-grade recall [0.789, 0.273, 0.545, 0.53, 0.55] | miner p90 H 1.54 boundary 0.15
+[train_seed1337]            saved new best (score 0.5842)
+[train_seed1337]            [checkpoint] stage 4 epoch 10 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 0/375 loss=2.0802 (ord 0.276 hier 0.271 bnd 0.547 con 2.790 les 2.532 pa 0.001 xai 0.989@0.044) 4.88 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 25/375 loss=1.9952 (ord 0.224 hier 0.220 bnd 0.367 con 2.798 les 2.563 pa 0.001 xai 0.990@0.044) 8.44 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 50/375 loss=2.0256 (ord 0.224 hier 0.252 bnd 0.369 con 2.815 les 2.592 pa 0.001 xai 0.990@0.044) 8.63 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 75/375 loss=2.0533 (ord 0.231 hier 0.248 bnd 0.382 con 2.866 les 2.596 pa 0.001 xai 0.990@0.044) 8.71 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 100/375 loss=2.0554 (ord 0.233 hier 0.249 bnd 0.388 con 2.867 les 2.597 pa 0.001 xai 0.990@0.044) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 125/375 loss=2.0393 (ord 0.230 hier 0.242 bnd 0.381 con 2.840 les 2.602 pa 0.001 xai 0.990@0.044) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 150/375 loss=2.0317 (ord 0.229 hier 0.239 bnd 0.378 con 2.822 les 2.605 pa 0.001 xai 0.990@0.044) 8.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 175/375 loss=2.0250 (ord 0.227 hier 0.238 bnd 0.375 con 2.811 les 2.605 pa 0.001 xai 0.990@0.044) 8.83 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 200/375 loss=2.0201 (ord 0.226 hier 0.236 bnd 0.374 con 2.808 les 2.604 pa 0.001 xai 0.990@0.044) 8.84 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 225/375 loss=2.0104 (ord 0.225 hier 0.233 bnd 0.371 con 2.795 les 2.599 pa 0.001 xai 0.990@0.044) 8.85 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 250/375 loss=2.0011 (ord 0.222 hier 0.229 bnd 0.366 con 2.783 les 2.601 pa 0.001 xai 0.990@0.044) 8.85 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 275/375 loss=1.9918 (ord 0.221 hier 0.226 bnd 0.362 con 2.769 les 2.598 pa 0.001 xai 0.990@0.044) 8.86 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 300/375 loss=1.9945 (ord 0.223 hier 0.226 bnd 0.364 con 2.771 les 2.598 pa 0.001 xai 0.990@0.044) 8.86 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 325/375 loss=1.9910 (ord 0.222 hier 0.225 bnd 0.363 con 2.762 les 2.597 pa 0.001 xai 0.990@0.044) 8.87 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e11 step 350/375 loss=1.9911 (ord 0.223 hier 0.225 bnd 0.364 con 2.759 les 2.600 pa 0.001 xai 0.990@0.044) 8.87 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 11 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.388, 0.21, 0.258, 0.089, 0.054] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1854 >= 1.1847 raw)
+[train_seed1337] [s4_full e11] loss=1.9921 | QWK 0.7045 F1 0.5077 minRec 0.3661 | score 0.5778 | acc 0.7522 refAUC 0.8940 (966.7s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9850 (target 0.985, MET) | thr 0.413 missed 71 | STDR AUC 0.9512
+[train_seed1337]            per-grade recall [0.872, 0.17, 0.503, 0.426, 0.56] | miner p90 H 1.53 boundary 0.15
+[train_seed1337]            [checkpoint] stage 4 epoch 11 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 0/375 loss=1.7833 (ord 0.148 hier 0.152 bnd 0.228 con 2.564 les 2.701 pa 0.001 xai 0.990@0.046) 5.02 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 25/375 loss=1.9815 (ord 0.215 hier 0.211 bnd 0.349 con 2.744 les 2.631 pa 0.001 xai 0.990@0.046) 8.33 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 50/375 loss=1.9878 (ord 0.219 hier 0.222 bnd 0.356 con 2.760 les 2.624 pa 0.001 xai 0.990@0.046) 8.54 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 75/375 loss=2.0003 (ord 0.221 hier 0.226 bnd 0.365 con 2.785 les 2.618 pa 0.001 xai 0.990@0.046) 8.62 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 100/375 loss=1.9890 (ord 0.219 hier 0.222 bnd 0.361 con 2.765 les 2.615 pa 0.001 xai 0.990@0.046) 8.67 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 125/375 loss=1.9847 (ord 0.218 hier 0.220 bnd 0.359 con 2.767 les 2.609 pa 0.001 xai 0.990@0.046) 8.71 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 150/375 loss=1.9912 (ord 0.219 hier 0.221 bnd 0.360 con 2.779 les 2.604 pa 0.001 xai 0.990@0.046) 8.73 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 175/375 loss=1.9966 (ord 0.219 hier 0.220 bnd 0.363 con 2.790 les 2.607 pa 0.001 xai 0.990@0.046) 8.74 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 200/375 loss=1.9881 (ord 0.218 hier 0.217 bnd 0.359 con 2.776 les 2.609 pa 0.001 xai 0.990@0.046) 8.75 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 225/375 loss=1.9847 (ord 0.217 hier 0.216 bnd 0.358 con 2.771 les 2.609 pa 0.001 xai 0.990@0.046) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 250/375 loss=1.9758 (ord 0.216 hier 0.213 bnd 0.355 con 2.753 les 2.608 pa 0.001 xai 0.990@0.046) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 275/375 loss=1.9621 (ord 0.213 hier 0.210 bnd 0.348 con 2.735 les 2.607 pa 0.001 xai 0.990@0.046) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 300/375 loss=1.9655 (ord 0.215 hier 0.212 bnd 0.351 con 2.737 les 2.606 pa 0.001 xai 0.990@0.046) 8.75 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 325/375 loss=1.9625 (ord 0.215 hier 0.210 bnd 0.349 con 2.734 les 2.604 pa 0.001 xai 0.990@0.046) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e12 step 350/375 loss=1.9667 (ord 0.215 hier 0.211 bnd 0.351 con 2.737 les 2.605 pa 0.001 xai 0.990@0.046) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 12 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.388, 0.212, 0.25, 0.092, 0.058] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337] [s4_full e12] loss=1.9677 | QWK 0.7035 F1 0.5070 minRec 0.3679 | score 0.5774 | acc 0.7550 refAUC 0.8923 (974.0s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9850 (target 0.985, MET) | thr 0.418 missed 71 | STDR AUC 0.9490
+[train_seed1337]            per-grade recall [0.88, 0.152, 0.491, 0.461, 0.52] | miner p90 H 1.53 boundary 0.14
+[train_seed1337]            [checkpoint] stage 4 epoch 12 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 0/375 loss=1.7633 (ord 0.129 hier 0.151 bnd 0.208 con 2.481 les 2.681 pa 0.001 xai 0.991@0.048) 4.82 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 25/375 loss=2.0439 (ord 0.240 hier 0.230 bnd 0.410 con 2.806 les 2.607 pa 0.001 xai 0.990@0.048) 8.47 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 50/375 loss=1.9906 (ord 0.223 hier 0.218 bnd 0.373 con 2.755 les 2.597 pa 0.001 xai 0.990@0.048) 8.65 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 75/375 loss=2.0166 (ord 0.226 hier 0.223 bnd 0.379 con 2.807 les 2.606 pa 0.001 xai 0.990@0.048) 8.73 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 100/375 loss=2.0066 (ord 0.225 hier 0.218 bnd 0.376 con 2.780 les 2.609 pa 0.001 xai 0.990@0.048) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 125/375 loss=1.9974 (ord 0.223 hier 0.217 bnd 0.372 con 2.765 les 2.612 pa 0.001 xai 0.990@0.048) 8.76 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 150/375 loss=2.0096 (ord 0.225 hier 0.217 bnd 0.376 con 2.796 les 2.610 pa 0.001 xai 0.990@0.048) 8.77 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 175/375 loss=2.0031 (ord 0.223 hier 0.219 bnd 0.373 con 2.778 les 2.611 pa 0.001 xai 0.990@0.048) 8.79 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 200/375 loss=1.9995 (ord 0.224 hier 0.218 bnd 0.370 con 2.772 les 2.609 pa 0.001 xai 0.990@0.048) 8.80 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 225/375 loss=1.9998 (ord 0.223 hier 0.218 bnd 0.367 con 2.778 les 2.609 pa 0.001 xai 0.990@0.048) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 250/375 loss=1.9916 (ord 0.222 hier 0.216 bnd 0.365 con 2.763 les 2.608 pa 0.001 xai 0.990@0.048) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 275/375 loss=1.9893 (ord 0.221 hier 0.215 bnd 0.364 con 2.760 les 2.612 pa 0.001 xai 0.990@0.048) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 300/375 loss=1.9929 (ord 0.221 hier 0.216 bnd 0.365 con 2.769 les 2.611 pa 0.001 xai 0.990@0.048) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 325/375 loss=1.9960 (ord 0.221 hier 0.216 bnd 0.365 con 2.779 les 2.608 pa 0.001 xai 0.990@0.048) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e13 step 350/375 loss=1.9934 (ord 0.221 hier 0.215 bnd 0.363 con 2.776 les 2.608 pa 0.001 xai 0.990@0.048) 8.81 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 13 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.386, 0.216, 0.249, 0.092, 0.056] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1852 >= 1.1847 raw)
+[train_seed1337] [s4_full e13] loss=1.9901 | QWK 0.7021 F1 0.5100 minRec 0.3843 | score 0.5809 | acc 0.7464 refAUC 0.8946 (969.7s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9850 (target 0.985, MET) | thr 0.433 missed 71 | STDR AUC 0.9497
+[train_seed1337]            per-grade recall [0.862, 0.175, 0.508, 0.47, 0.54] | miner p90 H 1.52 boundary 0.14
+[train_seed1337]            [checkpoint] stage 4 epoch 13 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 0/375 loss=2.2009 (ord 0.251 hier 0.245 bnd 0.502 con 3.162 les 2.753 pa 0.001 xai 0.991@0.050) 4.85 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 25/375 loss=2.0152 (ord 0.226 hier 0.214 bnd 0.381 con 2.778 les 2.611 pa 0.001 xai 0.990@0.050) 8.27 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 50/375 loss=2.0197 (ord 0.226 hier 0.209 bnd 0.373 con 2.795 les 2.619 pa 0.001 xai 0.990@0.050) 8.50 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 75/375 loss=2.0189 (ord 0.225 hier 0.209 bnd 0.373 con 2.802 les 2.620 pa 0.001 xai 0.990@0.050) 8.59 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 100/375 loss=2.0046 (ord 0.223 hier 0.206 bnd 0.368 con 2.785 les 2.615 pa 0.001 xai 0.990@0.050) 8.64 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 125/375 loss=1.9828 (ord 0.218 hier 0.209 bnd 0.359 con 2.743 les 2.608 pa 0.001 xai 0.990@0.050) 8.65 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 150/375 loss=1.9770 (ord 0.216 hier 0.210 bnd 0.353 con 2.732 les 2.606 pa 0.001 xai 0.990@0.050) 8.67 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 175/375 loss=1.9819 (ord 0.218 hier 0.211 bnd 0.354 con 2.737 les 2.606 pa 0.001 xai 0.990@0.050) 8.68 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 200/375 loss=1.9776 (ord 0.217 hier 0.209 bnd 0.352 con 2.729 les 2.606 pa 0.001 xai 0.990@0.050) 8.69 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 225/375 loss=1.9764 (ord 0.217 hier 0.208 bnd 0.352 con 2.732 les 2.606 pa 0.001 xai 0.990@0.050) 8.69 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 250/375 loss=1.9750 (ord 0.216 hier 0.209 bnd 0.352 con 2.734 les 2.603 pa 0.001 xai 0.990@0.050) 8.69 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 275/375 loss=1.9794 (ord 0.217 hier 0.209 bnd 0.355 con 2.738 les 2.603 pa 0.001 xai 0.990@0.050) 8.69 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 300/375 loss=1.9876 (ord 0.219 hier 0.212 bnd 0.360 con 2.749 les 2.603 pa 0.001 xai 0.990@0.050) 8.69 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 325/375 loss=1.9888 (ord 0.219 hier 0.212 bnd 0.360 con 2.754 les 2.605 pa 0.001 xai 0.990@0.050) 8.69 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s4e14 step 350/375 loss=1.9951 (ord 0.220 hier 0.214 bnd 0.362 con 2.765 les 2.608 pa 0.001 xai 0.990@0.050) 8.69 img/s
+[train_seed1337]            [checkpoint] stage 4 epoch 14 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.381, 0.222, 0.255, 0.086, 0.055] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337] [s4_full e14] loss=1.9978 | QWK 0.7010 F1 0.5116 minRec 0.3863 | score 0.5813 | acc 0.7440 refAUC 0.8949 (985.9s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9850 (target 0.985, MET) | thr 0.448 missed 71 | STDR AUC 0.9497
+[train_seed1337]            per-grade recall [0.858, 0.187, 0.503, 0.47, 0.56] | miner p90 H 1.51 boundary 0.14
+[train_seed1337]            [checkpoint] stage 4 epoch 14 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337] [stage 5] s5_crt: loaded best checkpoint (epoch 41); class-balanced sampling power -1.0
+[train_seed1337] 
+[train_seed1337] ======================================================================
+[train_seed1337] [stage 5/5] s5_crt | 3 epochs
+[train_seed1337]   A2 ALPP frozen (avoids a full-depth backward)
+[train_seed1337]   unfrozen blocks 0/24, LoRA off
+[train_seed1337]   LRs: head 3.0e-05 | ladder 3.0e-04 | lora 0.0e+00 | backbone 0.0e+00
+[train_seed1337]   trainable 14,220,571 / 319,637,363 (4.449%)
+[train_seed1337] ======================================================================
+[train_seed1337] [amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[train_seed1337] [stage 5] resetting patience counter (was 4 epochs stale from the previous stage) - this stage gets its own 8-epoch budget
+[train_seed1337]   s5e1 step 0/375 loss=2.5098 (ord 0.323 hier 0.431 bnd 0.589 con 3.464 les 2.745 pa 0.001 xai 0.989@0.050) 6.17 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 25/375 loss=1.9662 (ord 0.232 hier 0.205 bnd 0.345 con 2.584 les 2.629 pa 0.001 xai 0.990@0.050) 18.41 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 50/375 loss=1.9220 (ord 0.224 hier 0.192 bnd 0.336 con 2.543 les 2.620 pa 0.001 xai 0.990@0.050) 19.20 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 75/375 loss=1.9149 (ord 0.221 hier 0.184 bnd 0.330 con 2.544 les 2.622 pa 0.001 xai 0.990@0.050) 19.47 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 100/375 loss=1.8798 (ord 0.216 hier 0.177 bnd 0.318 con 2.477 les 2.618 pa 0.001 xai 0.990@0.050) 19.65 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 125/375 loss=1.8625 (ord 0.213 hier 0.171 bnd 0.313 con 2.438 les 2.621 pa 0.001 xai 0.990@0.050) 19.73 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 150/375 loss=1.8575 (ord 0.211 hier 0.168 bnd 0.308 con 2.433 les 2.627 pa 0.001 xai 0.990@0.050) 19.79 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 175/375 loss=1.8667 (ord 0.212 hier 0.171 bnd 0.310 con 2.452 les 2.628 pa 0.001 xai 0.990@0.050) 19.84 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 200/375 loss=1.8543 (ord 0.210 hier 0.168 bnd 0.306 con 2.425 les 2.628 pa 0.001 xai 0.990@0.050) 19.88 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 225/375 loss=1.8519 (ord 0.209 hier 0.167 bnd 0.305 con 2.418 les 2.631 pa 0.001 xai 0.990@0.050) 19.90 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 250/375 loss=1.8515 (ord 0.209 hier 0.168 bnd 0.304 con 2.418 les 2.625 pa 0.001 xai 0.990@0.050) 19.91 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 275/375 loss=1.8556 (ord 0.210 hier 0.170 bnd 0.307 con 2.424 les 2.624 pa 0.001 xai 0.990@0.050) 19.93 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 300/375 loss=1.8546 (ord 0.210 hier 0.169 bnd 0.308 con 2.422 les 2.624 pa 0.001 xai 0.990@0.050) 19.96 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 325/375 loss=1.8605 (ord 0.211 hier 0.171 bnd 0.310 con 2.435 les 2.622 pa 0.001 xai 0.990@0.050) 19.97 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e1 step 350/375 loss=1.8613 (ord 0.211 hier 0.172 bnd 0.312 con 2.431 les 2.621 pa 0.001 xai 0.990@0.050) 19.98 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 1 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.166, 0.284, 0.222, 0.189, 0.139] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337] [s5_crt e1] loss=1.8595 | QWK 0.6509 F1 0.4829 minRec 0.5106 | score 0.5724 | acc 0.6008 refAUC 0.8945 (592.5s)
+[train_seed1337]            screening: cleared  95.0% at NPV 0.9853 (target 0.985, MET) | thr 0.620 missed 70 | STDR AUC 0.9510
+[train_seed1337]            per-grade recall [0.64, 0.466, 0.484, 0.583, 0.51] | miner p90 H 1.49 boundary 0.14
+[train_seed1337]            [checkpoint] stage 5 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 0/375 loss=2.1526 (ord 0.221 hier 0.502 bnd 0.332 con 2.770 les 2.582 pa 0.001 xai 0.990@0.050) 6.47 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 25/375 loss=1.9218 (ord 0.214 hier 0.200 bnd 0.327 con 2.495 les 2.639 pa 0.001 xai 0.990@0.050) 18.64 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 50/375 loss=1.8493 (ord 0.202 hier 0.176 bnd 0.302 con 2.402 les 2.630 pa 0.001 xai 0.990@0.050) 19.44 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 75/375 loss=1.8525 (ord 0.208 hier 0.172 bnd 0.308 con 2.409 les 2.627 pa 0.001 xai 0.990@0.050) 19.68 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 100/375 loss=1.8360 (ord 0.205 hier 0.167 bnd 0.302 con 2.380 les 2.624 pa 0.001 xai 0.990@0.050) 19.83 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 125/375 loss=1.8279 (ord 0.204 hier 0.165 bnd 0.303 con 2.355 les 2.622 pa 0.001 xai 0.990@0.050) 19.94 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 150/375 loss=1.8411 (ord 0.207 hier 0.168 bnd 0.308 con 2.379 les 2.623 pa 0.001 xai 0.990@0.050) 20.01 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 175/375 loss=1.8376 (ord 0.206 hier 0.166 bnd 0.305 con 2.372 les 2.625 pa 0.001 xai 0.990@0.050) 20.08 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 200/375 loss=1.8285 (ord 0.204 hier 0.165 bnd 0.299 con 2.357 les 2.624 pa 0.001 xai 0.990@0.050) 20.11 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 225/375 loss=1.8226 (ord 0.203 hier 0.163 bnd 0.297 con 2.346 les 2.623 pa 0.001 xai 0.990@0.050) 20.14 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 250/375 loss=1.8226 (ord 0.203 hier 0.164 bnd 0.297 con 2.348 les 2.620 pa 0.001 xai 0.990@0.050) 20.17 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 275/375 loss=1.8246 (ord 0.203 hier 0.164 bnd 0.297 con 2.353 les 2.621 pa 0.001 xai 0.990@0.050) 20.19 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 300/375 loss=1.8241 (ord 0.203 hier 0.162 bnd 0.297 con 2.350 les 2.624 pa 0.001 xai 0.990@0.050) 20.22 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 325/375 loss=1.8259 (ord 0.203 hier 0.163 bnd 0.298 con 2.355 les 2.623 pa 0.001 xai 0.990@0.050) 20.23 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e2 step 350/375 loss=1.8215 (ord 0.203 hier 0.161 bnd 0.297 con 2.346 les 2.622 pa 0.001 xai 0.990@0.050) 20.23 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 2 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.169, 0.288, 0.212, 0.185, 0.146] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337] [s5_crt e2] loss=1.8196 | QWK 0.6633 F1 0.4955 minRec 0.4827 | score 0.5768 | acc 0.6270 refAUC 0.8976 (590.9s)
+[train_seed1337]            screening: cleared  94.9% at NPV 0.9850 (target 0.985, MET) | thr 0.437 missed 71 | STDR AUC 0.9531
+[train_seed1337]            per-grade recall [0.672, 0.457, 0.522, 0.47, 0.52] | miner p90 H 1.48 boundary 0.14
+[train_seed1337]            [checkpoint] stage 5 epoch 2 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 0/375 loss=2.0761 (ord 0.221 hier 0.191 bnd 0.383 con 2.935 les 2.562 pa 0.001 xai 0.990@0.050) 6.81 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 25/375 loss=1.8215 (ord 0.201 hier 0.156 bnd 0.293 con 2.427 les 2.588 pa 0.001 xai 0.990@0.050) 18.70 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 50/375 loss=1.8210 (ord 0.202 hier 0.152 bnd 0.299 con 2.412 les 2.593 pa 0.001 xai 0.990@0.050) 19.43 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 75/375 loss=1.8228 (ord 0.201 hier 0.154 bnd 0.295 con 2.412 les 2.596 pa 0.001 xai 0.990@0.050) 19.67 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 100/375 loss=1.8222 (ord 0.203 hier 0.155 bnd 0.297 con 2.398 les 2.598 pa 0.001 xai 0.990@0.050) 19.80 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 125/375 loss=1.8275 (ord 0.203 hier 0.158 bnd 0.297 con 2.407 les 2.606 pa 0.001 xai 0.990@0.050) 19.87 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 150/375 loss=1.8228 (ord 0.202 hier 0.157 bnd 0.296 con 2.399 les 2.608 pa 0.001 xai 0.990@0.050) 19.94 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 175/375 loss=1.8184 (ord 0.202 hier 0.157 bnd 0.294 con 2.386 les 2.610 pa 0.001 xai 0.990@0.050) 20.00 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 200/375 loss=1.8200 (ord 0.202 hier 0.156 bnd 0.295 con 2.387 les 2.610 pa 0.001 xai 0.990@0.050) 20.05 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 225/375 loss=1.8124 (ord 0.201 hier 0.153 bnd 0.290 con 2.369 les 2.613 pa 0.001 xai 0.990@0.050) 20.08 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 250/375 loss=1.8112 (ord 0.200 hier 0.152 bnd 0.290 con 2.368 les 2.615 pa 0.001 xai 0.990@0.050) 20.10 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 275/375 loss=1.8081 (ord 0.199 hier 0.151 bnd 0.289 con 2.361 les 2.616 pa 0.001 xai 0.990@0.050) 20.13 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 300/375 loss=1.8041 (ord 0.199 hier 0.149 bnd 0.287 con 2.353 les 2.618 pa 0.001 xai 0.990@0.050) 20.15 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 325/375 loss=1.8079 (ord 0.199 hier 0.150 bnd 0.287 con 2.361 les 2.617 pa 0.001 xai 0.990@0.050) 20.17 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   s5e3 step 350/375 loss=1.8043 (ord 0.198 hier 0.149 bnd 0.285 con 2.353 les 2.617 pa 0.001 xai 0.990@0.050) 20.19 img/s
+[train_seed1337]            [checkpoint] stage 5 epoch 3 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337]   [sampling] realised class mix this epoch [0.164, 0.286, 0.22, 0.187, 0.143] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed1337]   [ema] using EMA weights for this epoch's selection (1.1867 >= 1.1864 raw)
+[train_seed1337] [s5_crt e3] loss=1.8020 | QWK 0.6693 F1 0.4926 minRec 0.4726 | score 0.5770 | acc 0.6334 refAUC 0.8970 (592.2s)
+[train_seed1337]            screening: cleared  94.8% at NPV 0.9850 (target 0.985, MET) | thr 0.506 missed 71 | STDR AUC 0.9533
+[train_seed1337]            per-grade recall [0.685, 0.437, 0.503, 0.478, 0.55] | miner p90 H 1.46 boundary 0.14
+[train_seed1337]            [checkpoint] stage 5 epoch 3 saved -> /home/retfound-laft-xai-dr/outputs/study/seed1337/checkpoint.pt
+[train_seed1337] 
+[train_seed1337] [A9] lambda_XAI reached a peak of 0.0500 during this run - the attribution-consistency loss WAS applied.
+[train_seed1337] 
+[train_seed1337] [A10] fitting calibrator on the validation split
+[train_seed1337] [A10] fitted temperature T = 0.8649
+[train_seed1337] 
+[train_seed1337] [done] best selection score 0.5842 at epoch 41 | total 260.0 min | artefacts in /home/retfound-laft-xai-dr/outputs/study/seed1337
+[00:49:54]    train_seed1337: OK in 15618.7s
+[00:49:54] == eval_val_seed1337: validation predictions, seed 1337
+[eval_val_seed1337] [amp] inference autocast bf16
+[eval_val_seed1337] /home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+[eval_val_seed1337]   self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[eval_val_seed1337] [setup] device=cuda  checkpoint epoch=41 stage=s4_full  GLA-LoRA ranks=[13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]
+[eval_val_seed1337] [setup] global 512px + 8 crops of 320px fed at 288px
+[eval_val_seed1337] [data] val split: 5267 images, 17561 patients
+[eval_val_seed1337] [infer] TTA enabled: averaging original + horizontal-flip views
+[eval_val_seed1337] [infer] 5267 images in 376.5s
+[eval_val_seed1337] [saved] per-image predictions -> /home/retfound-laft-xai-dr/outputs/study/seed1337/predictions_val_tta.npz
+[eval_val_seed1337] [done] predictions-only pass: QWK=0.6811 -> /home/retfound-laft-xai-dr/outputs/study/seed1337/evaluation_val.json
+[00:56:21]    eval_val_seed1337: OK in 386.7s
+[00:56:21] == eval_test_seed1337: full test evaluation, seed 1337 (38 parameters, XAI, robustness, deployment)
+[eval_test_seed1337] [amp] inference autocast bf16
+[eval_test_seed1337] /home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+[eval_test_seed1337]   self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[eval_test_seed1337] [setup] device=cuda  checkpoint epoch=41 stage=s4_full  GLA-LoRA ranks=[13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]
+[eval_test_seed1337] [setup] global 512px + 8 crops of 320px fed at 288px
+[eval_test_seed1337] [data] test split: 5266 images, 17561 patients
+[eval_test_seed1337] [infer] TTA enabled: averaging original + horizontal-flip views
+[eval_test_seed1337] [infer] 5266 images in 465.5s
+[eval_test_seed1337] [xai] scoring attribution faithfulness on 120 images
+[eval_test_seed1337] [robust] corruption sweep on real retinas
+[eval_test_seed1337]          gaussian_noise  : acc=0.6650
+[eval_test_seed1337]          defocus_blur    : acc=0.7750
+[eval_test_seed1337]          brightness      : acc=0.7350
+[eval_test_seed1337]          low_contrast    : acc=0.7900
+[eval_test_seed1337]          jpeg            : acc=0.7325
+[eval_test_seed1337] [A10] MC-dropout uncertainty on 200 images
+[eval_test_seed1337] [saved] per-image predictions -> /home/retfound-laft-xai-dr/outputs/study/seed1337/predictions_test_tta.npz
+[eval_test_seed1337] 
+[eval_test_seed1337] ==========================================================================
+[eval_test_seed1337] RETFound Plus-LAFT-XAI  |  EVALUATION REPORT  (real EyePACS test split)
+[eval_test_seed1337] ==========================================================================
+[eval_test_seed1337] 
+[eval_test_seed1337] 1. DIAGNOSTIC (11)
+[eval_test_seed1337]    accuracy                                0.7062
+[eval_test_seed1337]    balanced_accuracy                       0.5270
+[eval_test_seed1337]    sensitivity_macro                       0.5270
+[eval_test_seed1337]    specificity_macro                       0.8973
+[eval_test_seed1337]    precision_macro                         0.5087
+[eval_test_seed1337]    npv_macro                               0.8799
+[eval_test_seed1337]    f1_macro                                0.5094
+[eval_test_seed1337]    auroc_macro_ovr                         0.8360
+[eval_test_seed1337]    auprc_macro                             0.4904
+[eval_test_seed1337]    auc_referable_dr                        0.8930
+[eval_test_seed1337]    auc_sight_threatening                   0.9483
+[eval_test_seed1337] 
+[eval_test_seed1337] 2. ORDINAL (3)
+[eval_test_seed1337]    quadratic_weighted_kappa                0.6915
+[eval_test_seed1337]    mae_grade                               0.3883
+[eval_test_seed1337]    adjacent_accuracy                       0.9119
+[eval_test_seed1337] 
+[eval_test_seed1337] 3. CALIBRATION (4)
+[eval_test_seed1337]    ece                                     0.0533
+[eval_test_seed1337]    mce                                     0.1127
+[eval_test_seed1337]    brier                                   0.3667
+[eval_test_seed1337]    nll                                     0.7343
+[eval_test_seed1337] 
+[eval_test_seed1337] 4. LESION / XAI (6)
+[eval_test_seed1337]    lesion_attr_dice                        0.0006
+[eval_test_seed1337]    lesion_attr_iou                         0.0003
+[eval_test_seed1337]    pointing_game                           0.0000
+[eval_test_seed1337]    attribution_consistency                 0.0006
+[eval_test_seed1337]    counterfactual_delta_p                  0.0093
+[eval_test_seed1337]    lesion_expert_auroc                     0.8939
+[eval_test_seed1337] 
+[eval_test_seed1337] 5. PROGNOSIS (4)
+[eval_test_seed1337]    c_index                                 NOT EVALUATED
+[eval_test_seed1337]    auc_12m                                 NOT EVALUATED
+[eval_test_seed1337]    auc_24m                                 NOT EVALUATED
+[eval_test_seed1337]    time_dependent_brier                    NOT EVALUATED
+[eval_test_seed1337] 
+[eval_test_seed1337] 6. ROBUSTNESS (4)
+[eval_test_seed1337]    mean_corruption_accuracy                0.7395
+[eval_test_seed1337]    relative_robustness                     0.9635
+[eval_test_seed1337]    external_domain_qwk                     NOT EVALUATED
+[eval_test_seed1337]    quality_stratified_spread               0.0611
+[eval_test_seed1337] 
+[eval_test_seed1337] 7. DEPLOYMENT (4)
+[eval_test_seed1337]    model_size_mb                           1278.5495
+[eval_test_seed1337]    latency_ms_per_image                    177.8690
+[eval_test_seed1337]    throughput_img_per_s                    5.6221
+[eval_test_seed1337]    distilled_accuracy_retention            NOT EVALUATED
+[eval_test_seed1337] 
+[eval_test_seed1337] + SUBGROUP (2)
+[eval_test_seed1337]    worst_subgroup_accuracy                 0.6968
+[eval_test_seed1337]    max_subgroup_gap                        0.0858
+[eval_test_seed1337] 
+[eval_test_seed1337] Referable-DR operating point @>=90% sensitivity: sens=0.9000 spec=0.6583
+[eval_test_seed1337] 
+[eval_test_seed1337] Confusion matrix (rows=true, cols=pred, grades 0-4):
+[eval_test_seed1337]      3107    505    253      9      4
+[eval_test_seed1337]       216     88     63      1      0
+[eval_test_seed1337]       144    131    395    101     11
+[eval_test_seed1337]         9      5     35     61     15
+[eval_test_seed1337]         3      2     23     17     68
+[eval_test_seed1337] 
+[eval_test_seed1337] Decision gate: {'AI_DECISION': 185, 'HUMAN_REVIEW': 15, 'RETAKE_IMAGE': 0}
+[eval_test_seed1337] 
+[eval_test_seed1337] Parameters carrying a finite value: 32 / 38 (the 4 prognosis metrics need longitudinal data)
+[eval_test_seed1337] ==========================================================================
+[eval_test_seed1337] 
+[eval_test_seed1337] [saved] /home/retfound-laft-xai-dr/outputs/study/seed1337/evaluation.json
+[01:13:06]    eval_test_seed1337: OK in 1004.9s
+[01:13:06] == eval_external_seed1337: external cohort predictions, seed 1337   [optional]
+[eval_external_seed1337] [amp] inference autocast bf16
+[eval_external_seed1337] /home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+[eval_external_seed1337]   self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[eval_external_seed1337] [setup] device=cuda  checkpoint epoch=41 stage=s4_full  GLA-LoRA ranks=[13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]
+[eval_external_seed1337] [setup] global 512px + 8 crops of 320px fed at 288px
+[eval_external_seed1337] [data] test split: 2999 images, 1918 patients
+[eval_external_seed1337] [infer] TTA enabled: averaging original + horizontal-flip views
+[eval_external_seed1337] [infer] 2999 images in 242.4s
+[eval_external_seed1337] [saved] per-image predictions -> /home/retfound-laft-xai-dr/outputs/study/seed1337/predictions_test_tta_external.npz
+[eval_external_seed1337] [done] predictions-only pass: QWK=0.5824 -> /home/retfound-laft-xai-dr/outputs/study/seed1337/evaluation_external.json
+[01:17:18]    eval_external_seed1337: OK in 251.8s
+[01:17:18] == train_seed2024: staged training, seed 2024 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[train_seed2024] [setup] device = cuda  threads = 28
+[train_seed2024] [data] train=24575  val=5000
+[train_seed2024] [data] cache 1024px -> global 512px + 8 local crops of 320px fed at 288px
+[train_seed2024] [data] train grade counts = [18045, 1701, 3719, 619, 491]
+[train_seed2024] /home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+[train_seed2024]   self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[train_seed2024] [A4] backbone: vit_large_patch16_224
+[train_seed2024] [A4] RETFound weights loaded from /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin (matched 294, missing 0, unexpected 0, backbone coverage 100.0%)
+[train_seed2024] [A4] gradient checkpointing ON for the backbone blocks
+[train_seed2024] [A3] lesion encoder transferred from /home/retfound-laft-xai-dr/outputs/study/lesion_pretrain/lesion_encoder.pt (124 tensors; missing 0, unexpected 0; pretrained on {'ddr': {'images': 757, 'masks_per_channel': {'MA': 757, 'HE': 757, 'EX_H': 757, 'EX_S': 757}}}, val Dice 0.0501)
+[train_seed2024] [A4] calibrating GLA-LoRA importance on 4 images at 512px (device cuda)
+[train_seed2024] [A4] GLA-LoRA importance S_l:  [0.9127, 0.4858, 0.4834, 0.4773, 0.5406, 0.4981, 0.5, 0.5302, 0.5311, 0.5253, 0.4871, 0.4798, 0.4678, 0.4592, 0.4337, 0.4348, 0.4624, 0.4496, 0.43, 0.4429, 0.4541, 0.4292, 0.4292, 0.0499]
+[train_seed2024] [A4]   gradient  G_l:          [1.0, 0.1353, 0.1905, 0.1142, 0.1781, 0.1463, 0.1345, 0.1018, 0.1459, 0.2043, 0.1288, 0.1388, 0.0698, 0.077, 0.0257, 0.0195, 0.0255, 0.0297, 0.0205, 0.0112, 0.0016, 0.0042, 0.0139, 0.0]
+[train_seed2024] [A4]   lesion    L_l:          [0.8061, 0.9239, 0.9261, 0.9191, 0.9401, 0.93, 0.9383, 0.9928, 1.0, 0.9335, 0.9338, 0.915, 0.9442, 0.9124, 0.9064, 0.9142, 0.9109, 0.9035, 0.8979, 0.8929, 0.94, 0.8957, 0.8734, 0.0]
+[train_seed2024] [A4]   attention A_l:          [1.0, 0.1134, 0.0, 0.1187, 0.2763, 0.1422, 0.1535, 0.2388, 0.1502, 0.1688, 0.1089, 0.0975, 0.0921, 0.1082, 0.0841, 0.0831, 0.2179, 0.1633, 0.0939, 0.1858, 0.1528, 0.1234, 0.1565, 0.2494]
+[train_seed2024] [A4] allocated ranks:          [16, 9, 9, 9, 10, 9, 9, 9, 9, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 3]
+[train_seed2024] [A4] 1 blocks pinned to r_max; 1,277,952 LoRA parameters
+[train_seed2024] [A6] CORAL ladder re-initialised from the training class prior (Objective 1 fix)
+[train_seed2024] [A6]   b_k before (uniform init): [0.0, -0.9740999937057495, -1.948199987411499, -2.9221999645233154]
+[train_seed2024] [A6]   b_k after  (prior-matched): [-1.0164999961853027, -1.4083000421524048, -3.051100015640259, -3.892899990081787]
+[train_seed2024] [A6] ordinal ladder trains at head_lr * 10 (1.0 reproduces the old, effectively-frozen behaviour)
+[train_seed2024] 
+[train_seed2024] ======================================================================
+[train_seed2024] [stage 1/5] s1_frozen | 5 epochs
+[train_seed2024]   A2 ALPP frozen (avoids a full-depth backward)
+[train_seed2024]   unfrozen blocks 0/24, LoRA off
+[train_seed2024]   LRs: head 1.0e-04 | ladder 1.0e-03 | lora 0.0e+00 | backbone 0.0e+00
+[train_seed2024]   trainable 14,220,571 / 319,704,947 (4.448%)
+[train_seed2024] ======================================================================
+[train_seed2024] [amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[train_seed2024]   s1e1 step 0/375 loss=28.0765 (ord 1.193 hier 0.887 bnd 2.338 con 3.546 les 80.277 pa 2.058 xai 0.000@0.000) 3.10 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 25/375 loss=29.0814 (ord 0.671 hier 0.980 bnd 1.594 con 3.648 les 86.314 pa 1.888 xai 0.000@0.000) 16.68 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 50/375 loss=28.2873 (ord 0.596 hier 0.946 bnd 1.455 con 3.622 les 84.362 pa 1.480 xai 0.000@0.000) 18.29 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 75/375 loss=27.5967 (ord 0.551 hier 0.931 bnd 1.336 con 3.574 les 82.629 pa 1.108 xai 0.000@0.000) 18.76 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 100/375 loss=26.7180 (ord 0.531 hier 0.884 bnd 1.274 con 3.554 les 80.102 pa 0.884 xai 0.000@0.000) 19.03 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 125/375 loss=25.8345 (ord 0.520 hier 0.865 bnd 1.242 con 3.533 les 77.355 pa 0.732 xai 0.000@0.000) 19.30 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 150/375 loss=24.9984 (ord 0.511 hier 0.855 bnd 1.213 con 3.520 les 74.725 pa 0.625 xai 0.000@0.000) 19.42 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 175/375 loss=24.2334 (ord 0.509 hier 0.851 bnd 1.203 con 3.517 les 72.240 pa 0.546 xai 0.000@0.000) 19.57 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 200/375 loss=23.4926 (ord 0.503 hier 0.835 bnd 1.186 con 3.508 les 69.881 pa 0.485 xai 0.000@0.000) 19.69 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 225/375 loss=22.8214 (ord 0.495 hier 0.821 bnd 1.164 con 3.502 les 67.758 pa 0.435 xai 0.000@0.000) 19.76 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 250/375 loss=22.1780 (ord 0.489 hier 0.815 bnd 1.146 con 3.492 les 65.702 pa 0.395 xai 0.000@0.000) 19.83 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 275/375 loss=21.5603 (ord 0.485 hier 0.803 bnd 1.132 con 3.486 les 63.728 pa 0.362 xai 0.000@0.000) 19.85 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 300/375 loss=20.9549 (ord 0.478 hier 0.787 bnd 1.112 con 3.473 les 61.823 pa 0.334 xai 0.000@0.000) 19.87 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 325/375 loss=20.4284 (ord 0.480 hier 0.781 bnd 1.117 con 3.475 les 60.072 pa 0.310 xai 0.000@0.000) 19.87 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e1 step 350/375 loss=19.9114 (ord 0.478 hier 0.773 bnd 1.108 con 3.471 les 58.401 pa 0.290 xai 0.000@0.000) 19.91 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 1 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   [sampling] realised class mix this epoch [0.477, 0.145, 0.213, 0.092, 0.074] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed2024] [s1_frozen e1] loss=19.4307 | QWK 0.4466 F1 0.2794 minRec 0.1304 | score 0.3332 | acc 0.6698 refAUC 0.7774 (592.5s)
+[train_seed2024]            screening: cleared  87.1% at NPV 0.9853 (target 0.985, MET) | thr 0.302 missed 64 | STDR AUC 0.8936
+[train_seed2024]            per-grade recall [0.86, 0.031, 0.167, 0.193, 0.29] | miner p90 H 1.00 boundary 0.05
+[train_seed2024]            saved new best (score 0.3332)
+[train_seed2024]            [checkpoint] stage 1 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 0/375 loss=12.3061 (ord 0.565 hier 0.553 bnd 1.106 con 3.573 les 33.281 pa 0.017 xai 0.000@0.000) 8.21 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 25/375 loss=11.8002 (ord 0.456 hier 0.732 bnd 1.055 con 3.406 les 31.821 pa 0.018 xai 0.000@0.000) 19.16 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 50/375 loss=11.6290 (ord 0.473 hier 0.703 bnd 1.100 con 3.450 les 31.169 pa 0.019 xai 0.000@0.000) 19.78 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 75/375 loss=11.3513 (ord 0.462 hier 0.675 bnd 1.054 con 3.438 les 30.424 pa 0.018 xai 0.000@0.000) 20.05 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 100/375 loss=11.0967 (ord 0.459 hier 0.684 bnd 1.050 con 3.452 les 29.549 pa 0.017 xai 0.000@0.000) 20.14 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 125/375 loss=10.8457 (ord 0.458 hier 0.684 bnd 1.039 con 3.453 les 28.742 pa 0.017 xai 0.000@0.000) 20.21 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 150/375 loss=10.5619 (ord 0.450 hier 0.677 bnd 1.018 con 3.446 les 27.890 pa 0.017 xai 0.000@0.000) 20.26 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 175/375 loss=10.3247 (ord 0.450 hier 0.677 bnd 1.014 con 3.445 les 27.100 pa 0.017 xai 0.000@0.000) 20.31 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 200/375 loss=10.0915 (ord 0.448 hier 0.675 bnd 1.008 con 3.443 les 26.341 pa 0.016 xai 0.000@0.000) 20.25 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 225/375 loss=9.8635 (ord 0.446 hier 0.665 bnd 1.004 con 3.433 les 25.634 pa 0.016 xai 0.000@0.000) 20.23 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 250/375 loss=9.6593 (ord 0.445 hier 0.671 bnd 1.000 con 3.429 les 24.954 pa 0.016 xai 0.000@0.000) 20.23 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 275/375 loss=9.4779 (ord 0.445 hier 0.673 bnd 1.001 con 3.431 les 24.333 pa 0.016 xai 0.000@0.000) 20.26 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 300/375 loss=9.2869 (ord 0.442 hier 0.669 bnd 0.990 con 3.427 les 23.735 pa 0.015 xai 0.000@0.000) 20.24 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 325/375 loss=9.1125 (ord 0.441 hier 0.668 bnd 0.984 con 3.428 les 23.169 pa 0.015 xai 0.000@0.000) 20.26 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e2 step 350/375 loss=8.9386 (ord 0.440 hier 0.660 bnd 0.981 con 3.424 les 22.620 pa 0.014 xai 0.000@0.000) 20.23 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 2 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   [sampling] realised class mix this epoch [0.444, 0.158, 0.208, 0.097, 0.094] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed2024] [s1_frozen e2] loss=8.7836 | QWK 0.4709 F1 0.3175 minRec 0.1525 | score 0.3612 | acc 0.6874 refAUC 0.7705 (589.2s)
+[train_seed2024]            screening: cleared  89.1% at NPV 0.9852 (target 0.985, MET) | thr 0.216 missed 66 | STDR AUC 0.9050
+[train_seed2024]            per-grade recall [0.873, 0.065, 0.208, 0.185, 0.269] | miner p90 H 1.02 boundary 0.07
+[train_seed2024]            saved new best (score 0.3612)
+[train_seed2024]            [checkpoint] stage 1 epoch 2 saved -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 0/375 loss=5.9412 (ord 0.351 hier 0.566 bnd 0.741 con 3.341 les 13.626 pa 0.007 xai 0.000@0.000) 8.34 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 25/375 loss=6.3737 (ord 0.442 hier 0.718 bnd 0.975 con 3.430 les 13.948 pa 0.008 xai 0.000@0.000) 19.22 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 50/375 loss=6.2447 (ord 0.433 hier 0.650 bnd 0.942 con 3.425 les 13.760 pa 0.009 xai 0.000@0.000) 19.53 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 75/375 loss=6.1353 (ord 0.428 hier 0.631 bnd 0.928 con 3.407 les 13.468 pa 0.009 xai 0.000@0.000) 19.86 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 100/375 loss=6.0144 (ord 0.424 hier 0.609 bnd 0.922 con 3.395 les 13.180 pa 0.009 xai 0.000@0.000) 20.00 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 125/375 loss=5.9050 (ord 0.419 hier 0.597 bnd 0.903 con 3.376 les 12.908 pa 0.009 xai 0.000@0.000) 20.09 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 150/375 loss=5.8546 (ord 0.425 hier 0.606 bnd 0.919 con 3.384 les 12.679 pa 0.009 xai 0.000@0.000) 20.16 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 175/375 loss=5.7957 (ord 0.428 hier 0.607 bnd 0.931 con 3.389 les 12.454 pa 0.008 xai 0.000@0.000) 20.11 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 200/375 loss=5.7267 (ord 0.424 hier 0.611 bnd 0.917 con 3.383 les 12.249 pa 0.008 xai 0.000@0.000) 20.10 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 225/375 loss=5.6629 (ord 0.422 hier 0.609 bnd 0.910 con 3.380 les 12.054 pa 0.008 xai 0.000@0.000) 20.14 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 250/375 loss=5.6051 (ord 0.421 hier 0.606 bnd 0.910 con 3.381 les 11.864 pa 0.008 xai 0.000@0.000) 20.06 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 275/375 loss=5.5520 (ord 0.421 hier 0.603 bnd 0.908 con 3.382 les 11.694 pa 0.008 xai 0.000@0.000) 20.06 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 300/375 loss=5.4856 (ord 0.418 hier 0.595 bnd 0.897 con 3.376 les 11.530 pa 0.008 xai 0.000@0.000) 20.10 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 325/375 loss=5.4337 (ord 0.417 hier 0.592 bnd 0.894 con 3.372 les 11.376 pa 0.008 xai 0.000@0.000) 20.12 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e3 step 350/375 loss=5.3846 (ord 0.416 hier 0.590 bnd 0.891 con 3.371 les 11.226 pa 0.008 xai 0.000@0.000) 20.14 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 3 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   [sampling] realised class mix this epoch [0.416, 0.166, 0.212, 0.114, 0.092] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed2024]   [ema] using EMA weights for this epoch's selection (1.1463 >= 1.1362 raw)
+[train_seed2024] [s1_frozen e3] loss=5.3418 | QWK 0.4958 F1 0.3291 minRec 0.1674 | score 0.3801 | acc 0.6952 refAUC 0.7932 (587.9s)
+[train_seed2024]            screening: cleared  91.7% at NPV 0.9854 (target 0.985, MET) | thr 0.359 missed 67 | STDR AUC 0.9186
+[train_seed2024]            per-grade recall [0.878, 0.045, 0.23, 0.227, 0.312] | miner p90 H 1.24 boundary 0.09
+[train_seed2024]            saved new best (score 0.3801, EMA weights)
+[train_seed2024]            [checkpoint] stage 1 epoch 3 saved -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 0/375 loss=4.7070 (ord 0.469 hier 0.617 bnd 1.036 con 3.567 les 8.594 pa 0.008 xai 0.000@0.000) 8.19 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 25/375 loss=4.7335 (ord 0.421 hier 0.627 bnd 0.902 con 3.422 les 8.824 pa 0.006 xai 0.000@0.000) 19.38 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 50/375 loss=4.6592 (ord 0.411 hier 0.613 bnd 0.867 con 3.389 les 8.750 pa 0.006 xai 0.000@0.000) 19.72 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 75/375 loss=4.6417 (ord 0.409 hier 0.602 bnd 0.855 con 3.393 les 8.717 pa 0.006 xai 0.000@0.000) 19.82 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 100/375 loss=4.6340 (ord 0.417 hier 0.603 bnd 0.882 con 3.393 les 8.645 pa 0.006 xai 0.000@0.000) 19.89 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 125/375 loss=4.5923 (ord 0.412 hier 0.587 bnd 0.870 con 3.383 les 8.593 pa 0.006 xai 0.000@0.000) 19.93 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 150/375 loss=4.5876 (ord 0.417 hier 0.590 bnd 0.881 con 3.390 les 8.533 pa 0.006 xai 0.000@0.000) 19.95 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 175/375 loss=4.5701 (ord 0.416 hier 0.588 bnd 0.882 con 3.388 les 8.475 pa 0.006 xai 0.000@0.000) 20.05 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 200/375 loss=4.5399 (ord 0.414 hier 0.579 bnd 0.876 con 3.387 les 8.416 pa 0.006 xai 0.000@0.000) 20.03 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 225/375 loss=4.5283 (ord 0.415 hier 0.583 bnd 0.881 con 3.389 les 8.365 pa 0.006 xai 0.000@0.000) 20.08 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 250/375 loss=4.5001 (ord 0.411 hier 0.577 bnd 0.869 con 3.384 les 8.323 pa 0.006 xai 0.000@0.000) 20.07 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 275/375 loss=4.4670 (ord 0.407 hier 0.570 bnd 0.857 con 3.365 les 8.278 pa 0.006 xai 0.000@0.000) 20.11 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 300/375 loss=4.4516 (ord 0.407 hier 0.570 bnd 0.858 con 3.362 les 8.232 pa 0.006 xai 0.000@0.000) 20.13 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 325/375 loss=4.4398 (ord 0.407 hier 0.573 bnd 0.857 con 3.363 les 8.190 pa 0.006 xai 0.000@0.000) 20.16 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e4 step 350/375 loss=4.4327 (ord 0.409 hier 0.575 bnd 0.861 con 3.364 les 8.152 pa 0.006 xai 0.000@0.000) 20.18 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 4 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   [sampling] realised class mix this epoch [0.398, 0.183, 0.213, 0.113, 0.093] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed2024]   [ema] using EMA weights for this epoch's selection (1.1446 >= 1.1388 raw)
+[train_seed2024] [s1_frozen e4] loss=4.4159 | QWK 0.5160 F1 0.3431 minRec 0.1920 | score 0.3994 | acc 0.6822 refAUC 0.8041 (590.4s)
+[train_seed2024]            screening: cleared  91.4% at NPV 0.9851 (target 0.985, MET) | thr 0.356 missed 68 | STDR AUC 0.9208
+[train_seed2024]            per-grade recall [0.856, 0.045, 0.237, 0.294, 0.366] | miner p90 H 1.37 boundary 0.11
+[train_seed2024]            saved new best (score 0.3994, EMA weights)
+[train_seed2024]            [checkpoint] stage 1 epoch 4 saved -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 0/375 loss=4.0295 (ord 0.395 hier 0.395 bnd 0.794 con 3.280 les 7.719 pa 0.005 xai 0.000@0.000) 7.89 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 25/375 loss=4.2733 (ord 0.402 hier 0.564 bnd 0.864 con 3.356 les 7.652 pa 0.005 xai 0.000@0.000) 18.81 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 50/375 loss=4.2904 (ord 0.412 hier 0.582 bnd 0.873 con 3.373 les 7.589 pa 0.006 xai 0.000@0.000) 19.64 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 75/375 loss=4.2952 (ord 0.411 hier 0.583 bnd 0.875 con 3.381 les 7.587 pa 0.006 xai 0.000@0.000) 19.70 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 100/375 loss=4.2706 (ord 0.406 hier 0.570 bnd 0.865 con 3.370 les 7.571 pa 0.006 xai 0.000@0.000) 19.77 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 125/375 loss=4.2645 (ord 0.407 hier 0.565 bnd 0.868 con 3.377 les 7.553 pa 0.006 xai 0.000@0.000) 19.89 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 150/375 loss=4.2761 (ord 0.410 hier 0.575 bnd 0.879 con 3.378 les 7.544 pa 0.006 xai 0.000@0.000) 19.90 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 175/375 loss=4.2455 (ord 0.406 hier 0.560 bnd 0.866 con 3.374 les 7.529 pa 0.006 xai 0.000@0.000) 19.99 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 200/375 loss=4.2326 (ord 0.403 hier 0.557 bnd 0.857 con 3.377 les 7.514 pa 0.005 xai 0.000@0.000) 20.05 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 225/375 loss=4.2367 (ord 0.404 hier 0.561 bnd 0.860 con 3.382 les 7.504 pa 0.006 xai 0.000@0.000) 19.98 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 250/375 loss=4.2341 (ord 0.404 hier 0.563 bnd 0.862 con 3.382 les 7.498 pa 0.006 xai 0.000@0.000) 19.99 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 275/375 loss=4.2238 (ord 0.402 hier 0.558 bnd 0.856 con 3.380 les 7.490 pa 0.005 xai 0.000@0.000) 20.03 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 300/375 loss=4.2247 (ord 0.403 hier 0.559 bnd 0.860 con 3.380 les 7.490 pa 0.005 xai 0.000@0.000) 20.06 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 325/375 loss=4.2228 (ord 0.402 hier 0.561 bnd 0.857 con 3.376 les 7.487 pa 0.005 xai 0.000@0.000) 20.06 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s1e5 step 350/375 loss=4.2222 (ord 0.403 hier 0.560 bnd 0.860 con 3.375 les 7.481 pa 0.005 xai 0.000@0.000) 20.09 img/s
+[train_seed2024]            [checkpoint] stage 1 epoch 5 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   [sampling] realised class mix this epoch [0.392, 0.172, 0.225, 0.118, 0.093] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed2024]   [ema] using EMA weights for this epoch's selection (1.1461 >= 1.1459 raw)
+[train_seed2024] [s1_frozen e5] loss=4.2140 | QWK 0.5127 F1 0.3526 minRec 0.2343 | score 0.4090 | acc 0.6586 refAUC 0.8032 (588.5s)
+[train_seed2024]            screening: cleared  91.6% at NPV 0.9851 (target 0.985, MET) | thr 0.424 missed 68 | STDR AUC 0.9221
+[train_seed2024]            per-grade recall [0.81, 0.073, 0.277, 0.353, 0.387] | miner p90 H 1.46 boundary 0.12
+[train_seed2024]            saved new best (score 0.4090, EMA weights)
+[train_seed2024]            [checkpoint] stage 1 epoch 5 saved -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024] 
+[train_seed2024] ======================================================================
+[train_seed2024] [stage 2/5] s2_lora | 12 epochs
+[train_seed2024]   A2 ALPP trainable
+[train_seed2024]   unfrozen blocks 0/24, LoRA on
+[train_seed2024]   LRs: head 1.0e-04 | ladder 1.0e-03 | lora 5.0e-05 | backbone 0.0e+00
+[train_seed2024]   trainable 15,555,443 / 319,704,947 (4.866%)
+[train_seed2024] ======================================================================
+[train_seed2024] [amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[train_seed2024]   s2e1 step 0/375 loss=3.9455 (ord 0.330 hier 0.532 bnd 0.672 con 3.087 les 7.487 pa 0.005 xai 0.000@0.000) 5.81 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 25/375 loss=4.1664 (ord 0.399 hier 0.532 bnd 0.840 con 3.366 les 7.360 pa 0.005 xai 0.000@0.000) 10.34 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 50/375 loss=4.1654 (ord 0.406 hier 0.536 bnd 0.855 con 3.344 les 7.369 pa 0.005 xai 0.000@0.000) 10.53 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 75/375 loss=4.1748 (ord 0.411 hier 0.545 bnd 0.865 con 3.369 les 7.347 pa 0.005 xai 0.000@0.000) 10.58 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 100/375 loss=4.1559 (ord 0.407 hier 0.540 bnd 0.849 con 3.360 les 7.325 pa 0.005 xai 0.000@0.000) 10.58 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 125/375 loss=4.1629 (ord 0.411 hier 0.546 bnd 0.859 con 3.376 les 7.300 pa 0.005 xai 0.000@0.000) 10.61 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 150/375 loss=4.1343 (ord 0.405 hier 0.543 bnd 0.842 con 3.364 les 7.267 pa 0.006 xai 0.000@0.000) 10.61 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 175/375 loss=4.1219 (ord 0.403 hier 0.547 bnd 0.844 con 3.364 les 7.226 pa 0.006 xai 0.000@0.000) 10.63 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 200/375 loss=4.1157 (ord 0.404 hier 0.556 bnd 0.849 con 3.365 les 7.179 pa 0.006 xai 0.000@0.000) 10.63 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 225/375 loss=4.1040 (ord 0.407 hier 0.553 bnd 0.858 con 3.369 les 7.124 pa 0.005 xai 0.000@0.000) 10.63 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 250/375 loss=4.0923 (ord 0.408 hier 0.558 bnd 0.860 con 3.367 les 7.062 pa 0.005 xai 0.000@0.000) 10.63 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 275/375 loss=4.0807 (ord 0.410 hier 0.563 bnd 0.866 con 3.370 les 7.000 pa 0.005 xai 0.000@0.000) 10.62 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 300/375 loss=4.0615 (ord 0.409 hier 0.561 bnd 0.866 con 3.372 les 6.934 pa 0.005 xai 0.000@0.000) 10.63 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 325/375 loss=4.0453 (ord 0.410 hier 0.563 bnd 0.868 con 3.376 les 6.865 pa 0.005 xai 0.000@0.000) 10.64 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e1 step 350/375 loss=4.0335 (ord 0.412 hier 0.570 bnd 0.872 con 3.379 les 6.786 pa 0.005 xai 0.000@0.000) 10.65 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 1 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   [sampling] realised class mix this epoch [0.392, 0.181, 0.232, 0.106, 0.089] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed2024]   [ema] using EMA weights for this epoch's selection (1.1472 >= 1.1362 raw)
+[train_seed2024] [s2_lora e1] loss=4.0076 | QWK 0.5205 F1 0.3481 minRec 0.1654 | score 0.3978 | acc 0.7106 refAUC 0.8076 (854.7s)
+[train_seed2024]            screening: cleared  91.5% at NPV 0.9851 (target 0.985, MET) | thr 0.254 missed 68 | STDR AUC 0.9278
+[train_seed2024]            per-grade recall [0.903, 0.039, 0.213, 0.244, 0.323] | miner p90 H 1.50 boundary 0.13
+[train_seed2024]            [checkpoint] stage 2 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 0/375 loss=3.9998 (ord 0.534 hier 0.670 bnd 1.214 con 3.708 les 5.582 pa 0.005 xai 0.000@0.000) 5.44 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 25/375 loss=3.7945 (ord 0.437 hier 0.677 bnd 0.940 con 3.454 les 5.470 pa 0.005 xai 0.000@0.000) 10.28 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 50/375 loss=3.6897 (ord 0.430 hier 0.613 bnd 0.902 con 3.427 les 5.397 pa 0.005 xai 0.000@0.000) 10.49 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 75/375 loss=3.6733 (ord 0.429 hier 0.619 bnd 0.916 con 3.436 les 5.304 pa 0.005 xai 0.000@0.000) 10.56 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 100/375 loss=3.6613 (ord 0.431 hier 0.635 bnd 0.928 con 3.435 les 5.205 pa 0.004 xai 0.000@0.000) 10.63 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 125/375 loss=3.6326 (ord 0.428 hier 0.635 bnd 0.919 con 3.428 les 5.124 pa 0.004 xai 0.000@0.000) 10.68 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 150/375 loss=3.5943 (ord 0.426 hier 0.624 bnd 0.911 con 3.418 les 5.041 pa 0.004 xai 0.000@0.000) 10.71 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 175/375 loss=3.5823 (ord 0.427 hier 0.630 bnd 0.917 con 3.420 les 4.969 pa 0.004 xai 0.000@0.000) 10.71 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 200/375 loss=3.5621 (ord 0.427 hier 0.627 bnd 0.919 con 3.427 les 4.900 pa 0.004 xai 0.000@0.000) 10.73 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 225/375 loss=3.5133 (ord 0.422 hier 0.612 bnd 0.905 con 3.415 les 4.831 pa 0.004 xai 0.000@0.000) 10.74 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 250/375 loss=3.4911 (ord 0.421 hier 0.610 bnd 0.902 con 3.414 les 4.768 pa 0.004 xai 0.000@0.000) 10.74 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 275/375 loss=3.4705 (ord 0.421 hier 0.607 bnd 0.901 con 3.412 les 4.708 pa 0.003 xai 0.000@0.000) 10.75 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 300/375 loss=3.4444 (ord 0.419 hier 0.601 bnd 0.898 con 3.405 les 4.654 pa 0.003 xai 0.000@0.000) 10.76 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 325/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 325/375 loss=3.4331 (ord 0.420 hier 0.602 bnd 0.900 con 3.407 les 4.600 pa 0.003 xai 0.000@0.000) 10.77 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 350/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e2 step 350/375 loss=3.4216 (ord 0.421 hier 0.602 bnd 0.901 con 3.408 les 4.555 pa 0.003 xai 0.000@0.000) 10.77 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 2 step 375/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   [sampling] realised class mix this epoch [0.399, 0.176, 0.232, 0.11, 0.083] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[train_seed2024]   [ema] using EMA weights for this epoch's selection (1.1535 >= 1.1496 raw)
+[train_seed2024] [s2_lora e2] loss=3.4001 | QWK 0.5452 F1 0.3635 minRec 0.2291 | score 0.4275 | acc 0.6906 refAUC 0.8101 (850.0s)
+[train_seed2024]            screening: cleared  92.1% at NPV 0.9850 (target 0.985, MET) | thr 0.340 missed 69 | STDR AUC 0.9300
+[train_seed2024]            per-grade recall [0.865, 0.07, 0.23, 0.387, 0.312] | miner p90 H 1.52 boundary 0.13
+[train_seed2024]            saved new best (score 0.4275, EMA weights)
+[train_seed2024]            [checkpoint] stage 2 epoch 2 saved -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 0/375 loss=3.9483 (ord 0.618 hier 0.876 bnd 1.373 con 3.746 les 3.755 pa 0.003 xai 0.000@0.000) 6.09 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 25/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 25/375 loss=3.1717 (ord 0.427 hier 0.568 bnd 0.895 con 3.410 les 3.790 pa 0.002 xai 0.000@0.000) 10.46 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 50/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 50/375 loss=3.1403 (ord 0.412 hier 0.594 bnd 0.848 con 3.382 les 3.778 pa 0.002 xai 0.000@0.000) 10.57 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 75/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 75/375 loss=3.0986 (ord 0.401 hier 0.579 bnd 0.831 con 3.362 les 3.758 pa 0.002 xai 0.000@0.000) 10.66 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 100/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 100/375 loss=3.1237 (ord 0.410 hier 0.585 bnd 0.860 con 3.380 les 3.732 pa 0.002 xai 0.000@0.000) 10.68 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 125/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 125/375 loss=3.1516 (ord 0.420 hier 0.590 bnd 0.891 con 3.395 les 3.706 pa 0.002 xai 0.000@0.000) 10.70 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 150/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 150/375 loss=3.1322 (ord 0.413 hier 0.592 bnd 0.877 con 3.392 les 3.685 pa 0.002 xai 0.000@0.000) 10.69 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 175/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 175/375 loss=3.1109 (ord 0.410 hier 0.585 bnd 0.870 con 3.390 les 3.662 pa 0.002 xai 0.000@0.000) 10.70 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 200/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 200/375 loss=3.1081 (ord 0.411 hier 0.589 bnd 0.875 con 3.387 les 3.644 pa 0.002 xai 0.000@0.000) 10.71 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 225/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 225/375 loss=3.0935 (ord 0.409 hier 0.585 bnd 0.869 con 3.383 les 3.624 pa 0.002 xai 0.000@0.000) 10.72 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 250/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 250/375 loss=3.0747 (ord 0.407 hier 0.578 bnd 0.862 con 3.375 les 3.603 pa 0.002 xai 0.000@0.000) 10.72 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 275/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 275/375 loss=3.0689 (ord 0.409 hier 0.577 bnd 0.866 con 3.372 les 3.584 pa 0.002 xai 0.000@0.000) 10.73 img/s
+[train_seed2024]            [checkpoint] stage 2 epoch 3 step 300/375 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/study/seed2024/checkpoint.pt
+[train_seed2024]   s2e3 step 300/375 loss=3.0653 (ord 0.409 hier 0.576 bnd 0.865 con 3.373 les 3.569 pa 0.002 xai 0.000@0.000) 10.74 img/s

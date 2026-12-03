@@ -54,6 +54,16 @@ DATASETS = {
         "zip": "Fundus_FDR26.zip",
         "approx_gb": 1.68,
     },
+    # External test cohort. Labels: adjudicated ICDR grades (Krause et al. 2018),
+    # Kaggle google-brain/messidor2-dr-grades, CC0, public (no credentials needed).
+    # Images: NOT redistributable - request them from ADCIS under the Messidor-2
+    # licence (https://www.adcis.net/en/third-party/messidor2/) and unpack them,
+    # together with the exam list, into data/raw/messidor2/.
+    "messidor2": {
+        "labels_url": "https://www.kaggle.com/api/v1/datasets/download/google-brain/messidor2-dr-grades",
+        "zip": "messidor2_grades.zip",
+        "approx_gb": 2.2,
+    },
 }
 
 
@@ -135,6 +145,26 @@ def main() -> None:
     spec = DATASETS[args.dataset]
     zip_path = args.out / spec["zip"]
     extract_dir = args.out / args.dataset
+
+    if args.dataset == "messidor2":
+        extract_dir.mkdir(parents=True, exist_ok=True)
+        if not (extract_dir / "messidor_data.csv").exists():
+            rc = subprocess.call(["curl", "-L", "--fail", "--retry", "5", "-A", "dr-study-client",
+                                  "-o", str(extract_dir / spec["zip"]), spec["labels_url"]])
+            if rc != 0:
+                sys.exit(f"curl failed ({rc}) fetching the Messidor-2 grades")
+            safe_extract(extract_dir / spec["zip"], extract_dir)
+            (extract_dir / spec["zip"]).unlink(missing_ok=True)
+        print(f"[messidor2] adjudicated labels at {extract_dir / 'messidor_data.csv'}")
+        n_img = sum(1 for p in extract_dir.rglob("*")
+                    if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".tif"))
+        if n_img < 1700:
+            print(f"[messidor2] only {n_img} images under {extract_dir}: download the Messidor-2 "
+                  "images (and the exam list) from ADCIS under its licence and unpack them there")
+            return
+        print(f"[next] python scripts/02_preprocess.py --root {extract_dir} --messidor2 "
+              f"--out data/cache_messidor2 --quality-reference data/cache/quality_reference.json")
+        return
 
     if args.dataset == "fdr26":
         if extract_dir.exists() and any(extract_dir.rglob("*.jpg")):

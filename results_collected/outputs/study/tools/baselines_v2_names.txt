@@ -1,0 +1,1 @@
+resnet18,resnet50,resnext50,efficientnet_b0,mobilenetv3_large,regnety_016,convnext_tiny,densenet121,vit_tiny,vit_small,vit_base,deit_small,swin_tiny,dinov2_small,vit_small_linear,vit_small_lora,retfound_full,retfound_linear

@@ -1,0 +1,26 @@
+{
+ "nn_similarity_percentiles": {
+  "50": 0.905,
+  "90": 0.954,
+  "99": 0.977,
+  "99.9": 0.988
+ },
+ "pairs_sim>=0.95": {
+  "images": 4524,
+  "same_patient": 77,
+  "cross_split_other_patient": 2042,
+  "different_grade": 1735
+ },
+ "pairs_sim>=0.98": {
+  "images": 202,
+  "same_patient": 6,
+  "cross_split_other_patient": 80,
+  "different_grade": 52
+ },
+ "pairs_sim>=0.99": {
+  "images": 21,
+  "same_patient": 0,
+  "cross_split_other_patient": 4,
+  "different_grade": 2
+ }
+}

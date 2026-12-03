@@ -1,0 +1,8 @@
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[setup] outputs/study/seed7/best.pt (epoch 30, s3_unfreeze) on cuda, amp=True
+[val] view 'tta': 5267 images, z dim 384, 618s
+[saved] outputs/study/seed7/embeddings/embeddings_val.npz
+[test] view 'tta': 5266 images, z dim 384, 615s
+[saved] outputs/study/seed7/embeddings/embeddings_test.npz
+[train] view 'tta': 24575 images, z dim 384, 2837s

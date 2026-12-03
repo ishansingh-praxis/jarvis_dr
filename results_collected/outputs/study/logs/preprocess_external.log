@@ -1,0 +1,71 @@
+
+===== 2026-11-30T13:02:10  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/02_preprocess.py --root /home/retfound-laft-xai-dr/data/raw/fdr26 --out /home/retfound-laft-xai-dr/data/cache_external --image-size 1024 --n-crops 8 --crop-size 320 --workers 127 --seed 1337 --quality-reference /home/retfound-laft-xai-dr/data/cache/quality_reference.json --fdr26
+[manifest] scanning /home/retfound-laft-xai-dr/data/raw/fdr26
+Traceback (most recent call last):
+  File "/home/retfound-laft-xai-dr/scripts/02_preprocess.py", line 408, in <module>
+    main()
+  File "/home/retfound-laft-xai-dr/scripts/02_preprocess.py", line 164, in main
+    df = load_fdr26_manifest(args.root)
+  File "/home/retfound-laft-xai-dr/src/dr/cohort.py", line 59, in load_fdr26_manifest
+    raise FileNotFoundError(f"FDR26 metadata not found: {meta_path}")
+FileNotFoundError: FDR26 metadata not found: /home/retfound-laft-xai-dr/data/raw/fdr26/metadata_classification_DR.xlsx
+
+===== 2026-11-30T13:54:23  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/02_preprocess.py --root /home/retfound-laft-xai-dr/data/raw/fdr26 --out /home/retfound-laft-xai-dr/data/cache_external --image-size 1024 --n-crops 8 --crop-size 320 --workers 127 --seed 1337 --quality-reference /home/retfound-laft-xai-dr/data/cache/quality_reference.json --fdr26
+[manifest] scanning /home/retfound-laft-xai-dr/data/raw/fdr26
+[fdr26] 1 metadata row(s) have no image file and were dropped: ['2T2SALA702']
+[manifest] 2999 labelled images, 1918 patients
+[manifest] grade distribution:
+           grade 0:    504  (16.81%)
+           grade 1:    701  (23.37%)
+           grade 2:    583  (19.44%)
+           grade 3:    632  (21.07%)
+           grade 4:    579  (19.31%)
+[split] held-out cohort: all images assigned to 'test'
+[split] test=2999
+[split] verified: no patient appears in two splits
+[A1 calib] reusing references from /home/retfound-laft-xai-dr/data/cache/quality_reference.json
+[A1 calib] lesion CNR floor=8.90 ref=32.27 | blur_ref=653 | n=400
+[A1 calib] domain reference: rg_ratio=1.498, rg_sd=0.303, fill=0.812, fill_sd=0.053, sat=0.514, sat_sd=0.186
+[cache] 2999 images at 1024px needs ~9.8 GB; 118.6 GB free
+[preproc] 2999/2999 images left to process
+[preproc] 1/2999  0.0 img/s (this run)  eta 8977.9 min
+[preproc] 501/2999  2.2 img/s (this run)  eta 19.0 min
+[preproc] 1001/2999  3.8 img/s (this run)  eta 8.7 min
+[preproc] 1501/2999  5.3 img/s (this run)  eta 4.7 min
+[preproc] 2001/2999  6.3 img/s (this run)  eta 2.6 min
+[preproc] 2501/2999  7.0 img/s (this run)  eta 1.2 min
+[preproc] completed 2999/2999 total (2999 processed this run in 6.2 min)
+
+[A1 gate] routing decisions across the real dataset:
+          accept  :   1710 (57.02%)
+          enhance :   1289 (42.98%)
+[A1 gate] mean Q* = 0.614 (legacy single-axis Q = 0.566)
+[A1 gate] mean of each Q* axis:
+          q_quality       : 0.685
+          q_domain        : 0.282
+          q_lesion        : 0.912
+          q_blur          : 0.148
+          q_illumination  : 0.821
+[A1 gate] mean lesion-visibility Q_lesion by DR grade (should rise with severity if the axis is meaningful):
+grade
+0    0.9960
+1    0.7776
+2    0.8671
+3    0.9672
+4    0.9875
+[A1 gate] 7 camera/domain fingerprints; top:
+          std-neutral-cropped     :    904
+          std-cool-cropped        :    874
+          square-neutral-full     :    610
+          square-cool-full        :    326
+
+[priors] mean lesion burden by DR grade (weak morphological labels):
+       burden_MA  burden_HE  burden_EX_H  burden_EX_S  burden_NV  burden_ME
+grade                                                                      
+0        0.00027    0.00172      0.00049      0.00074    0.00127    0.00145
+1        0.00033    0.00189      0.00051      0.00084    0.00117    0.00127
+2        0.00030    0.00175      0.00050      0.00079    0.00120    0.00120
+3        0.00030    0.00167      0.00055      0.00089    0.00125    0.00124
+4        0.00036    0.00168      0.00061      0.00103    0.00129    0.00132
+
+[cache] written to /home/retfound-laft-xai-dr/data/cache_external

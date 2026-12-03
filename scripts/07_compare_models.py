@@ -134,6 +134,14 @@ class BaselineNet(nn.Module):
             d = int(self.backbone(torch.zeros(1, 3, img_size, img_size)).shape[-1])
         self.head = nn.Linear(d, n_grades)
         self.mode = mode
+        # The loaders return images in [0,1] and leave normalisation to the model (the proposed model does it in
+        # dr/model.py). Without this, every pretrained baseline saw off-distribution inputs. Use each backbone's
+        # own pretraining statistics; RETFound was pretrained with ImageNet mean/std.
+        pc = getattr(self.backbone, "pretrained_cfg", None) or {}
+        mean = (0.485, 0.456, 0.406) if retfound_ckpt else pc.get("mean", (0.485, 0.456, 0.406))
+        std = (0.229, 0.224, 0.225) if retfound_ckpt else pc.get("std", (0.229, 0.224, 0.225))
+        self.register_buffer("in_mean", torch.tensor(mean, dtype=torch.float32).view(1, 3, 1, 1), persistent=False)
+        self.register_buffer("in_std", torch.tensor(std, dtype=torch.float32).view(1, 3, 1, 1), persistent=False)
         if mode in ("linear", "lora"):
             for p in self.backbone.parameters():
                 p.requires_grad = False
@@ -146,7 +154,7 @@ class BaselineNet(nn.Module):
             inject_lora(self.backbone, [8] * n_blocks, cfg)
 
     def forward(self, x):
-        return self.head(self.backbone(x))
+        return self.head(self.backbone((x - self.in_mean) / self.in_std))
 
 
 def make_loaders(cache, batch_size, workers, max_train, seed, max_test=None, cfg=None):
@@ -195,11 +203,31 @@ def run_baseline(name, timm_name, mode, args, device, loaders):
     model = BaselineNet(timm_name, mode, img_size=args.image_size,
                         retfound_ckpt=ckpt).to(device)
     params = [p for p in model.parameters() if p.requires_grad]
-    opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.02)
+    # One constant lr of 3e-4 on a fully fine-tuned pretrained backbone collapsed every LayerNorm network
+    # (ViT/DeiT/Swin/DINOv2/ConvNeXt) to input-independent features. Full fine-tuning now gives the pretrained
+    # backbone weights --baseline-backbone-lr (3e-5); the head and LoRA adapters (new weights) keep --lr.
+    # All groups warm up linearly over the first --baseline-warmup-epochs epochs.
+    head_ids = {id(p) for p in model.head.parameters()}
+    # in "lora" mode the backbone is frozen, so every trainable backbone weight is an adapter (named .A / .B)
+    lora = ([p for p in model.backbone.parameters() if p.requires_grad] if model.mode == "lora" else [])
+    lora_ids = {id(p) for p in lora}
+    bb = [p for p in params if id(p) not in head_ids and id(p) not in lora_ids]
+    groups = [{"params": list(model.head.parameters()), "lr": args.lr}]
+    if lora:
+        groups.append({"params": lora, "lr": args.lr})
+    if bb:
+        groups.append({"params": bb, "lr": args.baseline_backbone_lr})
+    opt = torch.optim.AdamW(groups, weight_decay=0.02)
+    base_lrs = [g["lr"] for g in opt.param_groups]
+    warm = max(1, int(round(args.baseline_warmup_epochs * len(train_ld))))
+    step = 0
     t0 = time.time()
     for ep in range(args.epochs):
         model.train()
         for b in train_ld:
+            f = min(1.0, (step + 1) / warm)
+            for g, lr0 in zip(opt.param_groups, base_lrs):
+                g["lr"] = lr0 * f
             x, y = b["image"].to(device), b["grade"].to(device)
             loss = class_balanced_focal_loss(model(x), y, counts,
                                              beta=args.cb_beta)
@@ -207,6 +235,7 @@ def run_baseline(name, timm_name, mode, args, device, loaders):
             loss.backward()
             torch.nn.utils.clip_grad_norm_(params, 1.0)
             opt.step()
+            step += 1
     train_min = (time.time() - t0) / 60
     p, y = eval_baseline(model, test_ld, device)
     n_tr = sum(q.numel() for q in params)
@@ -384,6 +413,10 @@ def main() -> None:
                          "0.0 makes the class weights uniform and keeps only the "
                          "focal term; stacking both corrections drives short runs "
                          "to predict rare classes and collapses accuracy.")
+    ap.add_argument("--baseline-backbone-lr", type=float, default=3e-5,
+                    help="lr for the pretrained backbone of fully fine-tuned baselines (head/LoRA use --lr)")
+    ap.add_argument("--baseline-warmup-epochs", type=float, default=1.0,
+                    help="linear lr warmup for the baselines, in epochs")
     ap.add_argument("--image-size", type=int, default=224)
     ap.add_argument("--retfound-ckpt", default=None,
                     help="RETFound CFP weights (path or repo:file). Enables the "
@@ -412,6 +445,8 @@ def main() -> None:
     budget = {"epochs": args.epochs, "max_train": args.max_train,
               "max_test": args.max_test,
               "batch_size": args.batch_size, "lr": args.lr, "seed": args.seed,
+              "baseline_backbone_lr": args.baseline_backbone_lr,
+              "baseline_warmup_epochs": args.baseline_warmup_epochs, "baseline_input_norm": "per-model mean/std",
               "sampler": "sqrt-inverse-frequency", "cb_beta": args.cb_beta,
               "device": str(device),
               "n_test": len(loaders[1].dataset)}

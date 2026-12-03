@@ -1,0 +1,150 @@
+{
+  "diagnostic": {
+    "accuracy": 0.7704139764527156,
+    "balanced_accuracy": 0.5081671062079153,
+    "sensitivity_macro": 0.5081671062079153,
+    "specificity_macro": 0.8932212409199932,
+    "precision_macro": 0.5315009882068672,
+    "npv_macro": 0.9068671710762446,
+    "f1_macro": 0.5125488873241416,
+    "auroc_macro_ovr": 0.842970212862911,
+    "auprc_macro": 0.5135237203177971,
+    "auc_referable_dr": 0.8990369251798693,
+    "auc_sight_threatening": 0.952286941029395
+  },
+  "ordinal": {
+    "quadratic_weighted_kappa": 0.7120838342530323,
+    "mae_grade": 0.32263577668059246,
+    "adjacent_accuracy": 0.9135966578047854
+  },
+  "calibration": {
+    "ece": 0.02829471349919925,
+    "mce": 0.11748642241111912,
+    "brier": 0.3178057383646098,
+    "nll": 0.6328557729721069
+  },
+  "calibration_uncalibrated": {
+    "ece": 0.029051012167494138,
+    "mce": 0.10324878876025861,
+    "brier": 0.31797553625097663,
+    "nll": 0.6327564716339111
+  },
+  "calibration_head": "class_probs",
+  "lesion_xai": {
+    "lesion_attr_dice": 0.032841084278576696,
+    "lesion_attr_iou": 0.017388458053270977,
+    "pointing_game": 0.041666666666666664,
+    "attribution_consistency": 0.032841084278576696,
+    "counterfactual_delta_p": 0.00041153586159149805,
+    "lesion_expert_auroc": 0.8378912707098882
+  },
+  "prognosis": {
+    "c_index": NaN,
+    "auc_12m": NaN,
+    "auc_24m": NaN,
+    "time_dependent_brier": NaN
+  },
+  "prognosis_note": "NOT EVALUATED - EyePACS is cross-sectional (one visit per patient). A7 requires a longitudinal cohort; see a7_temporal.py.",
+  "robustness": {
+    "mean_corruption_accuracy": 0.786,
+    "relative_robustness": 0.9763975155279503,
+    "external_domain_qwk": NaN,
+    "quality_stratified_spread": 0.010041059114597073,
+    "_corruptions": {
+      "gaussian_noise": 0.75,
+      "defocus_blur": 0.8175,
+      "brightness": 0.805,
+      "low_contrast": 0.8,
+      "jpeg": 0.7575
+    },
+    "_quality_buckets": {
+      "low": 0.762396694214876,
+      "mid": 0.7705400981996726,
+      "high": 0.7724377533294731
+    },
+    "_clean_accuracy": 0.805
+  },
+  "subgroup": {
+    "worst_subgroup_accuracy": 0.7580645161290323,
+    "max_subgroup_gap": 0.09710789766407124,
+    "_by_camera_domain": {
+      "square-cool-full": 0.7580645161290323,
+      "square-neutral-full": 0.7633769322235434,
+      "square-warm-full": 0.8551724137931035,
+      "std-cool-full": 0.772523643603783,
+      "std-neutral-full": 0.8027777777777778,
+      "std-warm-full": 0.8347826086956521
+    },
+    "_by_eye": {
+      "left": 0.7697568389057751,
+      "right": 0.7710706150341685
+    }
+  },
+  "deployment": {
+    "model_size_mb": 1278.819788,
+    "latency_ms_per_image": 178.20863723754883,
+    "throughput_img_per_s": 5.611400297433499,
+    "distilled_accuracy_retention": NaN
+  },
+  "decision_gate": {
+    "AI_DECISION": 188,
+    "HUMAN_REVIEW": 12,
+    "RETAKE_IMAGE": 0
+  },
+  "_meta": {
+    "split": "test",
+    "n_images": 5266,
+    "n_patients": 2634,
+    "checkpoint": "/home/retfound-laft-xai-dr/outputs/study/seed2024/best.pt",
+    "temperature": 0.9877033829689026,
+    "referable_operating_point_at_90pct_sens": {
+      "threshold": 0.07406960427761078,
+      "sensitivity": 0.9,
+      "specificity": 0.6702779086198776
+    },
+    "grade_distribution": {
+      "No DR": 3878,
+      "Mild": 368,
+      "Moderate": 782,
+      "Severe": 125,
+      "PDR": 113
+    },
+    "confusion_matrix": [
+      [
+        3545,
+        177,
+        146,
+        7,
+        3
+      ],
+      [
+        289,
+        41,
+        36,
+        2,
+        0
+      ],
+      [
+        244,
+        104,
+        343,
+        75,
+        16
+      ],
+      [
+        12,
+        3,
+        37,
+        66,
+        7
+      ],
+      [
+        5,
+        0,
+        17,
+        29,
+        62
+      ]
+    ]
+  }
+}

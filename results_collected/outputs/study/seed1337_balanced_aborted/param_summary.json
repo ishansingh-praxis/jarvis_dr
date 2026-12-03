@@ -1,0 +1,28 @@
+{
+  "backbone_params": 305359872,
+  "model_total_params": 319637363,
+  "retfound_load_report": {
+    "loaded": true,
+    "path": "/home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin",
+    "matched_tensors": 294,
+    "checkpoint_tensors": 294,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "backbone_coverage": 1.0
+  },
+  "s1_frozen": {
+    "epochs": 5,
+    "trainable_params": 14220571,
+    "total_params": 319637363,
+    "trainable_pct": 4.449,
+    "unfrozen_blocks": 0,
+    "total_blocks": 24,
+    "lora_trainable": false,
+    "lr": {
+      "head": 0.0001,
+      "ladder": 0.001,
+      "lora": 0.0,
+      "backbone": 0.0
+    }
+  }
+}

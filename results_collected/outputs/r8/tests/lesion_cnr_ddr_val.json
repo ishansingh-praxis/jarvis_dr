@@ -1,0 +1,32 @@
+{
+ "raw": {
+  "MA": 0.337,
+  "HE": 0.738,
+  "EX": 1.559,
+  "SE": 1.29,
+  "n_images_MA": 51
+ },
+ "colornorm": {
+  "MA": 0.306,
+  "HE": 0.712,
+  "EX": 1.568,
+  "SE": 1.139,
+  "n_images_MA": 51
+ },
+ "graham": {
+  "MA": 1.195,
+  "HE": 1.07,
+  "EX": 2.487,
+  "SE": 1.807,
+  "n_images_MA": 51
+ },
+ "colornorm_graham": {
+  "MA": 1.029,
+  "HE": 0.75,
+  "EX": 2.271,
+  "SE": 1.582,
+  "n_images_MA": 51
+ }
+}
+
+[exited with code 0]

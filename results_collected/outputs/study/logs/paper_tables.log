@@ -1,0 +1,51 @@
+
+===== 2026-11-30T10:25:52  /home/retfound-laft-xai-dr/.venv/bin/python /home/retfound-laft-xai-dr/scripts/25_paper_tables.py --run /home/retfound-laft-xai-dr/outputs/study/seed1337
+Traceback (most recent call last):
+  File "/home/retfound-laft-xai-dr/scripts/25_paper_tables.py", line 150, in <module>
+    main()
+  File "/home/retfound-laft-xai-dr/scripts/25_paper_tables.py", line 34, in main
+    h = pd.read_csv(run / "history.csv")
+  File "/home/retfound-laft-xai-dr/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/retfound-laft-xai-dr/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/retfound-laft-xai-dr/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/retfound-laft-xai-dr/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "/home/retfound-laft-xai-dr/.venv/lib/python3.10/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: '/home/retfound-laft-xai-dr/outputs/study/seed1337/history.csv'
+
+===== 2026-11-30T20:23:58  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/25_paper_tables.py --run /home/retfound-laft-xai-dr/outputs/study/seed1337
+[saved] tables in /home/retfound-laft-xai-dr/outputs/study/seed1337/paper_tables
+{
+  "completed_epochs": 31,
+  "planned_epochs": 48,
+  "complete": false,
+  "best_qwk": 0.714896410965084,
+  "best_selection_score": 0.5773497310641053,
+  "best_min_grade_recall": 0.1752873563218391,
+  "best_ref_auc": 0.9003186663128807,
+  "best_stdr_auc": 0.9623805010813832,
+  "avg_epoch_minutes": 13.168978494623655,
+  "total_hours": 6.803972222222222
+}
+
+[not available]
+  - run is incomplete (31/48 epochs): 'best' values below are NOT final results
+
+===== 2026-12-03T08:05:24  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/25_paper_tables.py --run /home/retfound-laft-xai-dr/outputs/study/seed7
+[saved] tables in /home/retfound-laft-xai-dr/outputs/study/seed7/paper_tables
+{
+  "completed_epochs": 45,
+  "planned_epochs": 45,
+  "complete": true,
+  "best_qwk": 0.7190429570328325,
+  "best_selection_score": 0.6290633787866864,
+  "best_min_grade_recall": 0.1694915254237288,
+  "best_ref_auc": 0.9029051851426836,
+  "best_stdr_auc": 0.9621171757501366,
+  "avg_epoch_minutes": 15.820814814814813,
+  "total_hours": 11.86561111111111
+}

@@ -1,0 +1,47 @@
+{
+  "diagnostic": {
+    "accuracy": 0.6450688073394495,
+    "balanced_accuracy": 0.5600107684931842,
+    "sensitivity_macro": 0.5600107684931842,
+    "specificity_macro": 0.8795853763463658,
+    "precision_macro": 0.4932730601789519,
+    "npv_macro": 0.8899384923869995,
+    "f1_macro": 0.508708241129687,
+    "auroc_macro_ovr": 0.8411997278256729,
+    "auprc_macro": 0.5321145196120799,
+    "auc_referable_dr": 0.9197461910809832,
+    "auc_sight_threatening": 0.9761127183709803
+  },
+  "ordinal": {
+    "quadratic_weighted_kappa": 0.744447513506944,
+    "mae_grade": 0.4386467889908257,
+    "adjacent_accuracy": 0.9174311926605505
+  },
+  "calibration": {
+    "ece": 0.05236118095457007,
+    "mce": 0.09307939374303242,
+    "brier": 0.4658679369438861,
+    "nll": 0.8483253717422485
+  },
+  "calibration_uncalibrated": {
+    "ece": 0.05095016134373091,
+    "mce": 0.10279216287211124,
+    "brier": 0.4654854637628651,
+    "nll": 0.847358763217926
+  },
+  "_meta": {
+    "split": "test",
+    "n_images": 1744,
+    "n_patients": 874,
+    "checkpoint": "outputs/study/seed2024/best.pt",
+    "temperature": 0.9877033829689026,
+    "predictions_only": true,
+    "grade_distribution": {
+      "No DR": 1017,
+      "Mild": 270,
+      "Moderate": 347,
+      "Severe": 75,
+      "PDR": 35
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"rule": "A1 retake OR detail_energy <= threshold", "detail_threshold": 0.02361212980002159, "fitted_on": "train split, 0.5% quantile", "n_train_ungradable": 233}

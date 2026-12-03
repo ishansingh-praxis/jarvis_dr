@@ -1,0 +1,34 @@
+{
+ "warm+gamma0.8": {
+  "raw": 1.955,
+  "colornorm": 0.131,
+  "graham": 0.144,
+  "colornorm_graham": 0.306
+ },
+ "cool+gamma1.25": {
+  "raw": 2.205,
+  "colornorm": 0.111,
+  "graham": 0.143,
+  "colornorm_graham": 0.29
+ },
+ "dark x0.7": {
+  "raw": 2.46,
+  "colornorm": 0.107,
+  "graham": 0.311,
+  "colornorm_graham": 0.309
+ },
+ "green-cast": {
+  "raw": 0.539,
+  "colornorm": 0.127,
+  "graham": 0.094,
+  "colornorm_graham": 0.286
+ },
+ "MEAN": {
+  "raw": 1.79,
+  "colornorm": 0.119,
+  "graham": 0.173,
+  "colornorm_graham": 0.298
+ }
+}
+
+[exited with code 0]

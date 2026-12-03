@@ -1,0 +1,202 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 41.45363889410706,
+    "epoch_sec": 56.7,
+    "dice_MA": 0.0,
+    "dice_HE": 0.0,
+    "dice_EX_H": 0.0,
+    "dice_EX_S": 0.0,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.0,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  },
+  {
+    "epoch": 2,
+    "train_loss": 2.6154667353691834,
+    "epoch_sec": 58.6,
+    "dice_MA": 0.0,
+    "dice_HE": 0.0,
+    "dice_EX_H": 0.01151993109573924,
+    "dice_EX_S": 0.0,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.00287998277393481,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  },
+  {
+    "epoch": 3,
+    "train_loss": 2.4192975782668653,
+    "epoch_sec": 54.6,
+    "dice_MA": 0.0,
+    "dice_HE": 0.0,
+    "dice_EX_H": 0.052514217558901316,
+    "dice_EX_S": 0.0,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.013128554389725329,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  },
+  {
+    "epoch": 4,
+    "train_loss": 2.2826391503292043,
+    "epoch_sec": 62.0,
+    "dice_MA": 0.0014039028499227854,
+    "dice_HE": 0.008353877800982994,
+    "dice_EX_H": 0.1908415675952981,
+    "dice_EX_S": 0.0,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.05014983706155097,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  },
+  {
+    "epoch": 5,
+    "train_loss": 2.1669481574253715,
+    "epoch_sec": 41.1,
+    "dice_MA": 0.001403705783267827,
+    "dice_HE": 0.011473354231974922,
+    "dice_EX_H": 0.12151072681295375,
+    "dice_EX_S": 0.0,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.03359694670704912,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  },
+  {
+    "epoch": 6,
+    "train_loss": 2.0883002591565485,
+    "epoch_sec": 47.7,
+    "dice_MA": 0.00361060963755034,
+    "dice_HE": 0.03691777590910023,
+    "dice_EX_H": 0.09462484131756531,
+    "dice_EX_S": 0.0006129704548240775,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.03394154932975999,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  },
+  {
+    "epoch": 7,
+    "train_loss": 2.03320222359556,
+    "epoch_sec": 50.0,
+    "dice_MA": 0.007142857142857143,
+    "dice_HE": 0.03330094741658056,
+    "dice_EX_H": 0.14178365837628967,
+    "dice_EX_S": 0.0019601837672281776,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.04604691167573889,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  },
+  {
+    "epoch": 8,
+    "train_loss": 1.998554926384916,
+    "epoch_sec": 40.2,
+    "dice_MA": 0.005829285218598196,
+    "dice_HE": 0.030378570875590306,
+    "dice_EX_H": 0.10075940916298089,
+    "dice_EX_S": 0.003305582761998041,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.03506821200479186,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  },
+  {
+    "epoch": 9,
+    "train_loss": 1.9643295935398557,
+    "epoch_sec": 42.5,
+    "dice_MA": 0.005256605339604372,
+    "dice_HE": 0.030666329484989395,
+    "dice_EX_H": 0.14187035069075452,
+    "dice_EX_S": 0.003916528976194847,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.045427453622885784,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  },
+  {
+    "epoch": 10,
+    "train_loss": 1.9549221062135202,
+    "epoch_sec": 45.2,
+    "dice_MA": 0.0030649205906937865,
+    "dice_HE": 0.036003887309169626,
+    "dice_EX_H": 0.13188280702897254,
+    "dice_EX_S": 0.0023272905438510533,
+    "dice_NV": NaN,
+    "dice_ME": NaN,
+    "dice_mean": 0.04331972636817175,
+    "_annotated_per_channel": [
+      1149,
+      1149,
+      1149,
+      1149,
+      0,
+      0
+    ]
+  }
+]

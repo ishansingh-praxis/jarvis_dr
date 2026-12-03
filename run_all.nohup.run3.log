@@ -1,0 +1,32 @@
+[02:43:37] ==============================================================================
+[02:43:37] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[02:43:39] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[02:43:39] disk: 105 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[02:43:39] preflight OK
+[02:43:39] == selftest: already done (15.5s) - skipping
+[02:43:39] == download_eyepacs: already done (1.5s) - skipping
+[02:43:39] == download_retfound: already done (0.0s) - skipping
+[02:43:39] == download_lesions: already done (1.7s) - skipping
+[02:43:39] == download_fdr26: already done (145.5s) - skipping
+[02:43:39] == preprocess: already done (2389.6s) - skipping
+[02:43:39] == preprocess_external: already done (374.3s) - skipping
+[02:43:39] == lesion_pretrain: already done (687.1s) - skipping
+[02:43:39] == train_seed1337: already done (15618.7s) - skipping
+[02:43:39] == eval_val_seed1337: already done (386.7s) - skipping
+[02:43:39] == eval_test_seed1337: full test evaluation, seed 1337 (38 parameters, XAI, robustness, deployment)
+[eval_test_seed1337] [amp] inference autocast bf16
+[eval_test_seed1337] /home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+[eval_test_seed1337]   self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[eval_test_seed1337] [setup] device=cuda  checkpoint epoch=41 stage=s4_full  GLA-LoRA ranks=[13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]
+[eval_test_seed1337] [setup] global 512px + 8 crops of 320px fed at 288px
+[eval_test_seed1337] [data] test split: 5266 images, 17561 patients
+[eval_test_seed1337] [infer] TTA enabled: averaging original + horizontal-flip views
+[eval_test_seed1337] [infer] 5266 images in 394.3s
+[eval_test_seed1337] [xai] scoring attribution faithfulness on 120 images
+[eval_test_seed1337] [robust] corruption sweep on real retinas
+[eval_test_seed1337]          gaussian_noise  : acc=0.6700
+[eval_test_seed1337]          defocus_blur    : acc=0.7750
+[eval_test_seed1337]          brightness      : acc=0.7350
+[eval_test_seed1337]          low_contrast    : acc=0.7900
+[eval_test_seed1337]          jpeg            : acc=0.7325
+[eval_test_seed1337] [A10] MC-dropout uncertainty on 200 images

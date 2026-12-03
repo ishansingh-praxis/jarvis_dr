@@ -1,0 +1,5 @@
+split,accept,accept_pct,enhance,enhance_pct,retake,retake_pct
+train,16825,68.46,7632,31.06,118,0.48
+val,3628,68.88,1603,30.43,36,0.68
+test,3550,67.41,1705,32.38,11,0.21
+all,24003,68.37,10940,31.16,165,0.47

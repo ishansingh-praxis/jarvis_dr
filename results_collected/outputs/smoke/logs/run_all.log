@@ -1,0 +1,18 @@
+[10:19:31] ==============================================================================
+[10:19:31] run 'smoke'  mode=SMOKE (synthetic)  seeds=[1337]  data=/home/retfound-laft-xai-dr/data_smoke
+[10:19:33] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[10:19:33] disk: 256 GB free in /home/retfound-laft-xai-dr/data_smoke, estimated need 0 GB
+[10:19:33] preflight OK
+[10:19:33] == selftest: architecture self-test (all blocks on synthetic tensors)
+[10:19:58]    selftest: OK in 24.8s
+[10:19:58] == data_synth: generate synthetic fundus data (EyePACS layout + DDR-like lesion masks)
+[10:19:59]    data_synth: OK in 1.3s
+[10:19:59] == data_synth_ext: generate a second synthetic cohort (stands in for the external cohort)   [optional]
+[10:20:00]    data_synth_ext: OK in 0.7s
+[10:20:00] == preprocess: A1 quality gate + A2 field extraction + lesion priors + crop centres -> cache
+[10:20:13]    preprocess: OK in 13.5s
+[10:20:13] == preprocess_external: preprocess the external cohort   [optional]
+[10:20:22]    preprocess_external: OK in 8.7s
+[10:20:22] == lesion_pretrain: pretrain the A3 lesion experts on real expert masks   [optional]
+[10:20:44]    lesion_pretrain: OK in 21.5s
+[10:20:44] == train_seed1337: staged training, seed 1337 (frozen -> LoRA -> unfreeze -> full -> decoupled head)

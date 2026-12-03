@@ -1,0 +1,30 @@
+#!/bin/bash
+# R8 diagnosis tests -> new R8 main run (user: "ok do what you recommend do the changes and run again r8", 3 Dec 2026 ~8 PM IST).
+# 1. wait for seed-101 training (pid 31342) to be stopped by the epoch-16 check; move it aside as seed101_v1_rmlnlc_aug
+# 2. Test A (RMLN-LC, robust aug off) -> Test B (raw, robust aug off) -> Test C (A/B winner + 2x zoom crops + contrastive off)
+#    each = seed 101's exact command except those flags, 17 epochs (stages 5+12); resume state deleted after each finishes
+# 3. r8/scripts/r8_17_test_decide.py final: GO -> writes the new recipe to outputs/r8/sens/final_settings.json and starts
+#    run_r8.py --main --confirm-main --p13 --seeds 101,202,303 ; NO-GO -> stops (nothing else starts)
+cd /home/retfound-laft-xai-dr
+PY=/root/miniconda3/envs/py3.10/bin/python
+say() { echo "[$(date -u +%H:%M:%S) UTC] $*"; }
+clean() { rm -f outputs/r8/tests/$1/checkpoint.pt outputs/r8/tests/$1/r8_window.pt; }
+while kill -0 31342 2>/dev/null; do sleep 60; done
+if ! grep -qs '"passed": false' outputs/r8/seed101/epoch16_gate.json; then
+  say "seed 101 training ended WITHOUT a failed epoch-16 verdict - not touching anything, check by hand"; exit 1; fi
+mv outputs/r8/seed101 outputs/r8/seed101_v1_rmlnlc_aug && say "moved stopped R8 v1 seed 101 -> outputs/r8/seed101_v1_rmlnlc_aug"
+say "Test A start"; $PY /home/retfound-laft-xai-dr/r8/scripts/03_train.py --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --out /home/retfound-laft-xai-dr/outputs/r8/tests --tag testA_lc_noaug --seed 101 --batch-size 16 --grad-accum 1 --global-size 512 --crop-size 320 --crop-input 320 --n-crops 8 --device auto --workers 20 --retfound-ckpt /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin --amp --grad-checkpoint --sampling-power -0.25 --class-weight-power 0 --select-weights qwk=0.6,macro_f1=0.4 --drop-path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass --loss-queue 4096 --colour-ref /home/retfound-laft-xai-dr/outputs/r8/audit/colour_reference.json --label-smoothing 0.1 --under-main 0.15 --under-stages 3,4 --robust-from-stage 0 --lesion-channels 4 --stage-epochs 5,12 --samples-per-epoch 8000 --patience 14 --select-smooth 3 --r8-preproc rmln_lc --no-alpp --noise-weights /home/retfound-laft-xai-dr/outputs/r8/label_noise/noise_weights_r8.csv --loss-w contrastive=0.1,pa=0,lesion=0.3 --xai-weight 0,0,0.02,0.05,0 --lesion-thresholds 0.15,0.8,0.8,0.45 > outputs/r8/logs/testA_lc_noaug.log 2>&1; rc=$?; say "Test A rc $rc"
+[ $rc -eq 0 ] && clean testA_lc_noaug
+say "Test B start"; $PY /home/retfound-laft-xai-dr/r8/scripts/03_train.py --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --out /home/retfound-laft-xai-dr/outputs/r8/tests --tag testB_raw_noaug --seed 101 --batch-size 16 --grad-accum 1 --global-size 512 --crop-size 320 --crop-input 320 --n-crops 8 --device auto --workers 20 --retfound-ckpt /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin --amp --grad-checkpoint --sampling-power -0.25 --class-weight-power 0 --select-weights qwk=0.6,macro_f1=0.4 --drop-path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass --loss-queue 4096 --colour-ref /home/retfound-laft-xai-dr/outputs/r8/audit/colour_reference.json --label-smoothing 0.1 --under-main 0.15 --under-stages 3,4 --robust-from-stage 0 --lesion-channels 4 --stage-epochs 5,12 --samples-per-epoch 8000 --patience 14 --select-smooth 3 --r8-preproc raw --no-alpp --noise-weights /home/retfound-laft-xai-dr/outputs/r8/label_noise/noise_weights_r8.csv --loss-w contrastive=0.1,pa=0,lesion=0.3 --xai-weight 0,0,0.02,0.05,0 --lesion-thresholds 0.15,0.8,0.8,0.45 > outputs/r8/logs/testB_raw_noaug.log 2>&1; rc=$?; say "Test B rc $rc"
+[ $rc -eq 0 ] && clean testB_raw_noaug
+W=$($PY r8/scripts/r8_17_test_decide.py ab 2>>outputs/r8/logs/tests_decide.log | tail -1)
+case "$W" in raw|rmln_lc) ;; *) say "A/B decision failed (got '$W') - stopping"; exit 1;; esac
+say "A/B winner preprocessing: $W; Test C start"
+$PY /home/retfound-laft-xai-dr/r8/scripts/03_train.py --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --out /home/retfound-laft-xai-dr/outputs/r8/tests --tag testC_${W}_zoom --seed 101 --batch-size 16 --grad-accum 1 --global-size 512 --crop-size 160 --crop-input 320 --n-crops 8 --device auto --workers 20 --retfound-ckpt /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin --amp --grad-checkpoint --sampling-power -0.25 --class-weight-power 0 --select-weights qwk=0.6,macro_f1=0.4 --drop-path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass --loss-queue 4096 --colour-ref /home/retfound-laft-xai-dr/outputs/r8/audit/colour_reference.json --label-smoothing 0.1 --under-main 0.15 --under-stages 3,4 --robust-from-stage 0 --lesion-channels 4 --stage-epochs 5,12 --samples-per-epoch 8000 --patience 14 --select-smooth 3 --r8-preproc ${W} --no-alpp --noise-weights /home/retfound-laft-xai-dr/outputs/r8/label_noise/noise_weights_r8.csv --loss-w contrastive=0,pa=0,lesion=0.3 --xai-weight 0,0,0.02,0.05,0 --lesion-thresholds 0.15,0.8,0.8,0.45 > outputs/r8/logs/testC_${W}_zoom.log 2>&1; rc=$?; say "Test C rc $rc"
+[ $rc -eq 0 ] && clean testC_${W}_zoom
+$PY r8/scripts/r8_17_test_decide.py final >> outputs/r8/logs/tests_decide.log 2>&1; rc=$?
+tail -12 outputs/r8/logs/tests_decide.log
+if [ $rc -ne 0 ]; then say "NO-GO (rc $rc): no recipe beat R7 at epochs 14-16 - main run NOT started"; exit 0; fi
+say "GO: new recipe in outputs/r8/sens/final_settings.json; starting R8 main (seeds 101,202,303)"
+$PY r8/run_r8.py --main --confirm-main --p13 --seeds 101,202,303
+say "R8 main chain finished (rc $?)"

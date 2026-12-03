@@ -1,0 +1,6 @@
+
+===== 2026-11-30T10:25:57  /home/retfound-laft-xai-dr/.venv/bin/python /home/retfound-laft-xai-dr/scripts/30_run_report.py --run /home/retfound-laft-xai-dr/outputs/study/seed1337 --study /home/retfound-laft-xai-dr/outputs/study --cache /home/retfound-laft-xai-dr/data/cache --params /home/retfound-laft-xai-dr/outputs/study/parameters/parameters_master.csv --out /home/retfound-laft-xai-dr/outputs/study/report
+[saved] /home/retfound-laft-xai-dr/outputs/study/report/run_report.pdf
+
+===== 2026-12-03T08:05:29  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/30_run_report.py --run /home/retfound-laft-xai-dr/outputs/study/seed7 --study /home/retfound-laft-xai-dr/outputs/study --cache /home/retfound-laft-xai-dr/data/cache --params /home/retfound-laft-xai-dr/outputs/study/parameters/parameters_master.csv --out /home/retfound-laft-xai-dr/outputs/study/report
+[saved] /home/retfound-laft-xai-dr/outputs/study/report/run_report.pdf

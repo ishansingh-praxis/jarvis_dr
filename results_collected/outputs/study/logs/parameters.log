@@ -1,0 +1,23 @@
+
+===== 2026-11-30T10:25:52  /home/retfound-laft-xai-dr/.venv/bin/python /home/retfound-laft-xai-dr/scripts/29_collect_parameters.py --run /home/retfound-laft-xai-dr/outputs/study/seed1337 --final /home/retfound-laft-xai-dr/outputs/study/final --matched /home/retfound-laft-xai-dr/outputs/study/final_matched --cache /home/retfound-laft-xai-dr/data/cache --lesion-out /home/retfound-laft-xai-dr/outputs/study/lesion_pretrain --out /home/retfound-laft-xai-dr/outputs/study/parameters
+[saved] 30 parameters -> /home/retfound-laft-xai-dr/outputs/study/parameters/parameters_master.csv  (16 unavailable)
+     section                             parameter                                                               note
+     dataset                          Total Images                                          no summary or cache found
+     dataset                        Total Patients                                          no summary or cache found
+     dataset                       Training Images                                          no summary or cache found
+     dataset                     Validation Images                                          no summary or cache found
+     dataset                           Test Images                                          no summary or cache found
+     dataset                          Grade counts                                          no summary or cache found
+     dataset                 Class Imbalance Ratio                                          no summary or cache found
+       model          RETFound Backbone Parameters written by 03_train.py of this version; not present for older runs
+       model      RETFound Tensor Loading Coverage written by 03_train.py of this version; not present for older runs
+       model                  Trainable Parameters written by 03_train.py of this version; not present for older runs
+       model        Trainable Parameter Percentage written by 03_train.py of this version; not present for older runs
+       model           Unfrozen Transformer Blocks written by 03_train.py of this version; not present for older runs
+       model              Learning rates per stage written by 03_train.py of this version; not present for older runs
+       model GLA-LoRA Parameters / Rank Allocation                                                       file missing
+    training                               history                                                       file missing
+test_results                 test metrics with CIs                                                step 26 has not run
+
+===== 2026-12-03T08:05:25  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/29_collect_parameters.py --run /home/retfound-laft-xai-dr/outputs/study/seed7 --final /home/retfound-laft-xai-dr/outputs/study/final --matched /home/retfound-laft-xai-dr/outputs/study/final_matched --cache /home/retfound-laft-xai-dr/data/cache --lesion-out /home/retfound-laft-xai-dr/outputs/study/lesion_pretrain --out /home/retfound-laft-xai-dr/outputs/study/parameters
+[saved] 334 parameters -> /home/retfound-laft-xai-dr/outputs/study/parameters/parameters_master.csv  (0 unavailable)

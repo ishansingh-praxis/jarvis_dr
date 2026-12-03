@@ -38,7 +38,7 @@ from dr.config import CACHE_DIR, RAW_DIR, default_config  # noqa: E402
 from dr.data.eyepacs import (build_manifest, split_by_patient,  # noqa: E402
                              subsample_stratified)
 from dr.cohort import (load_fdr26_manifest, load_kaggle_test_manifest,  # noqa: E402
-                       load_split, minority_first_subsample, save_split)
+                       load_idrid_grading_manifest, load_messidor2_manifest, load_split, minority_first_subsample, save_split)
 from dr.data.lesion_priors import (LesionPriorExtractor,  # noqa: E402
                                    generate_lesion_crops)
 from dr.modules import a1_quality, a2_preprocess  # noqa: E402
@@ -150,6 +150,13 @@ def main() -> None:
     ap.add_argument("--fdr26", action="store_true",
                     help="--root is the FDR26 folder (images/ + "
                          "metadata_classification_DR.xlsx); external cohort")
+    ap.add_argument("--messidor2", action="store_true",
+                    help="--root holds the Messidor-2 images + messidor_data.csv "
+                         "(adjudicated grades, Krause et al. 2018); external cohort, "
+                         "ungradable images dropped")
+    ap.add_argument("--idrid", action="store_true",
+                    help="--root is IDRiD 'B. Disease Grading' (all 516 graded images, "
+                         "both official subsets); external cohort")
     ap.add_argument("--kaggle-test", action="store_true",
                     help="--root holds the official Kaggle DR TEST images and "
                          "--labels-csv is retinopathy_solution.csv; all images go to "
@@ -162,6 +169,10 @@ def main() -> None:
     print(f"[manifest] scanning {args.root}")
     if args.fdr26:
         df = load_fdr26_manifest(args.root)
+    elif args.idrid:
+        df = load_idrid_grading_manifest(args.root)
+    elif args.messidor2:
+        df = load_messidor2_manifest(args.root, args.labels_csv)
     elif args.kaggle_test:
         df = load_kaggle_test_manifest(args.root, args.labels_csv)
     else:
@@ -182,7 +193,7 @@ def main() -> None:
         print(f"[manifest] subsampled to {len(df)} images "
               f"({df.patient_id.nunique()} patients)")
 
-    if args.fdr26 or args.kaggle_test:
+    if args.fdr26 or args.kaggle_test or args.messidor2 or args.idrid:
         # held-out cohort: never trained on, so every image is evaluation data
         df["split"] = "test"
         print("[split] held-out cohort: all images assigned to 'test'")

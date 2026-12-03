@@ -1,0 +1,46 @@
+{
+  "total_images": 35108,
+  "total_patients": 17561,
+  "per_split": {
+    "test": {
+      "images": 5266,
+      "patients": 2634,
+      "grade_counts": [
+        3878,
+        368,
+        782,
+        125,
+        113
+      ]
+    },
+    "train": {
+      "images": 24575,
+      "patients": 12293,
+      "grade_counts": [
+        18045,
+        1701,
+        3719,
+        619,
+        491
+      ]
+    },
+    "val": {
+      "images": 5267,
+      "patients": 2634,
+      "grade_counts": [
+        3879,
+        369,
+        787,
+        128,
+        104
+      ]
+    }
+  },
+  "seed": 1337,
+  "sampling": {
+    "power": -0.5,
+    "class_weight_power": -0.25
+  },
+  "train_imbalance_ratio_max_to_min": 36.75152749490835,
+  "grade4_to_grade0_sampling_weight": 6.062303810838611
+}

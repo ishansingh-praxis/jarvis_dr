@@ -1,0 +1,21 @@
+[14:46:31 UTC] shard 1 started (pid 481278): retfound_full,retfound_linear,vit_base
+[14:46:51 UTC] shard 2 started (pid 481505): complete,abl_no_moe,abl_no_fusion,abl_no_ordinal,abl_no_hierarchical,abl_no_xai,abl_no_allora
+[14:47:11 UTC] shard 3 started (pid 481750): abl_no_local,abl_no_alpp,abl_no_bidirectional,abl_no_crop_moe,abl_fixed_loss_weights,abl_no_ladder_fix,abl_no_lesion_gate
+[14:47:31 UTC] shard 4 started (pid 482035): resnext50,efficientnet_b0,mobilenetv3_large,regnety_016,convnext_tiny,densenet121,vit_tiny,vit_small,deit_small,swin_tiny,dinov2_small,vit_small_linear,vit_small_lora
+[14:49:55 UTC] stream 5 (proposed A) started pid 483036; measuring its memory for 6 min
+[14:55:56 UTC] stream 5 peak so far 72424 MiB; GPU free 71 GB
+[14:55:56 UTC] stream 6 (proposed B) started pid 484553 (free was >= 85 GB)
+[14:56:14 UTC] stream 6 stopped manually: one proposed variant peaks at ~72 GB, so the 14 proposed variants must run alone - the final rebuild step retries them sequentially once groups 1, 4 and stream 7 finish
+[14:59:56 UTC] stream 7 (baseline retries) started pid 485315
+[17:28:57 UTC] all streams finished; merging (a success replaces an earlier error)
+[17:28:57 UTC] rebuilding tables + significance (any model still failed is retried here, sequentially)
+[17:37:20 UTC] v2 controller stopped by user decision (option 1); v3 takes over
+[17:37:20 UTC] v3: waiting for the in-process retry (pid 501687) to finish
+[19:01:20 UTC] v3: complete alone at batch 16
+[21:19:07 UTC] v3: complete -> ok QWK 0.7405 (135.02 min)
+[21:19:07 UTC] v3: abl_no_moe alone at batch 16
+[21:20:04 UTC] v3: abl_no_moe -> FAILED OutOfMemoryError: CUDA out of memory. Tried to allocate 784.00 MiB. GPU 0 has a 
+[21:20:04 UTC] v3: abl_no_fusion alone at batch 16
+[23:37:01 UTC] v3: abl_no_fusion -> ok QWK 0.7311 (134.17 min)
+[23:37:01 UTC] v3: abl_no_ordinal alone at batch 16
+[07:56:39 UTC] container restarted ~07:28 UTC; option 3 chosen by user: remaining R7 ablations dropped, run_all relaunched (comparison counted done)

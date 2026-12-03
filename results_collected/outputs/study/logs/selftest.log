@@ -1,0 +1,64 @@
+
+===== 2026-11-30T10:22:44  /home/retfound-laft-xai-dr/.venv/bin/python /home/retfound-laft-xai-dr/scripts/08_selftest.py
+
+=== A1  Adaptive Quality & Domain Gate ===
+  PASS  A1 upgraded 5-axis quality gate Q*=0.867 (legacy 0.858) decision=accept domain=square-neutral-cropped qual=0.76 doma=0.41 lesi=1.00 blur=1.00 illu=0.99
+  PASS  A1 Q* routing responds to degradation sharp Q*=0.867/accept -> blurred Q*=0.621/accept (Q_lesion 1.00 -> 1.00)
+
+=== A2  Adaptive Lesion-Preserving Preprocessing ===
+  PASS  A2 cache-time preprocessing I* (512, 512, 3) vessels max=1.00
+/home/retfound-laft-xai-dr/scripts/08_selftest.py:155: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  assert oa.shape == a.shape and 0.0 <= float(oa.min()) and float(oa.max()) <= 1.0
+  PASS  A2 ALPP learned fusion weights w(dark)=[0.1459999978542328, 0.847000002861023, 0.004000000189989805, 0.003000000026077032] w(bright)=[0.004999999888241291, 0.9549999833106995, 0.027000000700354576, 0.014000000432133675]
+
+=== Weak lesion priors + anatomy ===
+  PASS  lesion priors burden=[0.0006000000284984708, 0.0017999999690800905, 0.0015999999595806003, 0.0027000000700354576, 0.0007999999797903001, 0.0015999999595806003] disc=(395, 256) macula=(231, 258)
+  PASS  local lesion crop generator 4 crop centres, 4 distinct: [[231.0, 258.0], [395.0, 256.0], [187.42999267578125, 315.42999267578125], [205.7100067138672, 187.42999267578125]]
+
+=== A3-A6, A8, A9  full model forward ===
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+  PASS  A4 RETFound checkpoint assertion correctly refused a missing checkpoint: RETFound checkpoint '/nonexistent/retfound.pth' (fallback 'None') coul...
+  PASS  A4 GLA-LoRA gradient/lesion/attention rank allocation ranks=[13, 11, 12, 11, 13, 11, 10, 8, 7, 4, 5, 4] (0 at r_max) params=125,568
+  PASS  A4 staged fine-tuning schedule s1_frozen:0blk -> s2_lora:0blk+lora -> s3_unfreeze:4blk+lora -> s4_full:12blk+lora -> s5_crt:0blk
+  PASS  A4 layer-wise LR decay 14 depth groups, embeddings at x0.0550 of the top LR
+  PASS  A3/A5/A6/A8/A9 forward (global + local) probs (2, 5) monotone-OK, 4 local crops encoded, alphas=[0.17000000178813934, 0.16099999845027924, 0.1860000044107437, 0.15600000321865082, 0.16500000655651093, 0.16300000250339508]
+  PASS  local lesion branch influences the grade max |dgrade| between global-only and global+local = 0.1317
+  PASS  A5 bidirectional pathology<->anatomy fusion P->A (2, 8, 53, 5)  A->P (2, 8, 5, 53)  L_PA=1.6730
+  PASS  A3 adaptive MoE gate uses (Z_G, Z_L, Q, H) max |dalpha| across quality/hardness context = 0.02467
+  PASS  A4 backbone frozen trainable 4,928,691/10,453,107 (47.15%)
+  PASS  full objective (ord+hier+bnd+con+les+PA+XAI) backprops ord=0.826 hier=0.618 bnd=2.344 con=0.000 les=4.623 pa=1.673 cbf=1.784 xai=0.547; 278 tensors got gradient
+  PASS  A6 CORAL target encoding rank targets correct
+
+=== Sampling: moderate re-balancing + hard-example mining ===
+  PASS  moderate sampling + hard-example mining n^-0.5 gives grade4/grade0 weight ratio 5.01 (exact 5.01); mining lifts Mild/Moderate boundary errors 1.82x
+  PASS  A9 lambda_XAI 0 -> 0.02 -> 0.05 schedule lambda_XAI per stage = [0.0, 0.0, 0.02, 0.05, 0.05]
+  PASS  A9 lesion-grounded explanation chain grade 0, 3 grounded citations, attention-on-lesion 98.1%, chain confidence 0.615
+  PASS  real lesion annotation discovery no real lesion annotations present yet (run the IDRiD/DDR fetch); MoE falls back to weak priors
+
+=== A7  Temporal Prognostic Engine ===
+  PASS  A7 temporal engine risk (2, 4) survival monotone-OK loss=2.192
+
+=== A9  XAI: counterfactual + faithfulness metrics ===
+  PASS  A9 counterfactual + metrics counterfactual mean|delta|=0.13 dice=0.000 pointing=0.0
+
+=== A10  Uncertainty, calibration, decision gate ===
+  PASS  A10 MC-dropout ensemble H=[0.875, 0.8709999918937683] epistemic=[0.0010000000474974513, 0.0010000000474974513]
+  PASS  A10 calibrators temperature T=2.084; isotonic renormalised OK
+  PASS  A6 queue-backed batch-statistic losses queue cap 10; contrastive@B=2 -0.000 -> 8.434 with memory; DQK 0.935 -> 0.960
+  PASS  A10 calibration on the prediction head calibrates the CORAL class_probs (T=12.578), round-trips at T=1
+  PASS  A2 resolution-scaled kernels + FOV-confined jitter jitter confined to the retinal circle; kernels identity at 1024 px, halve at 512 px
+  PASS  data: gaps in cache_row (failed images) dataset and sampler survive a gap in cache_row (one image failed preprocessing)
+[fdr26] 1 metadata row(s) have no image file and were dropped: ['MISSING']
+  PASS  data: FDR26 loader tolerant to the zip layout FDR26 manifest finds images wherever the archive put them; missing rows are dropped
+  PASS  data: per-worker augmentation seeding dataloader workers re-seed the augmentation RNG (no replayed flip/jitter decisions)
+  PASS  data: Kaggle credential resolution KAGGLE_API_TOKEN (Bearer) beats username+key; secret kept out of logs; newline injection rejected
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+  PASS  A4 inference rebuild reads no RETFound file rebuilding a trained model reads no pretraining checkpoint (no HF fallback, no require_retfound)
+  PASS  A10 decision gate AI_DECISION / HUMAN_REVIEW / RETAKE_IMAGE
+
+================================================================
+SELF-TEST: 34/34 blocks passed
+================================================================

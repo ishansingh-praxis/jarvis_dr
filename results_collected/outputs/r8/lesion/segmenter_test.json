@@ -1,0 +1,34 @@
+{
+ "thresholds_fitted_on": "DDR val",
+ "classes": {
+  "MA": {
+   "threshold": 0.15,
+   "val_dice": 0.39397645016863575,
+   "test_dice": 0.28983901300849807,
+   "test_aupr": 0.2420539664854604,
+   "gate": 0.15
+  },
+  "HE": {
+   "threshold": 0.8,
+   "val_dice": 0.6379783538598456,
+   "test_dice": 0.3682081829776513,
+   "test_aupr": 0.35602338442677706,
+   "gate": 0.3
+  },
+  "EX": {
+   "threshold": 0.8,
+   "val_dice": 0.6504861864903285,
+   "test_dice": 0.5978256314806233,
+   "test_aupr": 0.6275799508490667,
+   "gate": 0.4
+  },
+  "SE": {
+   "threshold": 0.45,
+   "val_dice": 0.5862776886883888,
+   "test_dice": 0.4146446280991736,
+   "test_aupr": 0.4301637416584277,
+   "gate": null
+  }
+ },
+ "gate_passed": true
+}

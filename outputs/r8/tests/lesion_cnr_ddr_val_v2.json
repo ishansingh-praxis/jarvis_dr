@@ -1,0 +1,37 @@
+{
+ "raw": {
+  "MA": 0.337,
+  "HE": 0.738,
+  "EX": 1.559,
+  "SE": 1.29,
+  "n_images_MA": 51
+ },
+ "colornorm": {
+  "MA": 0.306,
+  "HE": 0.712,
+  "EX": 1.568,
+  "SE": 1.139,
+  "n_images_MA": 51
+ },
+ "graham_original": {
+  "MA": 1.081,
+  "HE": 0.991,
+  "EX": 2.282,
+  "SE": 1.478,
+  "n_images_MA": 51
+ },
+ "graham": {
+  "MA": 1.195,
+  "HE": 1.07,
+  "EX": 2.487,
+  "SE": 1.807,
+  "n_images_MA": 51
+ },
+ "masked_local_norm": {
+  "MA": 1.417,
+  "HE": 1.033,
+  "EX": 2.107,
+  "SE": 1.785,
+  "n_images_MA": 51
+ }
+}

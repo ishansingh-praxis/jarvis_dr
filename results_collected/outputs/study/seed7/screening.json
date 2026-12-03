@@ -1,0 +1,646 @@
+{
+  "_meta": {
+    "checkpoint": "/home/retfound-laft-xai-dr/outputs/study/seed7/best.pt",
+    "n_val": 5267,
+    "n_test": 5266,
+    "protocol": "thresholds selected on val, applied to test"
+  },
+  "referable_dr": [
+    {
+      "selected_on_val": {
+        "task": "referable_dr",
+        "constraint": "sensitivity",
+        "target": 0.9,
+        "threshold": 0.09206918627023697,
+        "sensitivity": 0.900883218842002,
+        "specificity": 0.6687853107344632,
+        "ppv": 0.39483870967741935,
+        "npv": 0.9656696125084976,
+        "referral_rate": 0.4414277577368521,
+        "workload_reduction": 0.5585722422631479,
+        "missed": 101,
+        "n": 5267,
+        "prevalence": 0.19346876779950636
+      },
+      "applied_to_test": {
+        "task": "referable_dr",
+        "constraint": "sensitivity",
+        "target": 0.9,
+        "threshold": 0.09206918627023697,
+        "sensitivity": 0.888235294117647,
+        "specificity": 0.6846443711728686,
+        "ppv": 0.4035634743875278,
+        "npv": 0.9622641509433962,
+        "referral_rate": 0.42631978731485,
+        "workload_reduction": 0.57368021268515,
+        "missed": 114,
+        "n": 5266,
+        "prevalence": 0.19369540448157996
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.9553141722178058,
+          0.9687302416862527
+        ],
+        "cleared_ci": [
+          0.5605772882643373,
+          0.5871676794530953
+        ],
+        "sensitivity_ci": [
+          0.8690678488630198,
+          0.9074960907601065
+        ]
+      },
+      "applied_to_external": {
+        "task": "referable_dr",
+        "constraint": "sensitivity",
+        "target": 0.9,
+        "threshold": 0.09206918627023697,
+        "sensitivity": 0.7463768115942029,
+        "specificity": 0.8506224066390041,
+        "ppv": 0.8815009874917709,
+        "npv": 0.6925675675675675,
+        "referral_rate": 0.5065021673891297,
+        "workload_reduction": 0.49349783261087027,
+        "missed": 455,
+        "n": 2999,
+        "prevalence": 0.5981993997999333
+      }
+    },
+    {
+      "selected_on_val": {
+        "task": "referable_dr",
+        "constraint": "sensitivity",
+        "target": 0.95,
+        "threshold": 0.04883953928947449,
+        "sensitivity": 0.9509322865554465,
+        "specificity": 0.4604519774011299,
+        "ppv": 0.297148114075437,
+        "npv": 0.9750747756729811,
+        "referral_rate": 0.6191380292386558,
+        "workload_reduction": 0.3808619707613442,
+        "missed": 50,
+        "n": 5267,
+        "prevalence": 0.19346876779950636
+      },
+      "applied_to_test": {
+        "task": "referable_dr",
+        "constraint": "sensitivity",
+        "target": 0.95,
+        "threshold": 0.04883953928947449,
+        "sensitivity": 0.9480392156862745,
+        "specificity": 0.47691945360339144,
+        "ppv": 0.3033249686323714,
+        "npv": 0.9744947064485082,
+        "referral_rate": 0.6053930877326243,
+        "workload_reduction": 0.3946069122673756,
+        "missed": 53,
+        "n": 5266,
+        "prevalence": 0.19369540448157996
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.9673546305420563,
+          0.9808363207382333
+        ],
+        "cleared_ci": [
+          0.38188378275731105,
+          0.40789973414356245
+        ],
+        "sensitivity_ci": [
+          0.9341951857605478,
+          0.9613003241971732
+        ]
+      },
+      "applied_to_external": {
+        "task": "referable_dr",
+        "constraint": "sensitivity",
+        "target": 0.95,
+        "threshold": 0.04883953928947449,
+        "sensitivity": 0.8115942028985508,
+        "specificity": 0.7286307053941908,
+        "ppv": 0.8166012338754908,
+        "npv": 0.7220394736842105,
+        "referral_rate": 0.5945315105035012,
+        "workload_reduction": 0.40546848949649883,
+        "missed": 338,
+        "n": 2999,
+        "prevalence": 0.5981993997999333
+      }
+    },
+    {
+      "selected_on_val": {
+        "task": "referable_dr",
+        "constraint": "npv",
+        "target": 0.98,
+        "threshold": 0.03641857951879501,
+        "sensitivity": 0.9695780176643768,
+        "specificity": 0.3608757062146893,
+        "ppv": 0.2668106940318661,
+        "npv": 0.9801790281329923,
+        "referral_rate": 0.7030567685589519,
+        "workload_reduction": 0.29694323144104806,
+        "missed": 31,
+        "n": 5267,
+        "prevalence": 0.19346876779950636
+      },
+      "applied_to_test": {
+        "task": "referable_dr",
+        "constraint": "npv",
+        "target": 0.98,
+        "threshold": 0.03641857951879501,
+        "sensitivity": 0.9637254901960784,
+        "specificity": 0.3664625529910504,
+        "ppv": 0.267628641437517,
+        "npv": 0.9767733835530445,
+        "referral_rate": 0.697493353589062,
+        "workload_reduction": 0.3025066464109381,
+        "missed": 37,
+        "n": 5266,
+        "prevalence": 0.19369540448157996
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.969374830488194,
+          0.9837814210365521
+        ],
+        "cleared_ci": [
+          0.29054310672236994,
+          0.315234523357387
+        ],
+        "sensitivity_ci": [
+          0.95246869705808,
+          0.9749749990606583
+        ]
+      },
+      "applied_to_external": {
+        "task": "referable_dr",
+        "constraint": "npv",
+        "target": 0.98,
+        "threshold": 0.03641857951879501,
+        "sensitivity": 0.8444816053511706,
+        "specificity": 0.6647302904564315,
+        "ppv": 0.7894736842105263,
+        "npv": 0.7416666666666667,
+        "referral_rate": 0.6398799599866623,
+        "workload_reduction": 0.3601200400133378,
+        "missed": 279,
+        "n": 2999,
+        "prevalence": 0.5981993997999333
+      }
+    },
+    {
+      "selected_on_val": {
+        "task": "referable_dr",
+        "constraint": "npv",
+        "target": 0.985,
+        "threshold": 0.03214238956570625,
+        "sensitivity": 0.9803729146221786,
+        "specificity": 0.3142655367231638,
+        "ppv": 0.2553680981595092,
+        "npv": 0.985239852398524,
+        "referral_rate": 0.7427378014049744,
+        "workload_reduction": 0.25726219859502564,
+        "missed": 20,
+        "n": 5267,
+        "prevalence": 0.19346876779950636
+      },
+      "applied_to_test": {
+        "task": "referable_dr",
+        "constraint": "npv",
+        "target": 0.985,
+        "threshold": 0.03214238956570625,
+        "sensitivity": 0.9686274509803922,
+        "specificity": 0.3198304286387188,
+        "ppv": 0.2549019607843137,
+        "npv": 0.9769784172661871,
+        "referral_rate": 0.7360425370300038,
+        "workload_reduction": 0.2639574629699962,
+        "missed": 32,
+        "n": 5266,
+        "prevalence": 0.19369540448157996
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.9687277631626994,
+          0.9845616741714033
+        ],
+        "cleared_ci": [
+          0.2525636156475503,
+          0.27611090011393846
+        ],
+        "sensitivity_ci": [
+          0.9577561486923736,
+          0.97918637653737
+        ]
+      },
+      "applied_to_external": {
+        "task": "referable_dr",
+        "constraint": "npv",
+        "target": 0.985,
+        "threshold": 0.03214238956570625,
+        "sensitivity": 0.8606465997770345,
+        "specificity": 0.6265560165975104,
+        "ppv": 0.7743229689067201,
+        "npv": 0.7512437810945274,
+        "referral_rate": 0.6648882960986996,
+        "workload_reduction": 0.3351117039013004,
+        "missed": 250,
+        "n": 2999,
+        "prevalence": 0.5981993997999333
+      }
+    },
+    {
+      "selected_on_val": {
+        "task": "referable_dr",
+        "constraint": "npv",
+        "target": 0.99,
+        "threshold": 0.017829766497015953,
+        "sensitivity": 0.9960745829244357,
+        "specificity": 0.09910546139359698,
+        "ppv": 0.20962412226352747,
+        "npv": 0.9905882352941177,
+        "referral_rate": 0.9193089044997153,
+        "workload_reduction": 0.08069109550028479,
+        "missed": 4,
+        "n": 5267,
+        "prevalence": 0.19346876779950636
+      },
+      "applied_to_test": {
+        "task": "referable_dr",
+        "constraint": "npv",
+        "target": 0.99,
+        "threshold": 0.017829766497015953,
+        "sensitivity": 0.9901960784313726,
+        "specificity": 0.10810174281676872,
+        "ppv": 0.21054825932874713,
+        "npv": 0.9786780383795309,
+        "referral_rate": 0.910938093429548,
+        "workload_reduction": 0.08906190657045196,
+        "missed": 10,
+        "n": 5266,
+        "prevalence": 0.19369540448157996
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.9651621461271754,
+          0.9912863482341598
+        ],
+        "cleared_ci": [
+          0.08127611090011394,
+          0.09703759969616407
+        ],
+        "sensitivity_ci": [
+          0.9839357429718876,
+          0.9960591133004926
+        ]
+      },
+      "applied_to_external": {
+        "task": "referable_dr",
+        "constraint": "npv",
+        "target": 0.99,
+        "threshold": 0.017829766497015953,
+        "sensitivity": 0.9336677814938684,
+        "specificity": 0.3784232365145228,
+        "ppv": 0.691006600660066,
+        "npv": 0.7930434782608695,
+        "referral_rate": 0.808269423141047,
+        "workload_reduction": 0.19173057685895298,
+        "missed": 119,
+        "n": 2999,
+        "prevalence": 0.5981993997999333
+      }
+    }
+  ],
+  "sight_threatening": [
+    {
+      "selected_on_val": {
+        "task": "sight_threatening",
+        "constraint": "sensitivity",
+        "target": 0.9,
+        "threshold": 0.10968522727489471,
+        "sensitivity": 0.9008620689655172,
+        "specificity": 0.9074478649453823,
+        "ppv": 0.30962962962962964,
+        "npv": 0.9949912891986062,
+        "referral_rate": 0.12815644579456997,
+        "workload_reduction": 0.87184355420543,
+        "missed": 23,
+        "n": 5267,
+        "prevalence": 0.04404784507309664
+      },
+      "applied_to_test": {
+        "task": "sight_threatening",
+        "constraint": "sensitivity",
+        "target": 0.9,
+        "threshold": 0.10968522727489471,
+        "sensitivity": 0.9033613445378151,
+        "specificity": 0.9105011933174224,
+        "ppv": 0.3233082706766917,
+        "npv": 0.9950010867202782,
+        "referral_rate": 0.12628180782377516,
+        "workload_reduction": 0.8737181921762248,
+        "missed": 23,
+        "n": 5266,
+        "prevalence": 0.04519559437903532
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.9928844027430312,
+          0.9969472473402954
+        ],
+        "cleared_ci": [
+          0.864978161792632,
+          0.8826433725788074
+        ],
+        "sensitivity_ci": [
+          0.8630602995387602,
+          0.938392024706705
+        ]
+      },
+      "applied_to_external": {
+        "task": "sight_threatening",
+        "constraint": "sensitivity",
+        "target": 0.9,
+        "threshold": 0.10968522727489471,
+        "sensitivity": 0.7613542526837325,
+        "specificity": 0.9256152125279642,
+        "ppv": 0.8739336492890996,
+        "npv": 0.8513374485596708,
+        "referral_rate": 0.351783927975992,
+        "workload_reduction": 0.648216072024008,
+        "missed": 289,
+        "n": 2999,
+        "prevalence": 0.4038012670890297
+      }
+    },
+    {
+      "selected_on_val": {
+        "task": "sight_threatening",
+        "constraint": "sensitivity",
+        "target": 0.95,
+        "threshold": 0.027087830007076263,
+        "sensitivity": 0.9525862068965517,
+        "specificity": 0.8313803376365442,
+        "ppv": 0.20654205607476636,
+        "npv": 0.9973790802954491,
+        "referral_rate": 0.20315169925954055,
+        "workload_reduction": 0.7968483007404594,
+        "missed": 11,
+        "n": 5267,
+        "prevalence": 0.04404784507309664
+      },
+      "applied_to_test": {
+        "task": "sight_threatening",
+        "constraint": "sensitivity",
+        "target": 0.95,
+        "threshold": 0.027087830007076263,
+        "sensitivity": 0.9201680672268907,
+        "specificity": 0.8365155131264916,
+        "ppv": 0.21037463976945245,
+        "npv": 0.9955029585798817,
+        "referral_rate": 0.19768325104443601,
+        "workload_reduction": 0.802316748955564,
+        "missed": 19,
+        "n": 5266,
+        "prevalence": 0.04519559437903532
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.993383586424467,
+          0.9973952166706133
+        ],
+        "cleared_ci": [
+          0.7918723889099886,
+          0.8131456513482719
+        ],
+        "sensitivity_ci": [
+          0.8832633833312413,
+          0.9523860837438423
+        ]
+      },
+      "applied_to_external": {
+        "task": "sight_threatening",
+        "constraint": "sensitivity",
+        "target": 0.95,
+        "threshold": 0.027087830007076263,
+        "sensitivity": 0.82411230388109,
+        "specificity": 0.8819910514541387,
+        "ppv": 0.8254755996691481,
+        "npv": 0.8810055865921788,
+        "referral_rate": 0.403134378126042,
+        "workload_reduction": 0.596865621873958,
+        "missed": 213,
+        "n": 2999,
+        "prevalence": 0.4038012670890297
+      }
+    },
+    {
+      "selected_on_val": {
+        "task": "sight_threatening",
+        "constraint": "npv",
+        "target": 0.98,
+        "threshold": 0.6090267896652222,
+        "sensitivity": 0.5646551724137931,
+        "specificity": 0.9866931479642502,
+        "ppv": 0.6616161616161617,
+        "npv": 0.9800749654764254,
+        "referral_rate": 0.03759255743307385,
+        "workload_reduction": 0.9624074425669261,
+        "missed": 101,
+        "n": 5267,
+        "prevalence": 0.04404784507309664
+      },
+      "applied_to_test": {
+        "task": "sight_threatening",
+        "constraint": "npv",
+        "target": 0.98,
+        "threshold": 0.6090267896652222,
+        "sensitivity": 0.5966386554621849,
+        "specificity": 0.984884645982498,
+        "ppv": 0.6513761467889908,
+        "npv": 0.9809825673534073,
+        "referral_rate": 0.04139764527155336,
+        "workload_reduction": 0.9586023547284467,
+        "missed": 96,
+        "n": 5266,
+        "prevalence": 0.04519559437903532
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.9770340232147445,
+          0.984576292442728
+        ],
+        "cleared_ci": [
+          0.953475123433346,
+          0.9639194834789214
+        ],
+        "sensitivity_ci": [
+          0.5346140552995392,
+          0.6559669351156129
+        ]
+      },
+      "applied_to_external": {
+        "task": "sight_threatening",
+        "constraint": "npv",
+        "target": 0.98,
+        "threshold": 0.6090267896652222,
+        "sensitivity": 0.5119735755573905,
+        "specificity": 0.9787472035794184,
+        "ppv": 0.9422492401215805,
+        "npv": 0.74754378470739,
+        "referral_rate": 0.219406468822941,
+        "workload_reduction": 0.780593531177059,
+        "missed": 591,
+        "n": 2999,
+        "prevalence": 0.4038012670890297
+      }
+    },
+    {
+      "selected_on_val": {
+        "task": "sight_threatening",
+        "constraint": "npv",
+        "target": 0.985,
+        "threshold": 0.47590920329093933,
+        "sensitivity": 0.6810344827586207,
+        "specificity": 0.9729890764647467,
+        "ppv": 0.5374149659863946,
+        "npv": 0.9851196460888799,
+        "referral_rate": 0.05581925194607936,
+        "workload_reduction": 0.9441807480539206,
+        "missed": 74,
+        "n": 5267,
+        "prevalence": 0.04404784507309664
+      },
+      "applied_to_test": {
+        "task": "sight_threatening",
+        "constraint": "npv",
+        "target": 0.985,
+        "threshold": 0.47590920329093933,
+        "sensitivity": 0.7016806722689075,
+        "specificity": 0.9737470167064439,
+        "ppv": 0.5585284280936454,
+        "npv": 0.9857056573384336,
+        "referral_rate": 0.0567793391568553,
+        "workload_reduction": 0.9432206608431447,
+        "missed": 71,
+        "n": 5266,
+        "prevalence": 0.04519559437903532
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.9822712870307572,
+          0.9889224572004028
+        ],
+        "cleared_ci": [
+          0.9367641473604253,
+          0.9491074819597417
+        ],
+        "sensitivity_ci": [
+          0.6403500104014979,
+          0.7583372641509434
+        ]
+      },
+      "applied_to_external": {
+        "task": "sight_threatening",
+        "constraint": "npv",
+        "target": 0.985,
+        "threshold": 0.47590920329093933,
+        "sensitivity": 0.6094137076796037,
+        "specificity": 0.9697986577181208,
+        "ppv": 0.9318181818181818,
+        "npv": 0.7856819211599456,
+        "referral_rate": 0.26408802934311437,
+        "workload_reduction": 0.7359119706568856,
+        "missed": 473,
+        "n": 2999,
+        "prevalence": 0.4038012670890297
+      }
+    },
+    {
+      "selected_on_val": {
+        "task": "sight_threatening",
+        "constraint": "npv",
+        "target": 0.99,
+        "threshold": 0.3812975287437439,
+        "sensitivity": 0.7887931034482759,
+        "specificity": 0.964051638530288,
+        "ppv": 0.5027472527472527,
+        "npv": 0.990006118702835,
+        "referral_rate": 0.06910955002847921,
+        "workload_reduction": 0.9308904499715208,
+        "missed": 49,
+        "n": 5267,
+        "prevalence": 0.04404784507309664
+      },
+      "applied_to_test": {
+        "task": "sight_threatening",
+        "constraint": "npv",
+        "target": 0.99,
+        "threshold": 0.3812975287437439,
+        "sensitivity": 0.7689075630252101,
+        "specificity": 0.9630071599045346,
+        "ppv": 0.4959349593495935,
+        "npv": 0.9887686338574637,
+        "referral_rate": 0.07007216103304216,
+        "workload_reduction": 0.9299278389669579,
+        "missed": 55,
+        "n": 5266,
+        "prevalence": 0.04519559437903532
+      },
+      "test_bootstrap_95ci": {
+        "n_boot": 2000,
+        "npv_ci": [
+          0.9858315494287077,
+          0.9916121970586955
+        ],
+        "cleared_ci": [
+          0.9227117356627421,
+          0.9365742499050512
+        ],
+        "sensitivity_ci": [
+          0.7172894630368187,
+          0.8206478219090326
+        ]
+      },
+      "applied_to_external": {
+        "task": "sight_threatening",
+        "constraint": "npv",
+        "target": 0.99,
+        "threshold": 0.3812975287437439,
+        "sensitivity": 0.6581337737407101,
+        "specificity": 0.9602908277404921,
+        "ppv": 0.9182027649769585,
+        "npv": 0.8057250117315814,
+        "referral_rate": 0.2894298099366455,
+        "workload_reduction": 0.7105701900633544,
+        "missed": 414,
+        "n": 2999,
+        "prevalence": 0.4038012670890297
+      }
+    }
+  ],
+  "_deployable": {
+    "referable_dr": {
+      "threshold": 0.03641857951879501,
+      "npv": 0.9767733835530445,
+      "workload_reduction": 0.3025066464109381,
+      "sensitivity": 0.9637254901960784
+    },
+    "sight_threatening": {
+      "threshold": 0.6090267896652222,
+      "npv": 0.9809825673534073,
+      "workload_reduction": 0.9586023547284467,
+      "sensitivity": 0.5966386554621849
+    }
+  }
+}

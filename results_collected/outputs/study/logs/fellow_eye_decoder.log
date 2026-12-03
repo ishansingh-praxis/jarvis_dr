@@ -1,0 +1,26 @@
+
+===== 2026-12-03T08:00:37  bash -c /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/33_fellow_eye_decoder.py --val /home/retfound-laft-xai-dr/outputs/study/seed7/predictions_val_tta.npz --test /home/retfound-laft-xai-dr/outputs/study/seed7/predictions_test_tta.npz --out /home/retfound-laft-xai-dr/outputs/study/seed7/fellow_eye_decoder.json --external /home/retfound-laft-xai-dr/outputs/study/seed7/predictions_test_tta_external.npz && /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/33_fellow_eye_decoder.py --val /home/retfound-laft-xai-dr/outputs/study/seed2024/predictions_val_tta.npz --test /home/retfound-laft-xai-dr/outputs/study/seed2024/predictions_test_tta.npz --out /home/retfound-laft-xai-dr/outputs/study/seed2024/fellow_eye_decoder.json --external /home/retfound-laft-xai-dr/outputs/study/seed2024/predictions_test_tta_external.npz && /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/33_fellow_eye_decoder.py --val /home/retfound-laft-xai-dr/outputs/study/seed1337/predictions_val_tta.npz --test /home/retfound-laft-xai-dr/outputs/study/seed1337/predictions_test_tta.npz --out /home/retfound-laft-xai-dr/outputs/study/seed1337/fellow_eye_decoder.json --external /home/retfound-laft-xai-dr/outputs/study/seed1337/predictions_test_tta_external.npz && /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/33_fellow_eye_decoder.py --val /home/retfound-laft-xai-dr/outputs/study/ensemble/predictions_val.npz --test /home/retfound-laft-xai-dr/outputs/study/ensemble/predictions_test.npz --out /home/retfound-laft-xai-dr/outputs/study/ensemble/fellow_eye_decoder.json --external /home/retfound-laft-xai-dr/outputs/study/ensemble/predictions_external.npz
+[decoder] test model_decoder              QWK 0.7001 acc 0.7586 F1 0.5104 recall [0.9, 0.13, 0.4, 0.58, 0.55]
+[decoder] test balanced_thresholds        QWK 0.6960 acc 0.7566 F1 0.5100 recall [0.9, 0.13, 0.43, 0.5, 0.54]
+[decoder] test balanced_fellow_eye        QWK 0.7366 acc 0.7376 F1 0.4984 recall [0.88, 0.18, 0.33, 0.65, 0.5]
+[decoder] test qwk_only_thresholds        QWK 0.7184 acc 0.7286 F1 0.4616 recall [0.9, 0.17, 0.19, 0.76, 0.5]
+[decoder] test qwk_only_fellow_eye        QWK 0.7397 acc 0.7150 F1 0.4154 recall [0.89, 0.19, 0.16, 0.43, 0.73]
+[saved] /home/retfound-laft-xai-dr/outputs/study/seed7/fellow_eye_decoder.json
+[decoder] test model_decoder              QWK 0.7121 acc 0.7704 F1 0.5125 recall [0.91, 0.11, 0.44, 0.53, 0.55]
+[decoder] test balanced_thresholds        QWK 0.7204 acc 0.7626 F1 0.5086 recall [0.92, 0.15, 0.33, 0.64, 0.51]
+[decoder] test balanced_fellow_eye        QWK 0.7473 acc 0.7575 F1 0.5066 recall [0.9, 0.16, 0.42, 0.46, 0.57]
+[decoder] test qwk_only_thresholds        QWK 0.7278 acc 0.7359 F1 0.4332 recall [0.91, 0.19, 0.19, 0.43, 0.72]
+[decoder] test qwk_only_fellow_eye        QWK 0.7527 acc 0.7514 F1 0.4546 recall [0.92, 0.1, 0.25, 0.51, 0.71]
+[saved] /home/retfound-laft-xai-dr/outputs/study/seed2024/fellow_eye_decoder.json
+[decoder] test model_decoder              QWK 0.6915 acc 0.7062 F1 0.5094 recall [0.8, 0.24, 0.51, 0.49, 0.6]
+[decoder] test balanced_thresholds        QWK 0.7147 acc 0.7436 F1 0.5065 recall [0.87, 0.2, 0.43, 0.41, 0.59]
+[decoder] test balanced_fellow_eye        QWK 0.7393 acc 0.7284 F1 0.5015 recall [0.85, 0.24, 0.4, 0.42, 0.61]
+[decoder] test qwk_only_thresholds        QWK 0.7212 acc 0.7163 F1 0.4545 recall [0.87, 0.23, 0.19, 0.57, 0.66]
+[decoder] test qwk_only_fellow_eye        QWK 0.7457 acc 0.7347 F1 0.4633 recall [0.89, 0.16, 0.28, 0.46, 0.71]
+[saved] /home/retfound-laft-xai-dr/outputs/study/seed1337/fellow_eye_decoder.json
+[decoder] test model_decoder              QWK 0.7159 acc 0.7545 F1 0.5245 recall [0.89, 0.16, 0.43, 0.58, 0.56]
+[decoder] test balanced_thresholds        QWK 0.7199 acc 0.7469 F1 0.5173 recall [0.88, 0.18, 0.43, 0.5, 0.56]
+[decoder] test balanced_fellow_eye        QWK 0.7537 acc 0.7562 F1 0.4959 recall [0.91, 0.14, 0.33, 0.48, 0.67]
+[decoder] test qwk_only_thresholds        QWK 0.7365 acc 0.7148 F1 0.4330 recall [0.88, 0.23, 0.17, 0.46, 0.73]
+[decoder] test qwk_only_fellow_eye        QWK 0.7542 acc 0.7334 F1 0.4417 recall [0.9, 0.16, 0.19, 0.5, 0.71]
+[saved] /home/retfound-laft-xai-dr/outputs/study/ensemble/fellow_eye_decoder.json

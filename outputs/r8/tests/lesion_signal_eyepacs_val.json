@@ -1,0 +1,67 @@
+{
+ "seg_burden_MA": {
+  "auroc_referable": 0.796,
+  "auroc_any_dr": 0.78,
+  "auroc_g1_vs_g0": 0.705,
+  "spearman_grade": 0.439,
+  "median_by_grade": [
+   3.03e-06,
+   3.17e-05,
+   7.74e-05,
+   0.000224,
+   0.000102
+  ]
+ },
+ "seg_burden_HE": {
+  "auroc_referable": 0.73,
+  "auroc_any_dr": 0.671,
+  "auroc_g1_vs_g0": 0.51,
+  "spearman_grade": 0.291,
+  "median_by_grade": [
+   6.66e-05,
+   7.01e-05,
+   0.000326,
+   0.0034,
+   0.00548
+  ]
+ },
+ "seg_burden_EX_H": {
+  "auroc_referable": 0.764,
+  "auroc_any_dr": 0.708,
+  "auroc_g1_vs_g0": 0.544,
+  "spearman_grade": 0.347,
+  "median_by_grade": [
+   5.57e-06,
+   7.38e-06,
+   3.88e-05,
+   0.000656,
+   0.000663
+  ]
+ },
+ "seg_burden_EX_S": {
+  "auroc_referable": 0.701,
+  "auroc_any_dr": 0.651,
+  "auroc_g1_vs_g0": 0.51,
+  "spearman_grade": 0.259,
+  "median_by_grade": [
+   5.08e-09,
+   5.24e-09,
+   1.1e-08,
+   0.000112,
+   7.63e-05
+  ]
+ },
+ "seg_total": {
+  "auroc_referable": 0.78,
+  "auroc_any_dr": 0.717,
+  "auroc_g1_vs_g0": 0.545,
+  "spearman_grade": 0.362,
+  "median_by_grade": [
+   0.000137,
+   0.000196,
+   0.00111,
+   0.0071,
+   0.00877
+  ]
+ }
+}

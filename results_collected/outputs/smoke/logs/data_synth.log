@@ -1,0 +1,4 @@
+
+===== 2026-11-30T10:19:58  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/00_make_synthetic_data.py --out /home/retfound-laft-xai-dr/data_smoke/raw/synthetic --lesion-out /home/retfound-laft-xai-dr/data_smoke/raw/lesion --n-patients 40 --size 512
+[synthetic] 80 images / 40 patients -> /home/retfound-laft-xai-dr/data_smoke/raw/synthetic  grades {0: 40, 1: 19, 2: 12, 3: 6, 4: 3}
+[synthetic] 24 lesion-annotated images -> /home/retfound-laft-xai-dr/data_smoke/raw/lesion

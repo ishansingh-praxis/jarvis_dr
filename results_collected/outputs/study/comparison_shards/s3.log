@@ -1,0 +1,38 @@
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 32, 'lr': 0.0003, 'seed': 7, 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+
+[run] abl_no_local (proposed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 16.56 MiB is free. Process 481278 has 5.74 GiB memory in use. Process 481505 has 72.26 GiB memory in use. Including non-PyTorch memory, this process has 1.20 GiB memory in use. Of the allocated memory 691.64 MiB is allocated by PyTorch, and 38.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_alpp (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 16.56 MiB is free. Process 481278 has 5.74 GiB memory in use. Process 481505 has 72.26 GiB memory in use. Including non-PyTorch memory, this process has 1.20 GiB memory in use. Of the allocated memory 691.95 MiB is allocated by PyTorch, and 38.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_bidirectional (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 14.50 MiB is free. Process 481278 has 5.74 GiB memory in use. Process 481505 has 72.26 GiB memory in use. Including non-PyTorch memory, this process has 1.20 GiB memory in use. Of the allocated memory 691.95 MiB is allocated by PyTorch, and 38.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_crop_moe (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 14.50 MiB is free. Process 481278 has 5.74 GiB memory in use. Process 481505 has 72.26 GiB memory in use. Including non-PyTorch memory, this process has 1.20 GiB memory in use. Of the allocated memory 691.95 MiB is allocated by PyTorch, and 38.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_fixed_loss_weights (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 14.50 MiB is free. Process 481278 has 5.74 GiB memory in use. Process 481505 has 72.26 GiB memory in use. Including non-PyTorch memory, this process has 1.20 GiB memory in use. Of the allocated memory 691.95 MiB is allocated by PyTorch, and 38.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_ladder_fix (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 14.50 MiB is free. Process 481278 has 5.74 GiB memory in use. Process 481505 has 72.26 GiB memory in use. Including non-PyTorch memory, this process has 1.20 GiB memory in use. Of the allocated memory 691.95 MiB is allocated by PyTorch, and 38.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_lesion_gate (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 14.50 MiB is free. Process 481278 has 5.74 GiB memory in use. Process 481505 has 72.26 GiB memory in use. Including non-PyTorch memory, this process has 1.20 GiB memory in use. Of the allocated memory 691.95 MiB is allocated by PyTorch, and 38.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+====================================================================================================
+model                  family           acc     QWK  refAUC      F1     ECE    trainable    min
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+0 models compared | saved to outputs/study/comparison_shards/s3/comparison.json
+
+[significance] 'complete' has no cached predictions yet - run it (or don't --only exclude it) to get the significance table.
+
+[FAILED ENTRIES] 7: abl_no_local (OutOfMemoryError: CUDA out of memory. Tried to allocate 38.0), abl_no_alpp (OutOfMemoryError: CUDA out of memory. Tried to allocate 38.0), abl_no_bidirectional (OutOfMemoryError: CUDA out of memory. Tried to allocate 38.0), abl_no_crop_moe (OutOfMemoryError: CUDA out of memory. Tried to allocate 38.0), abl_fixed_loss_weights (OutOfMemoryError: CUDA out of memory. Tried to allocate 38.0), abl_no_ladder_fix (OutOfMemoryError: CUDA out of memory. Tried to allocate 38.0), abl_no_lesion_gate (OutOfMemoryError: CUDA out of memory. Tried to allocate 38.0)

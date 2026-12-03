@@ -1,0 +1,11 @@
+#!/bin/bash
+# R8 main study chain (user decisions 3 Dec 2026). Waits for the already-running seed-101 training
+# (pid 24896, started by main_seeds.sh), then runs the full main plan in --main mode:
+# per seed: train -> 6-view TTA val/test/Messidor-2/IDRiD/FDR26 -> decode -> XAI; then ensemble, decode,
+# final comparison. Seeds 101 -> 202 -> 303, same recipe. P13 is NOT included (needs --p13).
+cd /home/retfound-laft-xai-dr
+while kill -0 24896 2>/dev/null; do sleep 60; done
+if [ -f outputs/r8/seed101/epoch16_gate.json ] && grep -q '"passed": false' outputs/r8/seed101/epoch16_gate.json; then
+  echo "[$(date -u +%H:%M:%S) UTC] seed 101 failed the epoch-16 check - chain not continuing"; exit 1; fi
+/root/miniconda3/envs/py3.10/bin/python r8/run_r8.py --main --confirm-main --seeds 101,202,303
+echo "[$(date -u +%H:%M:%S) UTC] main chain finished (rc $?)"

@@ -122,6 +122,32 @@ def attribution_consistency_loss(attribution: torch.Tensor,
     return (1.0 - dice).mean()
 
 
+def attribution_mass_loss(attribution: torch.Tensor, lesion_masks: torch.Tensor,
+                          grid: int = 7, eps: float = 1e-4) -> torch.Tensor:
+    """L_XAI = -log(share of attribution mass on lesion cells), at the map's own grid.
+
+    The A9 attribution is a `grid` x `grid` map (the A5 pooled tokens) upsampled to
+    the mask size, while lesions cover ~0.1% of the mask pixels. Soft Dice between
+    the two is capped near 2*|lesion|/sum(attribution) ~ 0.01-0.02 whatever the map
+    does, so that loss sits at ~0.99 with a vanishing gradient. Here both are taken
+    back to the grid: the attribution is average-pooled and normalised into a
+    distribution over cells, a cell is a lesion cell if any lesion pixel falls in
+    it (max-pool), and the loss is the negative log of the mass on lesion cells.
+    It directly optimises the energy pointing game at the map's true resolution.
+    Images with no lesion are skipped, as in attribution_consistency_loss.
+    """
+    m = lesion_masks.amax(1, keepdim=True).to(attribution.dtype)
+    has = (m.flatten(1).amax(1) >= 0.5)
+    if has.sum() == 0:
+        return attribution.sum() * 0.0
+    a = F.adaptive_avg_pool2d(attribution[has], grid)               # (b,1,g,g)
+    t = (F.adaptive_max_pool2d(m[has], grid) >= 0.5).to(a.dtype)    # lesion cells
+    p = a.flatten(1)
+    p = p / p.sum(1, keepdim=True).clamp_min(eps)
+    mass = (p * t.flatten(1)).sum(1)
+    return (-torch.log(mass + eps)).mean()
+
+
 class GradCAM:
     """Grad-CAM on a ViT's patch tokens (used at inference / reporting time)."""
 

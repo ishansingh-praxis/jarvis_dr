@@ -198,6 +198,38 @@ def photometric_jitter(img: np.ndarray, gain: float, bias: float) -> np.ndarray:
     return np.where(inside, out, 0.0).astype(img.dtype, copy=False)
 
 
+def robust_corrupt(img: np.ndarray, rng: np.random.Generator, cc) -> np.ndarray:
+    """Correction-stage augmentation (CorrectionCfg), applied ONLY inside the retinal circle.
+
+    img: (S,S,3) float32 RGB in [0,1]. Colour temperature / white balance and gamma model the
+    camera-colour differences behind the subgroup gap; JPEG, Gaussian noise and Gaussian blur model
+    the compression / sensor-noise / defocus fragility. Each is applied independently with its own
+    probability, then the surround is reset to exactly 0 (as the cache stores it).
+    """
+    inside = img.sum(axis=2, keepdims=True) > 0
+    out = img
+    if rng.random() < cc.color_p:
+        t = rng.uniform(-cc.color_temp, cc.color_temp)
+        gains = np.array([1.0 + t, rng.uniform(1.0 - cc.green_gain, 1.0 + cc.green_gain), 1.0 - t],
+                         np.float32)
+        out = np.clip(out * gains, 0.0, 1.0)
+        g = rng.uniform(*cc.gamma_range)
+        out = np.power(out, g, dtype=np.float32)
+    if rng.random() < cc.blur_p:
+        s = float(rng.uniform(*cc.blur_sigma))
+        out = cv2.GaussianBlur(out, (0, 0), sigmaX=s, sigmaY=s)
+    if rng.random() < cc.noise_p:
+        sig = float(rng.uniform(*cc.noise_sigma))
+        out = np.clip(out + rng.normal(0.0, sig, out.shape).astype(np.float32), 0.0, 1.0)
+    if rng.random() < cc.jpeg_p:
+        q = int(rng.integers(cc.jpeg_quality[0], cc.jpeg_quality[1] + 1))
+        u8 = np.ascontiguousarray((out * 255.0 + 0.5).astype(np.uint8)[:, :, ::-1])   # RGB -> BGR
+        ok, enc = cv2.imencode(".jpg", u8, [int(cv2.IMWRITE_JPEG_QUALITY), q])
+        if ok:
+            out = cv2.imdecode(enc, cv2.IMREAD_COLOR)[:, :, ::-1].astype(np.float32) / 255.0
+    return np.where(inside, out, 0.0).astype(np.float32, copy=False)
+
+
 def seed_worker(worker_id: int) -> None:
     """DataLoader worker_init_fn: give every worker its own augmentation stream.
 
@@ -249,6 +281,9 @@ class CachedEyePACS:
         self.meta_full = self.meta
         self.split = split
         self.augment = bool(augment)
+        # correction-stage augmentation (robust_corrupt); the trainer switches it on only for a
+        # StageCfg with corrections=True, and it never applies when augment is off (evaluation)
+        self.robust_aug = False
         self.rng = np.random.default_rng(seed)
 
         self.images = np.load(self.dir / "images.npy", mmap_mode="r")
@@ -346,6 +381,9 @@ class CachedEyePACS:
             if self.rng.random() < 0.5:                       # photometric jitter
                 img = photometric_jitter(img, self.rng.uniform(0.9, 1.1),
                                          self.rng.uniform(-0.05, 0.05))
+            cc = getattr(self.cfg, "correct", None)
+            if self.robust_aug and cc is not None:
+                img = robust_corrupt(np.ascontiguousarray(img), self.rng, cc)
         img = np.ascontiguousarray(img)
 
         crops = self._cut(img, centres, jitter=aug)           # (K,Hc,Wc,3)

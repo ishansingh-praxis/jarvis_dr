@@ -1,0 +1,37 @@
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[setup] device = cuda  threads = 28
+[data] train=24575  val=5000
+[data] cache 1024px -> global 512px + 8 local crops of 320px fed at 288px
+[data] train grade counts = [18045, 1701, 3719, 619, 491]
+[A4] backbone: vit_large_patch16_224
+[resume] found outputs/study/pilot_s4reg/checkpoint.pt - continuing the run instead of starting over
+[resume] LoRA adapters reinjected from saved ranks [13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]; model weights restored
+[A4] RETFound weights loaded from data/checkpoints/RETFound_MAE/pytorch_model.bin (matched 294, missing 0, unexpected 0, backbone coverage 100.0%)
+[A4] gradient checkpointing ON for the backbone blocks
+[A3] resuming: lesion-encoder transfer (if any) is already reflected in the loaded checkpoint
+[A4] resuming: LoRA ranks already reinjected above, skipping the calibration pass
+[A6] resuming: CORAL ladder already reflects the loaded checkpoint's model state
+[A6] ordinal ladder trains at head_lr * 10 (1.0 reproduces the old, effectively-frozen behaviour)
+[resume] continuing after stage 3 epoch 14 (global epoch 41, best score -1.0000 at epoch 0)
+
+======================================================================
+[stage 3/5] s3_unfreeze | 14 epochs
+  A2 ALPP trainable
+  unfrozen blocks 8/24, LoRA on
+  LRs: head 5.0e-05 | ladder 5.0e-04 | lora 5.0e-05 | backbone 2.0e-05
+  trainable 116,257,651 / 319,637,363 (36.372%)
+======================================================================
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+Traceback (most recent call last):
+  File "/home/retfound-laft-xai-dr/scripts/03_train.py", line 1413, in <module>
+    main()
+  File "/home/retfound-laft-xai-dr/scripts/03_train.py", line 1009, in main
+    opt.load_state_dict(resume["optimizer"])
+  File "/root/miniconda3/envs/py3.10/lib/python3.10/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/root/miniconda3/envs/py3.10/lib/python3.10/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+    return fn(*args, **kwargs)
+  File "/root/miniconda3/envs/py3.10/lib/python3.10/site-packages/torch/optim/optimizer.py", line 946, in load_state_dict
+    raise ValueError(
+ValueError: loaded state dict has a different number of parameter groups

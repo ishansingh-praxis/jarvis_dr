@@ -1,0 +1,7 @@
+step,status,critical,seconds,returncode,started,log,note
+selftest,done,True,24.8,0,2026-11-30T10:19:33,logs/selftest.log,
+data_synth,done,True,1.3,0,2026-11-30T10:19:58,logs/data_synth.log,
+data_synth_ext,done,False,0.7,0,2026-11-30T10:19:59,logs/data_synth_ext.log,
+preprocess,done,True,13.5,0,2026-11-30T10:20:00,logs/preprocess.log,
+preprocess_external,done,False,8.7,0,2026-11-30T10:20:13,logs/preprocess_external.log,
+lesion_pretrain,done,False,21.5,0,2026-11-30T10:20:22,logs/lesion_pretrain.log,

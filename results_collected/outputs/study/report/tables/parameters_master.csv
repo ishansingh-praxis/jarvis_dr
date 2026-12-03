@@ -1,0 +1,335 @@
+section,parameter,value,status,note
+environment,python,3.10.22,computed,
+environment,platform,Linux-6.8.0-107-generic-x86_64-with-glibc2.35,computed,
+environment,torch_version,2.11.0+cu130,computed,
+environment,torchvision_version,0.26.0+cu130,computed,
+environment,timm_version,1.0.31,computed,
+environment,numpy_version,2.2.6,computed,
+environment,pandas_version,2.3.3,computed,
+environment,sklearn_version,1.7.2,computed,
+environment,cv2_version,5.1.0,computed,
+environment,gpu_name,NVIDIA A100-SXM4-80GB,computed,
+environment,gpu_memory_gb,85.1,computed,
+environment,gpu_count,1,computed,
+environment,git_commit,9378b67f3cf5d86a20ba1113002d3258b00c6ff9,computed,
+dataset,Total Images,35108,computed,
+dataset,Total Patients,17561,computed,
+dataset,Training Images,24575,computed,
+dataset,Training Patients,12293,computed,
+dataset,Training Grade 0 Image Count,18045,computed,
+dataset,Training Grade 1 Image Count,1701,computed,
+dataset,Training Grade 2 Image Count,3719,computed,
+dataset,Training Grade 3 Image Count,619,computed,
+dataset,Training Grade 4 Image Count,491,computed,
+dataset,Training Grade-wise Class Distribution,"[0.7343, 0.0692, 0.1513, 0.0252, 0.02]",derived,
+dataset,Validation Images,5267,computed,
+dataset,Validation Patients,2634,computed,
+dataset,Validation Grade 0 Image Count,3879,computed,
+dataset,Validation Grade 1 Image Count,369,computed,
+dataset,Validation Grade 2 Image Count,787,computed,
+dataset,Validation Grade 3 Image Count,128,computed,
+dataset,Validation Grade 4 Image Count,104,computed,
+dataset,Validation Grade-wise Class Distribution,"[0.7365, 0.0701, 0.1494, 0.0243, 0.0197]",derived,
+dataset,Test Images,5266,computed,
+dataset,Test Patients,2634,computed,
+dataset,Test Grade 0 Image Count,3878,computed,
+dataset,Test Grade 1 Image Count,368,computed,
+dataset,Test Grade 2 Image Count,782,computed,
+dataset,Test Grade 3 Image Count,125,computed,
+dataset,Test Grade 4 Image Count,113,computed,
+dataset,Test Grade-wise Class Distribution,"[0.7364, 0.0699, 0.1485, 0.0237, 0.0215]",derived,
+dataset,Class Imbalance Ratio (max:min),36.75,derived,
+dataset,Class Imbalance Ratio (grade0:grade4),36.75,derived,
+sampling,Sampling exponent (n^power),-0.25,computed,
+sampling,Class-Weight Exponent,0.0,computed,
+sampling,Grade 4-to-Grade 0 Sampling Weight,2.4622,derived,"ratio of per-image sampling probability, ignoring hard-example mining"
+sampling,"Sampling Ratio (grade 4 : grade 0, expected per epoch)",0.067,derived,"expected share of draws, class-level"
+sampling,Grade 4-to-Grade 0 Sampling Weight (logged by 03),2.462174610144173,computed,
+model,RETFound Backbone Parameters,305525760,computed,
+model,Model Total Parameters,319803251,computed,
+model,RETFound Tensor Loading Coverage,1.0,computed,
+model,RETFound matched tensors,294,computed,
+model,RETFound loaded,True,computed,
+model,[s1_frozen] Trainable Parameters,14220571,computed,
+model,[s1_frozen] Trainable Parameter Percentage,4.447,computed,
+model,[s1_frozen] Unfrozen Transformer Blocks,0/24,computed,
+model,[s1_frozen] LoRA trainable,False,computed,
+schedule,[s1_frozen] Head Learning Rate,0.0001,computed,
+schedule,[s1_frozen] Ladder Learning Rate,0.001,computed,
+schedule,[s1_frozen] Lora Learning Rate,0.0,computed,
+schedule,[s1_frozen] Backbone Learning Rate,0.0,computed,
+schedule,[s1_frozen] Stage-wise Epoch Count (planned),5,computed,
+model,[s2_lora] Trainable Parameters,15653747,computed,
+model,[s2_lora] Trainable Parameter Percentage,4.895,computed,
+model,[s2_lora] Unfrozen Transformer Blocks,0/24,computed,
+model,[s2_lora] LoRA trainable,True,computed,
+schedule,[s2_lora] Head Learning Rate,0.0001,computed,
+schedule,[s2_lora] Ladder Learning Rate,0.001,computed,
+schedule,[s2_lora] Lora Learning Rate,5e-05,computed,
+schedule,[s2_lora] Backbone Learning Rate,0.0,computed,
+schedule,[s2_lora] Stage-wise Epoch Count (planned),12,computed,
+model,[s3_unfreeze] Trainable Parameters,116423539,computed,
+model,[s3_unfreeze] Trainable Parameter Percentage,36.405,computed,
+model,[s3_unfreeze] Unfrozen Transformer Blocks,8/24,computed,
+model,[s3_unfreeze] LoRA trainable,True,computed,
+schedule,[s3_unfreeze] Head Learning Rate,5e-05,computed,
+schedule,[s3_unfreeze] Ladder Learning Rate,0.0005,computed,
+schedule,[s3_unfreeze] Lora Learning Rate,5e-05,computed,
+schedule,[s3_unfreeze] Backbone Learning Rate,2e-05,computed,
+schedule,[s3_unfreeze] Stage-wise Epoch Count (planned),14,computed,
+model,[s4_full] Trainable Parameters,318752627,computed,
+model,[s4_full] Trainable Parameter Percentage,99.671,computed,
+model,[s4_full] Unfrozen Transformer Blocks,24/24,computed,
+model,[s4_full] LoRA trainable,True,computed,
+schedule,[s4_full] Head Learning Rate,2e-05,computed,
+schedule,[s4_full] Ladder Learning Rate,0.0002,computed,
+schedule,[s4_full] Lora Learning Rate,2e-05,computed,
+schedule,[s4_full] Backbone Learning Rate,2e-05,computed,
+schedule,[s4_full] Stage-wise Epoch Count (planned),14,computed,
+model,[s5_crt] Trainable Parameters,14220571,computed,
+model,[s5_crt] Trainable Parameter Percentage,4.447,computed,
+model,[s5_crt] Unfrozen Transformer Blocks,0/24,computed,
+model,[s5_crt] LoRA trainable,False,computed,
+schedule,[s5_crt] Head Learning Rate,3e-05,computed,
+schedule,[s5_crt] Ladder Learning Rate,0.00030000000000000003,computed,
+schedule,[s5_crt] Lora Learning Rate,0.0,computed,
+schedule,[s5_crt] Backbone Learning Rate,0.0,computed,
+schedule,[s5_crt] Stage-wise Epoch Count (planned),0,computed,
+model,Trainable Parameters (peak over stages),318752627,derived,
+model,GLA-LoRA Parameters,1376256,computed,
+model,GLA-LoRA Parameter Percentage,0.4303,derived,of all model parameters
+model,LoRA Rank Allocation,"[16, 10, 9, 10, 11, 10, 10, 10, 9, 10, 11, 10, 8, 9, 9, 8, 10, 8, 9, 8, 9, 9, 7, 4]",computed,
+model,LoRA mean rank,9.333,derived,
+model,Blocks pinned at max rank,1,computed,
+resolution,cache_size,1024,computed,
+resolution,global_size,512,computed,
+resolution,crop_size,320,computed,
+resolution,crop_input,288,computed,
+resolution,n_crops,8,computed,
+schedule,train.batch_size,16,computed,
+schedule,train.weight_decay,0.02,computed,
+schedule,train.seed,7,computed,
+schedule,train.grad_accum,1,computed,
+schedule,train.patience,14,computed,
+schedule,train.amp,True,computed,
+schedule,train.ema_decay,0.995,computed,
+training,Completed Epochs,45,computed,
+training,Planned Epochs,45,computed,
+training,Training Stage (last),s4_full,computed,
+training,Run complete,True,derived,False means 'best' values are NOT final (early stop also leaves this False)
+training,Stage-wise Epoch Count (done) [s1_frozen],5,computed,
+training,Average QWK [s1_frozen],0.44398,derived,
+training,Best QWK [s1_frozen],0.51439,derived,
+training,Average Selection Score [s1_frozen],0.38744,derived,
+training,Best Selection Score [s1_frozen],0.44525,derived,
+training,Average Referable DR AUC [s1_frozen],0.79713,derived,
+training,Average Minimum Recall [s1_frozen],0.01469,derived,
+training,Stage-wise Epoch Count (done) [s2_lora],12,computed,
+training,Average QWK [s2_lora],0.62785,derived,
+training,Best QWK [s2_lora],0.69488,derived,
+training,Average Selection Score [s2_lora],0.55026,derived,
+training,Best Selection Score [s2_lora],0.6128,derived,
+training,Average Referable DR AUC [s2_lora],0.8606,derived,
+training,Average Minimum Recall [s2_lora],0.05273,derived,
+training,Stage-wise Epoch Count (done) [s3_unfreeze],14,computed,
+training,Average QWK [s3_unfreeze],0.70593,derived,
+training,Best QWK [s3_unfreeze],0.71654,derived,
+training,Average Selection Score [s3_unfreeze],0.61971,derived,
+training,Best Selection Score [s3_unfreeze],0.62906,derived,
+training,Average Referable DR AUC [s3_unfreeze],0.89872,derived,
+training,Average Minimum Recall [s3_unfreeze],0.10835,derived,
+training,Stage-wise Epoch Count (done) [s4_full],14,computed,
+training,Average QWK [s4_full],0.70933,derived,
+training,Best QWK [s4_full],0.71904,derived,
+training,Average Selection Score [s4_full],0.62142,derived,
+training,Best Selection Score [s4_full],0.62593,derived,
+training,Average Referable DR AUC [s4_full],0.90038,derived,
+training,Average Minimum Recall [s4_full],0.11299,derived,
+timing,"Epoch Wall-clock Time (last, s)",981.8,computed,
+timing,Average Training Time per Epoch (min),15.821,derived,
+timing,Total training time (h),11.866,derived,
+timing,Score versus Training Time (Pearson r),0.7508,derived,figure: paper_tables/score_vs_time.png and the PDF report
+metrics_last_epoch,Training Loss,2.376761,computed,
+metrics_best_epoch,Training Loss,2.347844,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Accuracy,0.7618,computed,
+metrics_best_epoch,Accuracy,0.7642,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Macro F1,0.489944,computed,
+metrics_best_epoch,Macro F1,0.497854,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Quadratic Weighted Kappa (QWK),0.710375,computed,
+metrics_best_epoch,Quadratic Weighted Kappa (QWK),0.716536,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Minimum Grade Recall,0.10452,computed,
+metrics_best_epoch,Minimum Grade Recall,0.135593,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Referable DR AUC (refAUC),0.899977,computed,
+metrics_best_epoch,Referable DR AUC (refAUC),0.901417,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Sight-Threatening DR AUC (STDR AUC),0.960048,computed,
+metrics_best_epoch,Sight-Threatening DR AUC (STDR AUC),0.960243,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Screening Cleared Rate,0.9474,computed,
+metrics_best_epoch,Screening Cleared Rate,0.9454,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Screening NPV,0.985223,computed,
+metrics_best_epoch,Screening NPV,0.985403,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Screening Threshold,0.497511,computed,
+metrics_best_epoch,Screening Threshold,0.482209,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Composite Selection Score,0.622203,computed,
+metrics_best_epoch,Composite Selection Score,0.629063,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Miner 90th-Percentile Hardness,1.678802,computed,
+metrics_best_epoch,Miner 90th-Percentile Hardness,1.679641,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Boundary Error Rate,0.15173,computed,
+metrics_best_epoch,Boundary Error Rate,0.145529,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Per-grade Recall Spread,0.806296,computed,
+metrics_best_epoch,Per-grade Recall Spread,0.772783,computed,epoch 30 (best composite selection score)
+metrics_last_epoch,Grade 0 Recall,0.910816,computed,
+metrics_last_epoch,Grade 1 Recall,0.10452,computed,
+metrics_last_epoch,Grade 2 Recall,0.408108,computed,
+metrics_last_epoch,Grade 3 Recall,0.483333,computed,
+metrics_last_epoch,Grade 4 Recall,0.536082,computed,
+metrics_best_over_run,Best QWK,0.719043,derived,
+metrics_best_over_run,Best Selection Score,0.629063,derived,
+metrics_best_over_run,Best Minimum-Class Recall,0.169492,derived,
+metrics_best_over_run,Best Referable DR AUC,0.902905,derived,
+metrics_best_over_run,Best STDR AUC,0.962117,derived,
+loss_audit,train_ord (mean / flag),0.31440 / ok,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_hier (mean / flag),0.50022 / ok,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_bnd (mean / flag),0.62466 / ok,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_con (mean / flag),3.18520 / flat,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_les (mean / flag),4.91517 / flat,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_pa (mean / flag),0.00707 / ok,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_cbf (mean / flag),0.45981 / ok,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_xai (mean / flag),0.69566 / ok,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_aux_les (mean / flag),0.00000 / near-zero,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_aux_xai (mean / flag),0.00000 / near-zero,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+loss_audit,train_dqk (mean / flag),0.44823 / ok,derived,near-zero or flat terms contribute no learning signal - check with the abl_* runs
+test_results,[as_saved] qwk,"0.7001 [0.6707, 0.7279]",computed,patient-level bootstrap 95% CI
+test_results,[as_saved] macro_f1,"0.5104 [0.4793, 0.5377]",computed,patient-level bootstrap 95% CI
+test_results,[as_saved] accuracy,"0.7586 [0.7444, 0.7722]",computed,patient-level bootstrap 95% CI
+test_results,[as_saved] min_grade_recall,"0.1304 [0.0964, 0.1657]",computed,patient-level bootstrap 95% CI
+test_results,[as_saved] recall_spread,"0.7731 [0.7359, 0.8071]",computed,patient-level bootstrap 95% CI
+test_results,[as_saved] ref_auc,"0.8938 [0.8803, 0.9071]",computed,patient-level bootstrap 95% CI
+test_results,[as_saved] stdr_auc,"0.9581 [0.9377, 0.9731]",computed,patient-level bootstrap 95% CI
+test_results,[as_saved] recall grade 0,"0.9036 [0.8925, 0.9138]",computed,
+test_results,[as_saved] recall grade 1,"0.1304 [0.0964, 0.1657]",computed,
+test_results,[as_saved] recall grade 2,"0.3951 [0.3594, 0.4315]",computed,
+test_results,[as_saved] recall grade 3,"0.5760 [0.4671, 0.6667]",computed,
+test_results,[as_saved] recall grade 4,"0.5487 [0.4330, 0.6598]",computed,
+test_results,[as_saved] n_images / n_patients,5266 / 2634,computed,
+test_results,[tuned_cuts] qwk,"0.7212 [0.6940, 0.7468]",computed,patient-level bootstrap 95% CI
+test_results,[tuned_cuts] macro_f1,"0.4230 [0.3976, 0.4479]",computed,patient-level bootstrap 95% CI
+test_results,[tuned_cuts] accuracy,"0.7205 [0.7062, 0.7345]",computed,patient-level bootstrap 95% CI
+test_results,[tuned_cuts] min_grade_recall,"0.1726 [0.1341, 0.1911]",computed,patient-level bootstrap 95% CI
+test_results,[tuned_cuts] recall_spread,"0.7196 [0.6978, 0.7579]",computed,patient-level bootstrap 95% CI
+test_results,[tuned_cuts] ref_auc,"0.8938 [0.8803, 0.9071]",computed,patient-level bootstrap 95% CI
+test_results,[tuned_cuts] stdr_auc,"0.9581 [0.9377, 0.9731]",computed,patient-level bootstrap 95% CI
+test_results,[tuned_cuts] recall grade 0,"0.8922 [0.8810, 0.9034]",computed,
+test_results,[tuned_cuts] recall grade 1,"0.1766 [0.1354, 0.2176]",computed,
+test_results,[tuned_cuts] recall grade 2,"0.1726 [0.1455, 0.2018]",computed,
+test_results,[tuned_cuts] recall grade 3,"0.4240 [0.3140, 0.5285]",computed,
+test_results,[tuned_cuts] recall grade 4,"0.7168 [0.6168, 0.8120]",computed,
+test_results,[tuned_cuts] n_images / n_patients,5266 / 2634,computed,
+test_results,[logit_adjust] qwk,"0.7028 [0.6757, 0.7287]",computed,patient-level bootstrap 95% CI
+test_results,[logit_adjust] macro_f1,"0.4651 [0.4403, 0.4896]",computed,patient-level bootstrap 95% CI
+test_results,[logit_adjust] accuracy,"0.7079 [0.6941, 0.7211]",computed,patient-level bootstrap 95% CI
+test_results,[logit_adjust] min_grade_recall,"0.1957 [0.1593, 0.2366]",computed,patient-level bootstrap 95% CI
+test_results,[logit_adjust] recall_spread,"0.6489 [0.6070, 0.6879]",computed,patient-level bootstrap 95% CI
+test_results,[logit_adjust] ref_auc,"0.8938 [0.8803, 0.9071]",computed,patient-level bootstrap 95% CI
+test_results,[logit_adjust] stdr_auc,"0.9581 [0.9377, 0.9731]",computed,patient-level bootstrap 95% CI
+test_results,[logit_adjust] recall grade 0,"0.8445 [0.8319, 0.8576]",computed,
+test_results,[logit_adjust] recall grade 1,"0.1957 [0.1593, 0.2366]",computed,
+test_results,[logit_adjust] recall grade 2,"0.2992 [0.2644, 0.3325]",computed,
+test_results,[logit_adjust] recall grade 3,"0.6320 [0.5403, 0.7222]",computed,
+test_results,[logit_adjust] recall grade 4,"0.6018 [0.4904, 0.7063]",computed,
+test_results,[logit_adjust] n_images / n_patients,5266 / 2634,computed,
+test_results,[eye_fusion] qwk,"0.7427 [0.7159, 0.7665]",computed,patient-level bootstrap 95% CI
+test_results,[eye_fusion] macro_f1,"0.4408 [0.4115, 0.4698]",computed,patient-level bootstrap 95% CI
+test_results,[eye_fusion] accuracy,"0.7193 [0.7038, 0.7355]",computed,patient-level bootstrap 95% CI
+test_results,[eye_fusion] min_grade_recall,"0.2174 [0.1657, 0.2539]",computed,patient-level bootstrap 95% CI
+test_results,[eye_fusion] recall_spread,"0.6552 [0.6144, 0.7102]",computed,patient-level bootstrap 95% CI
+test_results,[eye_fusion] ref_auc,"0.8938 [0.8803, 0.9071]",computed,patient-level bootstrap 95% CI
+test_results,[eye_fusion] stdr_auc,"0.9581 [0.9377, 0.9731]",computed,patient-level bootstrap 95% CI
+test_results,[eye_fusion] recall grade 0,"0.8726 [0.8588, 0.8873]",computed,
+test_results,[eye_fusion] recall grade 1,"0.2174 [0.1657, 0.2715]",computed,
+test_results,[eye_fusion] recall grade 2,"0.2519 [0.2131, 0.2932]",computed,
+test_results,[eye_fusion] recall grade 3,"0.3760 [0.2671, 0.4867]",computed,
+test_results,[eye_fusion] recall grade 4,"0.7080 [0.5922, 0.8125]",computed,
+test_results,[eye_fusion] n_images / n_patients,5266 / 2634,computed,
+test_screening,[npv_target_0.985] threshold,0.48223,computed,threshold fitted on validation
+test_screening,[npv_target_0.985] cleared_rate,0.94379,computed,threshold fitted on validation
+test_screening,[npv_target_0.985] npv,0.98612,computed,threshold fitted on validation
+test_screening,[npv_target_0.985] sensitivity,0.71008,computed,threshold fitted on validation
+test_screening,[npv_target_0.985] specificity,0.97474,computed,threshold fitted on validation
+test_screening,[npv_target_0.985] ppv,0.57095,computed,threshold fitted on validation
+test_screening,[npv_target_0.985] missed,69,computed,threshold fitted on validation
+test_screening,[npv_target_0.985] prevalence,0.0452,computed,threshold fitted on validation
+test_screening,[npv_target_0.985] npv 95% CI (exact),"[0.98246, 0.98918]",computed,
+test_screening,[npv_target_0.99] threshold,0.34186,computed,threshold fitted on validation
+test_screening,[npv_target_0.99] cleared_rate,0.92442,computed,threshold fitted on validation
+test_screening,[npv_target_0.99] npv,0.99055,computed,threshold fitted on validation
+test_screening,[npv_target_0.99] sensitivity,0.80672,computed,threshold fitted on validation
+test_screening,[npv_target_0.99] specificity,0.95903,computed,threshold fitted on validation
+test_screening,[npv_target_0.99] ppv,0.48241,computed,threshold fitted on validation
+test_screening,[npv_target_0.99] missed,46,computed,threshold fitted on validation
+test_screening,[npv_target_0.99] prevalence,0.0452,computed,threshold fitted on validation
+test_screening,[npv_target_0.99] npv 95% CI (exact),"[0.98742, 0.99307]",computed,
+external,external [as_saved] qwk,"0.6138 [0.5881, 0.6391]",computed,
+external,external [as_saved] macro_f1,"0.2965 [0.2798, 0.3139]",computed,
+external,external [as_saved] accuracy,"0.3308 [0.3131, 0.3508]",computed,
+external,external [as_saved] min_grade_recall,"0.0143 [0.0066, 0.0241]",computed,
+external,external [as_saved] ref_auc,"0.8745 [0.8588, 0.8888]",computed,
+external,external [as_saved] stdr_auc,"0.9099 [0.8969, 0.9221]",computed,
+external,external [tuned_cuts] qwk,"0.6387 [0.6124, 0.6637]",computed,
+external,external [tuned_cuts] macro_f1,"0.3197 [0.3039, 0.3355]",computed,
+external,external [tuned_cuts] accuracy,"0.3645 [0.3449, 0.3855]",computed,
+external,external [tuned_cuts] min_grade_recall,"0.0371 [0.0240, 0.0516]",computed,
+external,external [tuned_cuts] ref_auc,"0.8745 [0.8588, 0.8888]",computed,
+external,external [tuned_cuts] stdr_auc,"0.9099 [0.8969, 0.9221]",computed,
+external,external [logit_adjust] qwk,"0.6492 [0.6233, 0.6727]",computed,
+external,external [logit_adjust] macro_f1,"0.3302 [0.3134, 0.3474]",computed,
+external,external [logit_adjust] accuracy,"0.3635 [0.3446, 0.3845]",computed,
+external,external [logit_adjust] min_grade_recall,"0.0428 [0.0292, 0.0593]",computed,
+external,external [logit_adjust] ref_auc,"0.8745 [0.8588, 0.8888]",computed,
+external,external [logit_adjust] stdr_auc,"0.9099 [0.8969, 0.9221]",computed,
+seeds,qwk mean +/- SD over 3 runs,0.7198 +/- 0.0070,computed,
+seeds,macro_f1 mean +/- SD over 3 runs,0.4337 +/- 0.0124,computed,
+seeds,ref_auc mean +/- SD over 3 runs,0.8953 +/- 0.0033,computed,
+seeds,stdr_auc mean +/- SD over 3 runs,0.9529 +/- 0.0049,computed,
+decoders,cutpoints,"[0.7270336119418556, 1.6808518760939124, 2.176243149637412, 2.9188300599526613]",computed,
+decoders,logit_adjust_tau,0.5,computed,
+decoders,eye_fusion_alpha,0.45,computed,
+comparison,abl_no_crop_moe: dQWK (reference - model),"-0.0341 [-0.0503, -0.0182] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,abl_no_fusion: dQWK (reference - model),"+0.0094 [-0.0057, +0.0248] p_holm=0.198",computed,"matched-budget, paired, Holm-corrected"
+comparison,abl_no_local: dQWK (reference - model),"+0.0977 [+0.0771, +0.1165] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,convnext_tiny: dQWK (reference - model),"+0.7405 [+0.7146, +0.7636] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,deit_small: dQWK (reference - model),"+0.7405 [+0.7146, +0.7636] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,densenet121: dQWK (reference - model),"+0.1047 [+0.0804, +0.1289] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,dinov2_small: dQWK (reference - model),"+0.7405 [+0.7146, +0.7636] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,efficientnet_b0: dQWK (reference - model),"+0.1344 [+0.1077, +0.1606] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,mobilenetv3_large: dQWK (reference - model),"+0.1164 [+0.0916, +0.1417] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,regnety_016: dQWK (reference - model),"+0.0903 [+0.0631, +0.1166] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,resnet18: dQWK (reference - model),"+0.1802 [+0.1489, +0.2082] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,resnet50: dQWK (reference - model),"+0.1693 [+0.1411, +0.1974] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,resnext50: dQWK (reference - model),"+0.1117 [+0.0864, +0.1363] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,retfound_full: dQWK (reference - model),"+0.6226 [+0.5780, +0.6636] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,retfound_linear: dQWK (reference - model),"+0.5090 [+0.4614, +0.5479] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,swin_tiny: dQWK (reference - model),"+0.7405 [+0.7146, +0.7636] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,vit_base: dQWK (reference - model),"+0.7405 [+0.7146, +0.7636] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,vit_small: dQWK (reference - model),"+0.5845 [+0.5451, +0.6244] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,vit_small_linear: dQWK (reference - model),"+0.2669 [+0.2280, +0.3033] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,vit_small_lora: dQWK (reference - model),"+0.1603 [+0.1308, +0.1890] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+comparison,vit_tiny: dQWK (reference - model),"+0.4139 [+0.3716, +0.4540] p_holm=0.021",computed,"matched-budget, paired, Holm-corrected"
+preprocessing,A1 gate decision: accept,24003,computed,
+preprocessing,A1 gate decision: enhance,10940,computed,
+preprocessing,A1 gate decision: retake,165,computed,
+preprocessing,mean q_quality,0.7888,derived,
+preprocessing,mean q_domain,0.6511,derived,
+preprocessing,mean q_lesion,0.5059,derived,
+preprocessing,mean q_blur,0.5534,derived,
+preprocessing,mean q_illumination,0.7195,derived,
+preprocessing,mean quality_score,0.6468,derived,
+lesion_pretraining,epoch,10,computed,
+lesion_pretraining,train_loss,1.95492,computed,
+lesion_pretraining,dice_MA,0.00306,computed,
+lesion_pretraining,dice_HE,0.036,computed,
+lesion_pretraining,dice_EX_H,0.13188,computed,
+lesion_pretraining,dice_EX_S,0.00233,computed,
+lesion_pretraining,dice_NV,,computed,
+lesion_pretraining,dice_ME,,computed,
+lesion_pretraining,dice_mean,0.04332,computed,
+calibration,calibrator.pt present,True,computed,

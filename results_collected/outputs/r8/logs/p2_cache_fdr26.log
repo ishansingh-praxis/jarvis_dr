@@ -1,0 +1,11 @@
+[fdr26] 1 metadata row(s) have no image file and were dropped: ['2T2SALA702']
+[r8 cache] fdr26: 2999 images, 1918 patients, split {'test': 2999}
+[A1] reusing quality reference /home/retfound-laft-xai-dr/data/cache_r8/eyepacs/quality_reference.json
+[r8 cache] 0 rows already done, 2999 to process with 5 workers
+  500/2999  2.2 img/s  eta 18.7 min
+  1000/2999  2.3 img/s  eta 14.6 min
+  1500/2999  2.3 img/s  eta 10.8 min
+  2000/2999  2.4 img/s  eta 7.0 min
+  2500/2999  2.4 img/s  eta 3.4 min
+[r8 cache] done: 2999 ok, 0 failed, 20.9 min -> /home/retfound-laft-xai-dr/data/cache_r8/fdr26
+[r8 cache] quality decisions: {'accept': 1748, 'enhance': 1251}

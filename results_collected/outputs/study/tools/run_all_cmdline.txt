@@ -1,0 +1,13 @@
+python
+run_all.py
+--seeds
+7,2024,1337
+--limit
+35108
+--grad-checkpoint
+--stage-epochs
+5,12,14,14,0
+--force
+paper_tables,parameters,report
+--train-extra
+--sampling-power -0.25 --class-weight-power 0 --select-weights qwk=0.6,macro_f1=0.4 --noise-weights /home/retfound-laft-xai-dr/outputs/study/noise_weights_g1soft.csv --drop-path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass

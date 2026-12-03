@@ -1,0 +1,4 @@
+
+===== 2026-12-03T07:59:20  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/31_ensemble.py --inputs /home/retfound-laft-xai-dr/outputs/study/seed7/predictions_test_tta_external.npz /home/retfound-laft-xai-dr/outputs/study/seed2024/predictions_test_tta_external.npz /home/retfound-laft-xai-dr/outputs/study/seed1337/predictions_test_tta_external.npz --out /home/retfound-laft-xai-dr/outputs/study/ensemble/predictions_external.npz
+[ensemble] 3 members, 2999 images -> /home/retfound-laft-xai-dr/outputs/study/ensemble/predictions_external.npz
+[ensemble] QWK members [0.6138, 0.595, 0.5824]  ensemble 0.6044 (raw CORAL decode; final cut-points are fitted later)

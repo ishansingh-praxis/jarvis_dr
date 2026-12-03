@@ -1,0 +1,7 @@
+[10:09:15 UTC] seed 101: waiting for epoch 16
+[14:36:32 UTC] seed 101: waiting for epoch 16
+[14:36:32 UTC] seed 101: waiting for epoch 16
+[19:04:43 UTC] seed 101: epoch-16 check FAIL C1_avg3_balanced_ge_0.629=ok; C2_g1_ge_0.25_with_g0_ge_0.85=FAIL; C3_ahead_of_R7=ok -> /home/retfound-laft-xai-dr/outputs/r8/seed101/epoch16_gate.json
+[19:04:43 UTC] seed 101: epoch-16 check FAIL C1_avg3_balanced_ge_0.629=ok; C2_g1_ge_0.25_with_g0_ge_0.85=FAIL; C3_ahead_of_R7=ok -> /home/retfound-laft-xai-dr/outputs/r8/seed101/epoch16_gate.json
+[19:04:43 UTC] seed 101: --dry, nothing stopped
+[19:04:43 UTC] seed 101: --dry, nothing stopped

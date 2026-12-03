@@ -1,0 +1,12 @@
+[09:25:57] waiting for eval_external_seed2024 to finish (or train_seed7 to start)
+[10:17:54] restarted to pick up sampler -0.25
+[10:17:54] waiting for eval_external_seed2024 to finish (or train_seed7 to start)
+[10:28:29] restarted: now STOP-AND-WAIT (no auto relaunch)
+[10:28:29] waiting for eval_external_seed2024 to finish (or train_seed7 to start)
+[10:36:00] restarted: auto-relaunch restored (user undo)
+[10:36:00] waiting for eval_external_seed2024 to finish (or train_seed7 to start)
+[14:29:58] restarted: R7 flags + --seeds 7,2024,1337 (user approved), drop-path fix in 03_train.py
+[14:29:58] waiting for eval_external_seed2024 to finish (or train_seed7 to start)
+[17:10:25] switch point reached: [17:10:22] == train_seed7: staged training, seed 7 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[17:10:25] run_all stopped
+[17:11:25] relaunched: seed 7 is training with the final recipe

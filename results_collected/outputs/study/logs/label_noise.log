@@ -1,0 +1,15 @@
+
+===== 2026-12-01T03:31:10  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/27_flag_label_noise.py --pred /home/retfound-laft-xai-dr/outputs/study/seed1337/predictions_train.npz --out /home/retfound-laft-xai-dr/outputs/study/noise_weights.csv
+[noise] 900 of 24575 images flagged (3.7%); per-class self-confidence thresholds [0.699999988079071, 0.23600000143051147, 0.5130000114440918, 0.5090000033378601, 0.8970000147819519]
+[noise] flagged by given grade: {0: 261, 1: 496, 2: 141, 3: 2}
+[noise] most common given -> suggested:
+given  suggested
+1      0            477
+0      2            256
+2      0            133
+1      2             19
+2      4              8
+0      4              3
+       3              2
+3      2              1
+[saved] /home/retfound-laft-xai-dr/outputs/study/noise_weights.csv

@@ -1,0 +1,12 @@
+{
+  "completed_epochs": 45,
+  "planned_epochs": 45,
+  "complete": true,
+  "best_qwk": 0.7190429570328325,
+  "best_selection_score": 0.6290633787866864,
+  "best_min_grade_recall": 0.1694915254237288,
+  "best_ref_auc": 0.9029051851426836,
+  "best_stdr_auc": 0.9621171757501366,
+  "avg_epoch_minutes": 15.820814814814813,
+  "total_hours": 11.86561111111111
+}

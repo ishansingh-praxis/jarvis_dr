@@ -1,0 +1,5 @@
+stage,epochs_done,avg_qwk,best_qwk,avg_selection,best_selection,avg_ref_auc,avg_min_recall,avg_epoch_min
+s1_frozen,5,0.444,0.5144,0.3874,0.4453,0.7971,0.0147,20.1283
+s2_lora,12,0.6278,0.6949,0.5503,0.6128,0.8606,0.0527,14.3561
+s3_unfreeze,14,0.7059,0.7165,0.6197,0.6291,0.8987,0.1084,14.8912
+s4_full,14,0.7093,0.719,0.6214,0.6259,0.9004,0.113,16.4675

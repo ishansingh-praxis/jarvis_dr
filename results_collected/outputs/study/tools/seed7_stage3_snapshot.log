@@ -1,0 +1,4 @@
+[15:22:13 UTC] waiting for seed 7's end-of-stage-3 checkpoint line in outputs/study/logs/train_seed7.log
+[01:29:36 UTC] copied checkpoint.pt (+ best.pt, config.json) to outputs/study/seed7_stage3_end
+verify: stage_idx=3 epoch_in_stage=-1 resume_step=375 epoch_global=31 -> NOT the end-of-stage-3 state
+[01:29:42 UTC] done

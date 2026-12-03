@@ -1,0 +1,22 @@
+{
+ "screen_raw": {
+  "rc": 0,
+  "summary": "[dry-run] OK preproc=raw image (3, 512, 512) crops (8, 3, 320, 320) lesions (6, 112, 112) val image (3, 512, 512) | stages [('s1_frozen', 2), ('s2_lora', 3), ('s3_unfreeze', 3)] | r8 {'label_smoothing': 0.1, 'under_main': 0.15, 'under_stages': [3, 4], 'robust_from_stage': 2, 'lesion_channels': 4, 'select_smooth': 1}"
+ },
+ "screen_graham": {
+  "rc": 0,
+  "summary": "[dry-run] OK preproc=graham image (3, 512, 512) crops (8, 3, 320, 320) lesions (6, 112, 112) val image (3, 512, 512) | stages [('s1_frozen', 2), ('s2_lora', 3), ('s3_unfreeze', 3)] | r8 {'label_smoothing': 0.1, 'under_main': 0.15, 'under_stages': [3, 4], 'robust_from_stage': 2, 'lesion_channels': 4, 'select_smooth': 1}"
+ },
+ "screen_masked_local_norm": {
+  "rc": 0,
+  "summary": "[dry-run] OK preproc=masked_local_norm image (3, 512, 512) crops (8, 3, 320, 320) lesions (6, 112, 112) val image (3, 512, 512) | stages [('s1_frozen', 2), ('s2_lora', 3), ('s3_unfreeze', 3)] | r8 {'label_smoothing': 0.1, 'under_main': 0.15, 'under_stages': [3, 4], 'robust_from_stage': 2, 'lesion_channels': 4, 'select_smooth': 1"
+ },
+ "pilot": {
+  "rc": 0,
+  "summary": "[dry-run] OK preproc=masked_local_norm image (3, 512, 512) crops (8, 3, 320, 320) lesions (6, 112, 112) val image (3, 512, 512) | stages [('s1_frozen', 2), ('s2_lora', 5), ('s3_unfreeze', 6), ('s4_full', 3)] | r8 {'label_smoothing': 0.1, 'under_main': 0.15, 'under_stages': [3, 4], 'robust_from_stage': 2, 'lesion_channels': 4, 's"
+ },
+ "main_seed101": {
+  "rc": 0,
+  "summary": "[dry-run] OK preproc=masked_local_norm image (3, 512, 512) crops (8, 3, 320, 320) lesions (6, 112, 112) val image (3, 512, 512) | stages [('s1_frozen', 5), ('s2_lora', 12), ('s3_unfreeze', 14), ('s4_full', 14), ('s5_crt', 3)] | r8 {'label_smoothing': 0.1, 'under_main': 0.15, 'under_stages': [3, 4], 'robust_from_stage': 2, 'lesio"
+ }
+}

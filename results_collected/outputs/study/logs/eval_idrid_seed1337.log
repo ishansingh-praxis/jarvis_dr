@@ -1,0 +1,11 @@
+===== 2026-12-02T08:26:21 idrid seed1337
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[amp] inference autocast bf16
+[setup] device=cuda  checkpoint epoch=41 stage=s4_full  GLA-LoRA ranks=[13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]
+[setup] global 512px + 8 crops of 320px fed at 288px
+[data] test split: 516 images, 516 patients
+[infer] TTA enabled: averaging original + horizontal-flip views
+[infer] 516 images in 86.0s
+[saved] per-image predictions -> outputs/study/seed1337/predictions_test_tta_idrid.npz
+[done] predictions-only pass: QWK=0.7401 -> outputs/study/seed1337/evaluation_idrid.json

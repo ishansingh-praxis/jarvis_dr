@@ -1,0 +1,51 @@
+
+===== 2026-11-30T10:20:13  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/02_preprocess.py --root /home/retfound-laft-xai-dr/data_smoke/raw/synthetic_ext --out /home/retfound-laft-xai-dr/data_smoke/cache_external --image-size 512 --n-crops 4 --workers 1 --seed 1337 --quality-reference /home/retfound-laft-xai-dr/data_smoke/cache/quality_reference.json --kaggle-test --labels-csv /home/retfound-laft-xai-dr/data_smoke/raw/synthetic_ext/trainLabels.csv
+[manifest] scanning /home/retfound-laft-xai-dr/data_smoke/raw/synthetic_ext
+[manifest] 40 labelled images, 20 patients
+[manifest] grade distribution:
+           grade 0:     18  (45.00%)
+           grade 1:     10  (25.00%)
+           grade 2:      8  (20.00%)
+           grade 3:      2  ( 5.00%)
+           grade 4:      2  ( 5.00%)
+[split] held-out cohort: all images assigned to 'test'
+[split] test=40
+[split] verified: no patient appears in two splits
+[A1 calib] reusing references from /home/retfound-laft-xai-dr/data_smoke/cache/quality_reference.json
+[A1 calib] lesion CNR floor=24608183.90 ref=31393899.60 | blur_ref=600 | n=20
+[A1 calib] domain reference: rg_ratio=2.035, rg_sd=0.131, fill=0.667, fill_sd=0.001, sat=0.767, sat_sd=0.044
+[cache] 40 images at 512px needs ~0.0 GB; 256.0 GB free
+[preproc] 40/40 images left to process
+[preproc] 1/40  0.3 img/s (this run)  eta 1.9 min
+[preproc] completed 40/40 total (40 processed this run in 0.1 min)
+
+[A1 gate] routing decisions across the real dataset:
+          accept  :     40 (100.00%)
+[A1 gate] mean Q* = 0.681 (legacy single-axis Q = 0.793)
+[A1 gate] mean of each Q* axis:
+          q_quality       : 0.681
+          q_domain        : 0.699
+          q_lesion        : 0.283
+          q_blur          : 0.940
+          q_illumination  : 0.988
+[A1 gate] mean lesion-visibility Q_lesion by DR grade (should rise with severity if the axis is meaningful):
+grade
+0    0.1351
+1    0.1580
+2    0.4449
+3    0.8730
+4    1.0000
+[A1 gate] 2 camera/domain fingerprints; top:
+          square-neutral-cropped  :     29
+          square-warm-cropped     :     11
+
+[priors] mean lesion burden by DR grade (weak morphological labels):
+       burden_MA  burden_HE  burden_EX_H  burden_EX_S  burden_NV  burden_ME
+grade                                                                      
+0        0.00030    0.00059      0.00021      0.00017    0.00170    0.00263
+1        0.00029    0.00076      0.00040      0.00030    0.00154    0.00113
+2        0.00030    0.00094      0.00089      0.00098    0.00171    0.00119
+3        0.00030    0.00125      0.00128      0.00171    0.00174    0.00106
+4        0.00030    0.00125      0.00181      0.00330    0.00130    0.00167
+
+[cache] written to /home/retfound-laft-xai-dr/data_smoke/cache_external

@@ -1,0 +1,37 @@
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 32, 'lr': 0.0003, 'seed': 7, 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+
+[run] resnext50 (baseline)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+      acc=0.7425 QWK=0.6288 refAUC=0.8829 trainable=22,990,149 (19.74 min)
+
+[run] efficientnet_b0 (baseline)
+      acc=0.7472 QWK=0.6061 refAUC=0.8633 trainable=4,013,953 (19.53 min)
+
+[run] mobilenetv3_large (baseline)
+      acc=0.7467 QWK=0.6242 refAUC=0.8620 trainable=4,208,437 (18.35 min)
+
+[run] regnety_016 (baseline)
+      acc=0.7697 QWK=0.6502 refAUC=0.8830 trainable=10,317,875 (19.05 min)
+
+[run] convnext_tiny (baseline)
+      acc=0.7364 QWK=0.0000 refAUC=0.5171 trainable=27,823,973 (24.49 min)
+
+[run] densenet121 (baseline)
+      acc=0.7334 QWK=0.6359 refAUC=0.8698 trainable=6,958,981 (19.06 min)
+
+====================================================================================================
+model                  family           acc     QWK  refAUC      F1     ECE    trainable    min
+----------------------------------------------------------------------------------------------------
+regnety_016            CNN           0.7697  0.6502  0.8830  0.4987  0.0361   10,317,875   19.1
+densenet121            CNN           0.7334  0.6359  0.8698  0.4737  0.0633    6,958,981   19.1
+resnext50              CNN           0.7425  0.6288  0.8829  0.4729  0.0394   22,990,149   19.7
+mobilenetv3_large      CNN           0.7467  0.6242  0.8620  0.4786  0.0286    4,208,437   18.4
+efficientnet_b0        CNN           0.7472  0.6061  0.8633  0.4789  0.0462    4,013,953   19.5
+convnext_tiny          CNN           0.7364  0.0000  0.5171  0.1696  0.3532   27,823,973   24.5
+====================================================================================================
+6 models compared | saved to outputs/study/comparison_shards/s7/comparison.json
+
+[significance] 'complete' has no cached predictions yet - run it (or don't --only exclude it) to get the significance table.

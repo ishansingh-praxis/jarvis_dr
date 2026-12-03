@@ -1,0 +1,19 @@
+{
+ "n_train": 24575,
+ "oof_qwk": 0.44207840011627575,
+ "confident_disagreement": 1007,
+ "suspect_downweighted_0.5": 149,
+ "ungradable_downweighted": 233,
+ "weight_counts": {
+  "1.0": 24195,
+  "0.3": 233,
+  "0.5": 147
+ },
+ "suspect_by_grade": {
+  "0": 18,
+  "1": 16,
+  "2": 73,
+  "3": 13,
+  "4": 29
+ }
+}

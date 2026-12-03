@@ -1,0 +1,30 @@
+[05:21:58 UTC] waiting for seed 7 (S4 epochs 9-14) to finish
+[05:28:51 UTC] waiting for seed 7 (S4 epochs 9-14) to finish
+[05:53:42 UTC] waiting for seed 7 (S4 epochs 9-14) to finish
+[05:55:51 UTC] waiting for seed 7 (S4 epochs 9-14) to finish
+[06:58:57 UTC] seed 7 done: 45 epochs, selected epoch 30 -> 30
+[06:58:58 UTC] copied seed 7 (S4 e14 checkpoint, best epoch 30) into outputs/study/seed7_s5
+[06:58:58 UTC] seed 7 stage 5 (s5_correct, 14 epochs, no early stopping) starting
+[10:55:41 UTC] seed 7 stage 5 done: run best epoch 30 (60 history rows)
+[10:55:41 UTC] backed up seed 2024 epoch-35 artefacts to outputs/study/seed2024/pre_ext45
+[10:55:41 UTC] resuming seed 2024 from the epoch-43 checkpoint (epochs 44-45)
+[11:34:06 UTC] seed 2024 done: 45 epochs, selected epoch 35 -> 35
+[11:34:06 UTC] seed 7 selected checkpoint unchanged (epoch 30): evaluations stay valid
+[11:34:06 UTC] seed 2024 selected checkpoint unchanged (epoch 35): evaluations, design A stay valid
+[11:44:05 UTC] stage 5 best: eval val done
+[12:08:06 UTC] stage 5 best: eval test done
+[12:15:40 UTC] stage 5 best: eval external done
+[12:15:45 UTC] stage 5 best: error analysis written
+[12:28:01 UTC] stage 5 avg: eval val done
+[12:53:47 UTC] stage 5 avg: eval test done
+[13:01:02 UTC] stage 5 avg: eval external done
+[13:01:07 UTC] stage 5 avg: error analysis written
+[13:01:46 UTC] comparison seed 7 (R7) vs stage 5 best vs stage 5 average written -> outputs/study/seed_comparison_seed7_s5
+[13:01:46 UTC] run_all relaunched (pid 461714)
+[13:01:46 UTC] design A seed 7: extracting embeddings
+[14:18:00 UTC] design A seed 7: done -> outputs/study/seed7/fellow_head
+[14:18:42 UTC] comparison 1337 vs 2024 vs 7 (model decoder) written
+[14:19:12 UTC] comparison (design A heads) written
+[14:20:08 UTC] design A ensemble: balanced decoder fitted
+[14:20:44 UTC] comparison incl. design A ensemble written
+[14:20:44 UTC] done

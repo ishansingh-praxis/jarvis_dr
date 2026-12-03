@@ -1,0 +1,357 @@
+[10:12:06] ==============================================================================
+[10:12:06] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[10:12:07] installing missing packages: ['torch', 'torchvision', 'timm', 'pandas', 'scikit-learn', 'matplotlib', 'huggingface_hub']
+[10:12:36] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[10:12:36] disk: 256 GB free in /home/retfound-laft-xai-dr/data, estimated need 81 GB
+[10:18:45] ==============================================================================
+[10:18:45] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[10:18:46] installing missing packages: ['timm', 'opencv-python-headless', 'scikit-learn', 'scipy', 'matplotlib', 'openpyxl']
+[10:18:59] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[10:18:59] disk: 256 GB free in /home/retfound-laft-xai-dr/data, estimated need 81 GB
+[10:19:11] ==============================================================================
+[10:19:11] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[10:19:13] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[10:19:13] disk: 256 GB free in /home/retfound-laft-xai-dr/data, estimated need 81 GB
+[10:19:14] PROBLEM: EyePACS is not downloaded and Kaggle credentials are missing: set KAGGLE_API_TOKEN (new-style token) or KAGGLE_USERNAME and KAGGLE_KEY (Kaggle -> Settings -> API)
+[10:19:14] PROBLEM: RETFound weights are missing and HF_TOKEN is not set: request access to YukunZhou/RETFound_mae_natureCFP on HuggingFace, create a read token, export HF_TOKEN
+[10:19:14] preflight FAILED (2 problem(s)) - nothing was started.
+[10:19:19] ==============================================================================
+[10:19:19] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[10:19:21] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[10:19:21] disk: 256 GB free in /home/retfound-laft-xai-dr/data, estimated need 81 GB
+[10:19:21] PROBLEM: EyePACS is not downloaded and Kaggle credentials are missing: set KAGGLE_API_TOKEN (new-style token) or KAGGLE_USERNAME and KAGGLE_KEY (Kaggle -> Settings -> API)
+[10:19:21] PROBLEM: RETFound weights are missing and HF_TOKEN is not set: request access to YukunZhou/RETFound_mae_natureCFP on HuggingFace, create a read token, export HF_TOKEN
+[10:19:21] preflight FAILED (2 problem(s)) - nothing was started.
+[10:22:27] ==============================================================================
+[10:22:27] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[10:22:29] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[10:22:29] disk: 256 GB free in /home/retfound-laft-xai-dr/data, estimated need 81 GB
+[10:22:29] preflight OK
+[10:22:41] ==============================================================================
+[10:22:41] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[10:22:43] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[10:22:43] disk: 256 GB free in /home/retfound-laft-xai-dr/data, estimated need 81 GB
+[10:22:44] preflight OK
+[10:22:44] == selftest: architecture self-test (all blocks on synthetic tensors)
+[10:22:59]    selftest: OK in 15.5s
+[10:22:59] == download_eyepacs: download EyePACS (1024 px mirror, ~7.8 GB)
+[10:23:43]    download_eyepacs: failed (rc=1), retry 1/2 in 20 s
+[10:24:48]    download_eyepacs: failed (rc=1), retry 2/2 in 20 s
+[10:25:52]    download_eyepacs: FAILED in 172.8s
+[10:25:52] !! critical step 'download_eyepacs' failed - see /home/retfound-laft-xai-dr/outputs/study/logs/download_eyepacs.log. Fix the cause and re-run the SAME command: finished steps are skipped and training resumes from its checkpoint.
+[10:25:52] == final_stats: final statistics: patient-level CIs, validation-fitted decoders, screening, seed stability   [optional]
+[10:25:52]    final_stats: FAILED in 0.0s (FileNotFoundError: no validation predictions in /home/retfound-laft-xai-dr/outputs/study/seed1337 - the evaluation step that writes them has not completed (see its log under /home/retfound-laft-xai-dr/outputs/study/logs))
+[10:25:52] == paper_tables: per-stage / best-value tables and the score-vs-time figure   [optional]
+[10:25:52]    paper_tables: FAILED in 0.3s
+[10:25:52] == parameters: master parameter log (every parameter, with provenance)   [optional]
+[10:25:57]    parameters: OK in 4.4s
+[10:25:57] == report: PDF report + CSV tables   [optional]
+[10:25:58]    report: OK in 1.0s
+[10:25:58] index: /home/retfound-laft-xai-dr/outputs/study/RESULTS_INDEX.md
+[11:04:19] ==============================================================================
+[11:04:19] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[11:04:21] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[11:04:21] disk: 256 GB free in /home/retfound-laft-xai-dr/data, estimated need 81 GB
+[11:04:21] preflight OK
+[11:04:21] == download_eyepacs: download EyePACS (1024 px mirror, ~7.8 GB)
+[11:04:41] interrupted - re-run the same command to resume
+[11:04:41] index: /home/retfound-laft-xai-dr/outputs/study/RESULTS_INDEX.md
+[11:59:14] ==============================================================================
+[11:59:14] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[11:59:15] installing missing packages: ['timm', 'opencv-python-headless', 'scikit-learn', 'scipy', 'matplotlib', 'openpyxl']
+[11:59:29] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[11:59:29] disk: 240 GB free in /home/retfound-laft-xai-dr/data, estimated need 81 GB
+[11:59:29] preflight OK
+[11:59:42] ==============================================================================
+[11:59:42] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[11:59:44] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[11:59:44] disk: 240 GB free in /home/retfound-laft-xai-dr/data, estimated need 81 GB
+[11:59:44] preflight OK
+[11:59:44] == selftest: already done (15.5s) - skipping
+[11:59:44] == download_eyepacs: download EyePACS (1024 px mirror, ~7.8 GB)
+[11:59:46]    download_eyepacs: OK in 1.5s
+[11:59:46] == download_retfound: download RETFound CFP weights (gated)
+[11:59:46]    download_retfound: OK in 0.0s
+[11:59:46] == download_lesions: download DDR lesion annotations   [optional]
+[11:59:47]    download_lesions: OK in 1.7s
+[11:59:47] == download_fdr26: download the FDR26 external cohort (Zenodo)   [optional]
+[12:00:34]    download_fdr26: failed (rc=1), retry 1/2 in 20 s
+[12:01:41]    download_fdr26: failed (rc=1), retry 2/2 in 20 s
+[12:02:47]    download_fdr26: FAILED in 179.6s
+[12:02:47] == preprocess: A1 quality gate + A2 field extraction + lesion priors + crop centres -> cache
+[12:19:19] ==============================================================================
+[12:19:19] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[12:19:21] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[12:19:21] disk: 199 GB free in /home/retfound-laft-xai-dr/data, estimated need 145 GB
+[12:19:22] preflight OK
+[12:19:22] == selftest: already done (15.5s) - skipping
+[12:19:22] == download_eyepacs: already done (1.5s) - skipping
+[12:19:22] == download_retfound: already done (0.0s) - skipping
+[12:19:22] == download_lesions: already done (1.7s) - skipping
+[12:19:22] == download_fdr26: download the FDR26 external cohort (Zenodo)   [optional]
+[12:20:08]    download_fdr26: failed (rc=1), retry 1/2 in 20 s
+[12:21:14]    download_fdr26: failed (rc=1), retry 2/2 in 20 s
+[12:22:21]    download_fdr26: FAILED in 179.0s
+[12:22:21] == preprocess: A1 quality gate + A2 field extraction + lesion priors + crop centres -> cache
+[13:02:10]    preprocess: OK in 2389.6s
+[13:02:10] == preprocess_external: preprocess the external cohort   [optional]
+[13:02:12]    preprocess_external: FAILED in 1.7s
+[13:02:12] == lesion_pretrain: pretrain the A3 lesion experts on real expert masks   [optional]
+[13:13:39]    lesion_pretrain: OK in 687.1s
+[13:13:39] == train_seed1337: staged training, seed 1337 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[13:46:20] ==============================================================================
+[13:46:20] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[13:46:23] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[13:46:23] disk: 120 GB free in /home/retfound-laft-xai-dr/data, estimated need 145 GB
+[13:46:23] PROBLEM: not enough disk: 120 GB free, ~145 GB needed (lower --limit or attach a bigger volume)
+[13:46:23] preflight FAILED (1 problem(s)) - nothing was started.
+[13:51:42] ==============================================================================
+[13:51:42] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[13:51:44] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[13:51:44] disk: 119 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[13:51:45] preflight OK
+[13:51:55] ==============================================================================
+[13:51:55] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[13:51:57] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[13:51:57] disk: 119 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[13:51:57] preflight OK
+[13:51:57] == selftest: already done (15.5s) - skipping
+[13:51:57] == download_eyepacs: already done (1.5s) - skipping
+[13:51:57] == download_retfound: already done (0.0s) - skipping
+[13:51:57] == download_lesions: already done (1.7s) - skipping
+[13:51:57] == download_fdr26: download the FDR26 external cohort (Zenodo)   [optional]
+[13:52:45]    download_fdr26: failed (rc=1), retry 1/2 in 20 s
+[13:53:53]    download_fdr26: failed (rc=1), retry 2/2 in 20 s
+[13:54:23]    download_fdr26: OK in 145.5s
+[13:54:23] == preprocess: already done (2389.6s) - skipping
+[13:54:23] == preprocess_external: preprocess the external cohort   [optional]
+[14:00:37]    preprocess_external: OK in 374.3s
+[14:00:37] == lesion_pretrain: already done (687.1s) - skipping
+[14:00:37] == train_seed1337: staged training, seed 1337 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[20:23:58]    train_seed1337: FAILED in 23000.4s
+[20:23:58] !! critical step 'train_seed1337' failed - see /home/retfound-laft-xai-dr/outputs/study/logs/train_seed1337.log. Fix the cause and re-run the SAME command: finished steps are skipped and training resumes from its checkpoint.
+[20:23:58] == final_stats: final statistics: patient-level CIs, validation-fitted decoders, screening, seed stability   [optional]
+[20:23:58]    final_stats: FAILED in 0.0s (FileNotFoundError: no validation predictions in /home/retfound-laft-xai-dr/outputs/study/seed1337 - the evaluation step that writes them has not completed (see its log under /home/retfound-laft-xai-dr/outputs/study/logs))
+[20:23:58] == paper_tables: per-stage / best-value tables and the score-vs-time figure   [optional]
+[20:23:59]    paper_tables: OK in 0.8s
+[20:23:59] index: /home/retfound-laft-xai-dr/outputs/study/RESULTS_INDEX.md
+[20:29:33] ==============================================================================
+[20:29:33] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[20:29:35] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[20:29:35] disk: 106 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[20:29:35] preflight OK
+[20:29:35] == selftest: already done (15.5s) - skipping
+[20:29:35] == download_eyepacs: already done (1.5s) - skipping
+[20:29:35] == download_retfound: already done (0.0s) - skipping
+[20:29:35] == download_lesions: already done (1.7s) - skipping
+[20:29:35] == download_fdr26: already done (145.5s) - skipping
+[20:29:35] == preprocess: already done (2389.6s) - skipping
+[20:29:35] == preprocess_external: already done (374.3s) - skipping
+[20:29:35] == lesion_pretrain: already done (687.1s) - skipping
+[20:29:35] == train_seed1337: staged training, seed 1337 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[00:49:54]    train_seed1337: OK in 15618.7s
+[00:49:54] == eval_val_seed1337: validation predictions, seed 1337
+[00:56:21]    eval_val_seed1337: OK in 386.7s
+[00:56:21] == eval_test_seed1337: full test evaluation, seed 1337 (38 parameters, XAI, robustness, deployment)
+[01:13:06]    eval_test_seed1337: OK in 1004.9s
+[01:13:06] == eval_external_seed1337: external cohort predictions, seed 1337   [optional]
+[01:17:18]    eval_external_seed1337: OK in 251.8s
+[01:17:18] == train_seed2024: staged training, seed 2024 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[02:43:37] ==============================================================================
+[02:43:37] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[02:43:39] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[02:43:39] disk: 105 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[02:43:39] preflight OK
+[02:43:39] == selftest: already done (15.5s) - skipping
+[02:43:39] == download_eyepacs: already done (1.5s) - skipping
+[02:43:39] == download_retfound: already done (0.0s) - skipping
+[02:43:39] == download_lesions: already done (1.7s) - skipping
+[02:43:39] == download_fdr26: already done (145.5s) - skipping
+[02:43:39] == preprocess: already done (2389.6s) - skipping
+[02:43:39] == preprocess_external: already done (374.3s) - skipping
+[02:43:39] == lesion_pretrain: already done (687.1s) - skipping
+[02:43:39] == train_seed1337: already done (15618.7s) - skipping
+[02:43:39] == eval_val_seed1337: already done (386.7s) - skipping
+[02:43:39] == eval_test_seed1337: full test evaluation, seed 1337 (38 parameters, XAI, robustness, deployment)
+[02:59:22] ==============================================================================
+[02:59:22] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[02:59:24] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[02:59:24] disk: 105 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[02:59:25] preflight OK
+[02:59:25] == selftest: already done (15.5s) - skipping
+[02:59:25] == download_eyepacs: already done (1.5s) - skipping
+[02:59:25] == download_retfound: already done (0.0s) - skipping
+[02:59:25] == download_lesions: already done (1.7s) - skipping
+[02:59:25] == download_fdr26: already done (145.5s) - skipping
+[02:59:25] == preprocess: already done (2389.6s) - skipping
+[02:59:25] == preprocess_external: already done (374.3s) - skipping
+[02:59:25] == lesion_pretrain: already done (687.1s) - skipping
+[02:59:25] == train_seed1337: staged training, seed 1337 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[03:08:21] ==============================================================================
+[03:08:21] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[03:08:23] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[03:08:23] disk: 103 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[03:08:23] preflight OK
+[03:08:23] == selftest: already done (15.5s) - skipping
+[03:08:23] == download_eyepacs: already done (1.5s) - skipping
+[03:08:23] == download_retfound: already done (0.0s) - skipping
+[03:08:23] == download_lesions: already done (1.7s) - skipping
+[03:08:23] == download_fdr26: already done (145.5s) - skipping
+[03:08:23] == preprocess: already done (2389.6s) - skipping
+[03:08:23] == preprocess_external: already done (374.3s) - skipping
+[03:08:23] == lesion_pretrain: already done (687.1s) - skipping
+[03:08:23] == train_seed1337: staged training, seed 1337 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[03:10:18] ==============================================================================
+[03:10:18] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[03:10:20] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[03:10:20] disk: 102 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[03:10:20] preflight OK
+[03:10:20] == train_predictions: training-split predictions (input to the label-noise pass)   [optional]
+[03:31:10]    train_predictions: OK in 1249.6s
+[03:31:10] == label_noise: flag probable label errors (review queue + sampling weights)   [optional]
+[03:31:11]    label_noise: OK in 1.4s
+[03:31:11] index: /home/retfound-laft-xai-dr/outputs/study/RESULTS_INDEX.md
+[03:31:14] ==============================================================================
+[03:31:14] run 'study'  mode=FULL  seeds=[1337, 2024, 7]  data=/home/retfound-laft-xai-dr/data
+[03:31:16] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[03:31:16] disk: 102 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[03:31:16] preflight OK
+[03:31:16] == selftest: already done (15.5s) - skipping
+[03:31:16] == download_eyepacs: already done (1.5s) - skipping
+[03:31:16] == download_retfound: already done (0.0s) - skipping
+[03:31:16] == download_lesions: already done (1.7s) - skipping
+[03:31:16] == download_fdr26: already done (145.5s) - skipping
+[03:31:16] == preprocess: already done (2389.6s) - skipping
+[03:31:16] == preprocess_external: already done (374.3s) - skipping
+[03:31:16] == lesion_pretrain: already done (687.1s) - skipping
+[03:31:16] == train_seed1337: already done (15618.7s) - skipping
+[03:31:16] == eval_val_seed1337: already done (386.7s) - skipping
+[03:31:16] == eval_test_seed1337: full test evaluation, seed 1337 (38 parameters, XAI, robustness, deployment)
+[03:46:06]    eval_test_seed1337: OK in 890.1s
+[03:46:06] == eval_external_seed1337: already done (251.8s) - skipping
+[03:46:06] == train_seed2024: staged training, seed 2024 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[16:44:15]    train_seed2024: OK in 46689.0s
+[16:44:15] == eval_val_seed2024: validation predictions, seed 2024
+[16:50:49]    eval_val_seed2024: OK in 393.5s
+[16:50:49] == eval_test_seed2024: full test evaluation, seed 2024 (38 parameters, XAI, robustness, deployment)
+[17:06:13]    eval_test_seed2024: OK in 924.4s
+[17:06:13] == eval_external_seed2024: external cohort predictions, seed 2024   [optional]
+[17:10:22]    eval_external_seed2024: OK in 249.5s
+[17:10:22] == train_seed7: staged training, seed 7 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[17:10:26] ==============================================================================
+[17:10:26] run 'study'  mode=FULL  seeds=[7, 2024, 1337]  data=/home/retfound-laft-xai-dr/data
+[17:10:28] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[17:10:28] disk: 82 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[17:10:29] preflight OK
+[17:10:29] == selftest: already done (15.5s) - skipping
+[17:10:29] == download_eyepacs: already done (1.5s) - skipping
+[17:10:29] == download_retfound: already done (0.0s) - skipping
+[17:10:29] == download_lesions: already done (1.7s) - skipping
+[17:10:29] == download_fdr26: already done (145.5s) - skipping
+[17:10:29] == preprocess: already done (2389.6s) - skipping
+[17:10:29] == preprocess_external: already done (374.3s) - skipping
+[17:10:29] == lesion_pretrain: already done (687.1s) - skipping
+[17:10:29] == train_seed7: staged training, seed 7 (frozen -> LoRA -> unfreeze -> full -> decoupled head)
+[03:27:03]    train_seed7: OK in 36994.4s
+[03:27:03] == eval_val_seed7: validation predictions, seed 7
+[03:34:43]    eval_val_seed7: OK in 459.6s
+[03:34:43] == eval_test_seed7: full test evaluation, seed 7 (38 parameters, XAI, robustness, deployment)
+[03:49:58]    eval_test_seed7: OK in 915.6s
+[03:49:58] == eval_external_seed7: external cohort predictions, seed 7   [optional]
+[03:54:07]    eval_external_seed7: OK in 248.7s
+[03:54:07] == train_seed2024: already done (46689.0s) - skipping
+[03:54:07] == eval_val_seed2024: already done (393.5s) - skipping
+[03:54:07] == eval_test_seed2024: already done (924.4s) - skipping
+[03:54:07] == eval_external_seed2024: already done (249.5s) - skipping
+[03:54:07] == train_seed1337: already done (15618.7s) - skipping
+[03:54:07] == eval_val_seed1337: already done (386.7s) - skipping
+[03:54:07] == eval_test_seed1337: already done (890.1s) - skipping
+[03:54:07] == eval_external_seed1337: already done (251.8s) - skipping
+[03:54:07] == screening: screening triage: validation-selected thresholds on test   [optional]
+[05:12:48]    screening: OK in 4721.2s
+[05:12:48] == xai_expert_masks: XAI faithfulness against held-out expert lesion masks   [optional]
+[13:01:47] ==============================================================================
+[13:01:47] run 'study'  mode=FULL  seeds=[7, 2024, 1337]  data=/home/retfound-laft-xai-dr/data
+[13:01:49] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[13:01:49] disk: 25 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[13:01:50] preflight OK
+[13:01:50] == selftest: already done (15.5s) - skipping
+[13:01:50] == download_eyepacs: already done (1.5s) - skipping
+[13:01:50] == download_retfound: already done (0.0s) - skipping
+[13:01:50] == download_lesions: already done (1.7s) - skipping
+[13:01:50] == download_fdr26: already done (145.5s) - skipping
+[13:01:50] == preprocess: already done (2389.6s) - skipping
+[13:01:50] == preprocess_external: already done (374.3s) - skipping
+[13:01:50] == lesion_pretrain: already done (687.1s) - skipping
+[13:01:50] == train_seed7: already done (36994.4s) - skipping
+[13:01:50] == eval_val_seed7: already done (459.6s) - skipping
+[13:01:50] == eval_test_seed7: already done (915.6s) - skipping
+[13:01:50] == eval_external_seed7: already done (248.7s) - skipping
+[13:01:50] == train_seed2024: already done (46689.0s) - skipping
+[13:01:50] == eval_val_seed2024: already done (393.5s) - skipping
+[13:01:50] == eval_test_seed2024: already done (924.4s) - skipping
+[13:01:50] == eval_external_seed2024: already done (249.5s) - skipping
+[13:01:50] == train_seed1337: already done (15618.7s) - skipping
+[13:01:50] == eval_val_seed1337: already done (386.7s) - skipping
+[13:01:50] == eval_test_seed1337: already done (890.1s) - skipping
+[13:01:50] == eval_external_seed1337: already done (251.8s) - skipping
+[13:01:50] == screening: already done (4721.2s) - skipping
+[13:01:50] == xai_expert_masks: XAI faithfulness against held-out expert lesion masks   [optional]
+[13:16:59]    xai_expert_masks: OK in 909.0s
+[13:16:59] == train_predictions: training-split predictions (input to the label-noise pass)   [optional]
+[14:12:39]    train_predictions: OK in 3340.7s
+[14:12:39] == label_noise: already done (1.4s) - skipping
+[14:12:39] == comparison: matched-budget baselines and ablations (incl. plain RETFound)   [optional]
+[07:56:41] ==============================================================================
+[07:56:41] run 'study'  mode=FULL  seeds=[7, 2024, 1337]  data=/home/retfound-laft-xai-dr/data
+[07:56:42] installing missing packages: ['timm', 'opencv-python-headless', 'scikit-learn', 'scipy', 'matplotlib', 'openpyxl']
+[07:56:55] device: {'cuda': True, 'name': 'NVIDIA A100-SXM4-80GB', 'mem_gb': 85.1, 'count': 1, 'bf16': True}
+[07:56:55] disk: 24 GB free in /home/retfound-laft-xai-dr/data, estimated need 18 GB (existing dataset/cache already counted)
+[07:56:56] preflight OK
+[07:56:56] == selftest: already done (15.5s) - skipping
+[07:56:56] == download_eyepacs: already done (1.5s) - skipping
+[07:56:56] == download_retfound: already done (0.0s) - skipping
+[07:56:56] == download_lesions: already done (1.7s) - skipping
+[07:56:56] == download_fdr26: already done (145.5s) - skipping
+[07:56:56] == preprocess: already done (2389.6s) - skipping
+[07:56:56] == preprocess_external: already done (374.3s) - skipping
+[07:56:56] == lesion_pretrain: already done (687.1s) - skipping
+[07:56:56] == train_seed7: already done (36994.4s) - skipping
+[07:56:56] == eval_val_seed7: already done (459.6s) - skipping
+[07:56:56] == eval_test_seed7: already done (915.6s) - skipping
+[07:56:56] == eval_external_seed7: already done (248.7s) - skipping
+[07:56:56] == train_seed2024: already done (46689.0s) - skipping
+[07:56:56] == eval_val_seed2024: already done (393.5s) - skipping
+[07:56:56] == eval_test_seed2024: already done (924.4s) - skipping
+[07:56:56] == eval_external_seed2024: already done (249.5s) - skipping
+[07:56:56] == train_seed1337: already done (15618.7s) - skipping
+[07:56:56] == eval_val_seed1337: already done (386.7s) - skipping
+[07:56:56] == eval_test_seed1337: already done (890.1s) - skipping
+[07:56:56] == eval_external_seed1337: already done (251.8s) - skipping
+[07:56:56] == screening: already done (4721.2s) - skipping
+[07:56:56] == xai_expert_masks: already done (909.0s) - skipping
+[07:56:56] == train_predictions: already done (3340.7s) - skipping
+[07:56:56] == label_noise: already done (1.4s) - skipping
+[07:56:56] == comparison: matched-budget baselines and ablations (incl. plain RETFound)   [optional]
+[07:59:16]    comparison: OK in 140.1s
+[07:59:16] == ensemble_val: average val probabilities over seeds   [optional]
+[07:59:18]    ensemble_val: OK in 2.3s
+[07:59:18] == ensemble_test: average test probabilities over seeds   [optional]
+[07:59:20]    ensemble_test: OK in 2.1s
+[07:59:20] == ensemble_external: average external probabilities over seeds   [optional]
+[07:59:22]    ensemble_external: OK in 2.2s
+[07:59:22] == final_ensemble: final statistics on the seed ensemble (decoders fitted on the ensemble's validation)   [optional]
+[08:00:00]    final_ensemble: OK in 37.4s
+[08:00:00] == final_stats: final statistics: patient-level CIs, validation-fitted decoders, screening, seed stability   [optional]
+[08:00:37]    final_stats: OK in 37.5s
+[08:00:37] == fellow_eye_decoder: fellow-eye + threshold decoder (balanced 0.6*QWK + 0.4*F1, fitted on validation) per seed and ensemble   [optional]
+[08:04:02]    fellow_eye_decoder: OK in 204.5s
+[08:04:02] == matched_stats: matched-budget paired comparison with Holm correction   [optional]
+[08:05:24]    matched_stats: OK in 82.6s
+[08:05:24] == paper_tables: per-stage / best-value tables and the score-vs-time figure   [optional]
+[08:05:25]    paper_tables: OK in 0.7s
+[08:05:25] == parameters: master parameter log (every parameter, with provenance)   [optional]
+[08:05:29]    parameters: OK in 3.8s
+[08:05:29] == report: PDF report + CSV tables   [optional]
+[08:05:33]    report: OK in 4.5s
+[08:05:33] index: /home/retfound-laft-xai-dr/outputs/study/RESULTS_INDEX.md

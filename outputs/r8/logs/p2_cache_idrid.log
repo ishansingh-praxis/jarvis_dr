@@ -1,0 +1,7 @@
+[idrid] 516 graded images, 0 labelled images with no file
+[r8 cache] idrid: 516 images, 516 patients, split {'test': 516}
+[A1] reusing quality reference /home/retfound-laft-xai-dr/data/cache_r8/eyepacs/quality_reference.json
+[r8 cache] 0 rows already done, 516 to process with 5 workers
+  500/516  0.9 img/s  eta 0.3 min
+[r8 cache] done: 516 ok, 0 failed, 9.5 min -> /home/retfound-laft-xai-dr/data/cache_r8/idrid
+[r8 cache] quality decisions: {'enhance': 433, 'accept': 80, 'retake': 3}

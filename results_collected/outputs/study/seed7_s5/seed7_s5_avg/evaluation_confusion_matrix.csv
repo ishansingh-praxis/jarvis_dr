@@ -1,0 +1,6 @@
+true_grade,pred_No DR,pred_Mild,pred_Moderate,pred_Severe,pred_PDR
+No DR,2778,778,304,11,7
+Mild,197,97,67,7,0
+Moderate,100,175,316,157,34
+Severe,2,9,20,66,28
+PDR,3,2,7,24,77

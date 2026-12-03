@@ -1,0 +1,10 @@
+[ensemble] 3 members, 5267 images -> outputs/study/ensemble_fellowhead/predictions_val_fellowhead.npz
+[ensemble] QWK members [0.748, 0.7532, 0.7512]  ensemble 0.7617 (raw CORAL decode; final cut-points are fitted later)
+[ensemble] 3 members, 5266 images -> outputs/study/ensemble_fellowhead/predictions_test_fellowhead.npz
+[ensemble] QWK members [0.7247, 0.7336, 0.7313]  ensemble 0.7401 (raw CORAL decode; final cut-points are fitted later)
+[decoder] test model_decoder              QWK 0.7401 acc 0.7717 F1 0.5418 recall [0.9, 0.14, 0.48, 0.64, 0.56]
+[decoder] test balanced_thresholds        QWK 0.7435 acc 0.7687 F1 0.5376 recall [0.9, 0.14, 0.47, 0.54, 0.58]
+[decoder] test balanced_fellow_eye        QWK 0.7466 acc 0.7649 F1 0.5385 recall [0.9, 0.16, 0.46, 0.55, 0.58]
+[decoder] test qwk_only_thresholds        QWK 0.7512 acc 0.7397 F1 0.4568 recall [0.9, 0.17, 0.25, 0.44, 0.73]
+[decoder] test qwk_only_fellow_eye        QWK 0.7551 acc 0.7533 F1 0.4968 recall [0.92, 0.14, 0.26, 0.74, 0.6]
+[saved] outputs/study/ensemble_fellowhead/decoder_on_fellowhead.json

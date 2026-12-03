@@ -1,0 +1,436 @@
+
+===== 2026-12-02T14:12:39  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/07_compare_models.py --cache /home/retfound-laft-xai-dr/data/cache --epochs 6 --max-train 0 --batch-size 32 --image-size 224 --seed 7 --retfound-ckpt /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin --backbone vit_small_patch16_224 --out /home/retfound-laft-xai-dr/outputs/study/comparison --workers 12 --device auto
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 32, 'lr': 0.0003, 'seed': 7, 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+[skip] resnet18 already in outputs/study/comparison/comparison.json
+[skip] resnet50 already in outputs/study/comparison/comparison.json
+[skip] resnext50 already in outputs/study/comparison/comparison.json
+[skip] efficientnet_b0 already in outputs/study/comparison/comparison.json
+[skip] mobilenetv3_large already in outputs/study/comparison/comparison.json
+[skip] regnety_016 already in outputs/study/comparison/comparison.json
+[skip] convnext_tiny already in outputs/study/comparison/comparison.json
+[skip] densenet121 already in outputs/study/comparison/comparison.json
+[skip] vit_tiny already in outputs/study/comparison/comparison.json
+[skip] vit_small already in outputs/study/comparison/comparison.json
+[skip] vit_base already in outputs/study/comparison/comparison.json
+[skip] deit_small already in outputs/study/comparison/comparison.json
+[skip] swin_tiny already in outputs/study/comparison/comparison.json
+[skip] dinov2_small already in outputs/study/comparison/comparison.json
+[skip] vit_small_linear already in outputs/study/comparison/comparison.json
+[skip] vit_small_lora already in outputs/study/comparison/comparison.json
+[skip] retfound_full already in outputs/study/comparison/comparison.json
+[skip] retfound_linear already in outputs/study/comparison/comparison.json
+
+[run] complete (proposed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 874.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 77.53 GiB is allocated by PyTorch, and 362.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_moe (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 872.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.95 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_fusion (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 872.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.95 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_ordinal (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 872.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.95 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_hierarchical (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 872.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.95 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_xai (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 872.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.95 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_allora (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 882.69 MiB is free. Including non-PyTorch memory, this process has 78.37 GiB memory in use. Of the allocated memory 72.95 GiB is allocated by PyTorch, and 4.92 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_local (proposed)
+      acc=0.6869 QWK=0.6429 refAUC=0.8676 trainable=13,605,747 (18.05 min)
+
+[run] abl_no_alpp (proposed)
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 944.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.30 GiB is allocated by PyTorch, and 5.51 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_bidirectional (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 944.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.87 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_crop_moe (proposed)
+      acc=0.7940 QWK=0.7746 refAUC=0.9204 trainable=13,605,747 (70.41 min)
+
+[run] abl_fixed_loss_weights (proposed)
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 942.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.87 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_ladder_fix (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 942.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.87 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_lesion_gate (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 942.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.87 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+====================================================================================================
+model                  family           acc     QWK  refAUC      F1     ECE    trainable    min
+----------------------------------------------------------------------------------------------------
+abl_no_crop_moe        Proposed      0.7940  0.7746  0.9204  0.5400  0.0381   13,605,747   70.4
+regnety_016            CNN           0.7697  0.6502  0.8830  0.4987  0.0361   10,317,875   19.1
+abl_no_local           Proposed      0.6869  0.6429  0.8676  0.4777  0.0733   13,605,747   18.1
+densenet121            CNN           0.7334  0.6359  0.8698  0.4737  0.0633    6,958,981   19.1
+resnext50              CNN           0.7425  0.6288  0.8829  0.4729  0.0394   22,990,149   19.7
+mobilenetv3_large      CNN           0.7467  0.6242  0.8620  0.4786  0.0286    4,208,437   18.4
+efficientnet_b0        CNN           0.7472  0.6061  0.8633  0.4789  0.0462    4,013,953   19.5
+vit_small_lora         Adaptation    0.7431  0.5802  0.8452  0.4613  0.1145      223,109   18.8
+resnet50               CNN           0.7093  0.5712  0.8548  0.4562  0.0381   23,518,277   11.1
+resnet18               CNN           0.7110  0.5603  0.8257  0.4284  0.0613   11,179,077   11.4
+vit_small_linear       Adaptation    0.7341  0.4736  0.7986  0.3932  0.2368        1,925   19.4
+vit_tiny               Transformer   0.7100  0.3266  0.7307  0.3135  0.2397    5,525,381   18.9
+retfound_linear        Foundation    0.7051  0.2315  0.6962  0.2752  0.3123        5,125   20.4
+vit_small              Transformer   0.6692  0.1560  0.6251  0.2425  0.2707   21,667,589   20.0
+retfound_full          Foundation    0.7112  0.1179  0.6353  0.2219  0.3126  303,306,757  115.3
+vit_base               Transformer   0.7364  0.0000  0.5545  0.1696  0.3006   85,802,501   23.3
+convnext_tiny          CNN           0.7364  0.0000  0.5171  0.1696  0.3532   27,823,973   24.5
+deit_small             Transformer   0.7364  0.0000  0.4909  0.1696  0.3398   21,667,589   18.9
+swin_tiny              Transformer   0.7364  0.0000  0.4944  0.1696  0.3289   27,523,199   21.2
+dinov2_small           Transformer   0.7364  0.0000  0.5526  0.1696  0.3786   21,630,725   23.0
+====================================================================================================
+20 models compared | saved to outputs/study/comparison/comparison.json
+
+[significance] 'complete' has no cached predictions yet - run it (or don't --only exclude it) to get the significance table.
+
+[FAILED ENTRIES] 12: complete (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_moe (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_fusion (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_ordinal (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_hierarchical (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_xai (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_allora (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_alpp (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_bidirectional (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_fixed_loss_weights (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_ladder_fix (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_lesion_gate (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53)
+the headline entry 'complete' produced no predictions - see the errors above
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 16, 'lr': 0.0003, 'seed': 7, 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+
+[run] complete (proposed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+      acc=0.7526 QWK=0.7405 refAUC=0.9159 trainable=13,617,267 (135.02 min)
+
+====================================================================================================
+model                  family           acc     QWK  refAUC      F1     ECE    trainable    min
+----------------------------------------------------------------------------------------------------
+abl_no_crop_moe        Proposed      0.7940  0.7746  0.9204  0.5400  0.0381   13,605,747   70.4
+complete               Proposed      0.7526  0.7405  0.9159  0.5154  0.0573   13,617,267  135.0
+regnety_016            CNN           0.7697  0.6502  0.8830  0.4987  0.0361   10,317,875   19.1
+abl_no_local           Proposed      0.6869  0.6429  0.8676  0.4777  0.0733   13,605,747   18.1
+densenet121            CNN           0.7334  0.6359  0.8698  0.4737  0.0633    6,958,981   19.1
+resnext50              CNN           0.7425  0.6288  0.8829  0.4729  0.0394   22,990,149   19.7
+mobilenetv3_large      CNN           0.7467  0.6242  0.8620  0.4786  0.0286    4,208,437   18.4
+efficientnet_b0        CNN           0.7472  0.6061  0.8633  0.4789  0.0462    4,013,953   19.5
+vit_small_lora         Adaptation    0.7431  0.5802  0.8452  0.4613  0.1145      223,109   18.8
+resnet50               CNN           0.7093  0.5712  0.8548  0.4562  0.0381   23,518,277   11.1
+resnet18               CNN           0.7110  0.5603  0.8257  0.4284  0.0613   11,179,077   11.4
+vit_small_linear       Adaptation    0.7341  0.4736  0.7986  0.3932  0.2368        1,925   19.4
+vit_tiny               Transformer   0.7100  0.3266  0.7307  0.3135  0.2397    5,525,381   18.9
+retfound_linear        Foundation    0.7051  0.2315  0.6962  0.2752  0.3123        5,125   20.4
+vit_small              Transformer   0.6692  0.1560  0.6251  0.2425  0.2707   21,667,589   20.0
+retfound_full          Foundation    0.7112  0.1179  0.6353  0.2219  0.3126  303,306,757  115.3
+vit_base               Transformer   0.7364  0.0000  0.5545  0.1696  0.3006   85,802,501   23.3
+convnext_tiny          CNN           0.7364  0.0000  0.5171  0.1696  0.3532   27,823,973   24.5
+deit_small             Transformer   0.7364  0.0000  0.4909  0.1696  0.3398   21,667,589   18.9
+swin_tiny              Transformer   0.7364  0.0000  0.4944  0.1696  0.3289   27,523,199   21.2
+dinov2_small           Transformer   0.7364  0.0000  0.5526  0.1696  0.3786   21,630,725   23.0
+====================================================================================================
+21 models compared | saved to outputs/study/comparison/comparison.json
+
+====================================================================================================
+PAIRED BOOTSTRAP SIGNIFICANCE - QWK(complete) - QWK(other), 2000 resamples, same test images
+----------------------------------------------------------------------------------------------------
+vs                      QWK complete  QWK other    delta             95% CI        p   sig?
+abl_no_crop_moe               0.7405     0.7746  -0.0341  [-0.0502,-0.0190]   0.0000    yes
+regnety_016                   0.7405     0.6502  +0.0903  [+0.0654,+0.1149]   0.0000    yes
+abl_no_local                  0.7405     0.6429  +0.0977  [+0.0805,+0.1162]   0.0000    yes
+densenet121                   0.7405     0.6359  +0.1047  [+0.0826,+0.1277]   0.0000    yes
+resnext50                     0.7405     0.6288  +0.1117  [+0.0887,+0.1356]   0.0000    yes
+mobilenetv3_large             0.7405     0.6242  +0.1164  [+0.0916,+0.1399]   0.0000    yes
+efficientnet_b0               0.7405     0.6061  +0.1344  [+0.1110,+0.1613]   0.0000    yes
+vit_small_lora                0.7405     0.5802  +0.1603  [+0.1351,+0.1871]   0.0000    yes
+resnet50                      0.7405     0.5712  +0.1693  [+0.1444,+0.1958]   0.0000    yes
+resnet18                      0.7405     0.5603  +0.1802  [+0.1542,+0.2079]   0.0000    yes
+vit_small_linear              0.7405     0.4736  +0.2669  [+0.2355,+0.3002]   0.0000    yes
+vit_tiny                      0.7405     0.3266  +0.4139  [+0.3766,+0.4497]   0.0000    yes
+retfound_linear               0.7405     0.2315  +0.5090  [+0.4721,+0.5487]   0.0000    yes
+vit_small                     0.7405     0.1560  +0.5845  [+0.5473,+0.6204]   0.0000    yes
+retfound_full                 0.7405     0.1179  +0.6226  [+0.5838,+0.6611]   0.0000    yes
+vit_base                      0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+convnext_tiny                 0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+deit_small                    0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+swin_tiny                     0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+dinov2_small                  0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+====================================================================================================
+'complete' is significantly BETTER than 19/20 other entries, significantly WORSE than 1/20, and not significantly different from the rest.
+saved to outputs/study/comparison/significance.json
+
+[FAILED ENTRIES] 11: abl_no_moe (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_fusion (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_ordinal (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_hierarchical (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_xai (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_allora (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_alpp (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_bidirectional (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_fixed_loss_weights (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_ladder_fix (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_lesion_gate (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53)
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 16, 'lr': 0.0003, 'seed': 7, 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+
+[run] abl_no_moe (proposed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 784.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 462.69 MiB is free. Including non-PyTorch memory, this process has 78.79 GiB memory in use. Of the allocated memory 78.24 GiB is allocated by PyTorch, and 44.01 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+====================================================================================================
+model                  family           acc     QWK  refAUC      F1     ECE    trainable    min
+----------------------------------------------------------------------------------------------------
+abl_no_crop_moe        Proposed      0.7940  0.7746  0.9204  0.5400  0.0381   13,605,747   70.4
+complete               Proposed      0.7526  0.7405  0.9159  0.5154  0.0573   13,617,267  135.0
+regnety_016            CNN           0.7697  0.6502  0.8830  0.4987  0.0361   10,317,875   19.1
+abl_no_local           Proposed      0.6869  0.6429  0.8676  0.4777  0.0733   13,605,747   18.1
+densenet121            CNN           0.7334  0.6359  0.8698  0.4737  0.0633    6,958,981   19.1
+resnext50              CNN           0.7425  0.6288  0.8829  0.4729  0.0394   22,990,149   19.7
+mobilenetv3_large      CNN           0.7467  0.6242  0.8620  0.4786  0.0286    4,208,437   18.4
+efficientnet_b0        CNN           0.7472  0.6061  0.8633  0.4789  0.0462    4,013,953   19.5
+vit_small_lora         Adaptation    0.7431  0.5802  0.8452  0.4613  0.1145      223,109   18.8
+resnet50               CNN           0.7093  0.5712  0.8548  0.4562  0.0381   23,518,277   11.1
+resnet18               CNN           0.7110  0.5603  0.8257  0.4284  0.0613   11,179,077   11.4
+vit_small_linear       Adaptation    0.7341  0.4736  0.7986  0.3932  0.2368        1,925   19.4
+vit_tiny               Transformer   0.7100  0.3266  0.7307  0.3135  0.2397    5,525,381   18.9
+retfound_linear        Foundation    0.7051  0.2315  0.6962  0.2752  0.3123        5,125   20.4
+vit_small              Transformer   0.6692  0.1560  0.6251  0.2425  0.2707   21,667,589   20.0
+retfound_full          Foundation    0.7112  0.1179  0.6353  0.2219  0.3126  303,306,757  115.3
+vit_base               Transformer   0.7364  0.0000  0.5545  0.1696  0.3006   85,802,501   23.3
+convnext_tiny          CNN           0.7364  0.0000  0.5171  0.1696  0.3532   27,823,973   24.5
+deit_small             Transformer   0.7364  0.0000  0.4909  0.1696  0.3398   21,667,589   18.9
+swin_tiny              Transformer   0.7364  0.0000  0.4944  0.1696  0.3289   27,523,199   21.2
+dinov2_small           Transformer   0.7364  0.0000  0.5526  0.1696  0.3786   21,630,725   23.0
+====================================================================================================
+21 models compared | saved to outputs/study/comparison/comparison.json
+
+====================================================================================================
+PAIRED BOOTSTRAP SIGNIFICANCE - QWK(complete) - QWK(other), 2000 resamples, same test images
+----------------------------------------------------------------------------------------------------
+vs                      QWK complete  QWK other    delta             95% CI        p   sig?
+abl_no_crop_moe               0.7405     0.7746  -0.0341  [-0.0502,-0.0190]   0.0000    yes
+regnety_016                   0.7405     0.6502  +0.0903  [+0.0654,+0.1149]   0.0000    yes
+abl_no_local                  0.7405     0.6429  +0.0977  [+0.0805,+0.1162]   0.0000    yes
+densenet121                   0.7405     0.6359  +0.1047  [+0.0826,+0.1277]   0.0000    yes
+resnext50                     0.7405     0.6288  +0.1117  [+0.0887,+0.1356]   0.0000    yes
+mobilenetv3_large             0.7405     0.6242  +0.1164  [+0.0916,+0.1399]   0.0000    yes
+efficientnet_b0               0.7405     0.6061  +0.1344  [+0.1110,+0.1613]   0.0000    yes
+vit_small_lora                0.7405     0.5802  +0.1603  [+0.1351,+0.1871]   0.0000    yes
+resnet50                      0.7405     0.5712  +0.1693  [+0.1444,+0.1958]   0.0000    yes
+resnet18                      0.7405     0.5603  +0.1802  [+0.1542,+0.2079]   0.0000    yes
+vit_small_linear              0.7405     0.4736  +0.2669  [+0.2355,+0.3002]   0.0000    yes
+vit_tiny                      0.7405     0.3266  +0.4139  [+0.3766,+0.4497]   0.0000    yes
+retfound_linear               0.7405     0.2315  +0.5090  [+0.4721,+0.5487]   0.0000    yes
+vit_small                     0.7405     0.1560  +0.5845  [+0.5473,+0.6204]   0.0000    yes
+retfound_full                 0.7405     0.1179  +0.6226  [+0.5838,+0.6611]   0.0000    yes
+vit_base                      0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+convnext_tiny                 0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+deit_small                    0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+swin_tiny                     0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+dinov2_small                  0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+====================================================================================================
+'complete' is significantly BETTER than 19/20 other entries, significantly WORSE than 1/20, and not significantly different from the rest.
+saved to outputs/study/comparison/significance.json
+
+[FAILED ENTRIES] 11: abl_no_moe (OutOfMemoryError: CUDA out of memory. Tried to allocate 784.), abl_no_fusion (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_ordinal (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_hierarchical (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_xai (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_allora (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_alpp (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_bidirectional (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_fixed_loss_weights (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_ladder_fix (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_lesion_gate (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53)
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 16, 'lr': 0.0003, 'seed': 7, 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+
+[run] abl_no_fusion (proposed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+      acc=0.7514 QWK=0.7311 refAUC=0.9128 trainable=13,617,267 (134.17 min)
+
+====================================================================================================
+model                  family           acc     QWK  refAUC      F1     ECE    trainable    min
+----------------------------------------------------------------------------------------------------
+abl_no_crop_moe        Proposed      0.7940  0.7746  0.9204  0.5400  0.0381   13,605,747   70.4
+complete               Proposed      0.7526  0.7405  0.9159  0.5154  0.0573   13,617,267  135.0
+abl_no_fusion          Proposed      0.7514  0.7311  0.9128  0.4774  0.0692   13,617,267  134.2
+regnety_016            CNN           0.7697  0.6502  0.8830  0.4987  0.0361   10,317,875   19.1
+abl_no_local           Proposed      0.6869  0.6429  0.8676  0.4777  0.0733   13,605,747   18.1
+densenet121            CNN           0.7334  0.6359  0.8698  0.4737  0.0633    6,958,981   19.1
+resnext50              CNN           0.7425  0.6288  0.8829  0.4729  0.0394   22,990,149   19.7
+mobilenetv3_large      CNN           0.7467  0.6242  0.8620  0.4786  0.0286    4,208,437   18.4
+efficientnet_b0        CNN           0.7472  0.6061  0.8633  0.4789  0.0462    4,013,953   19.5
+vit_small_lora         Adaptation    0.7431  0.5802  0.8452  0.4613  0.1145      223,109   18.8
+resnet50               CNN           0.7093  0.5712  0.8548  0.4562  0.0381   23,518,277   11.1
+resnet18               CNN           0.7110  0.5603  0.8257  0.4284  0.0613   11,179,077   11.4
+vit_small_linear       Adaptation    0.7341  0.4736  0.7986  0.3932  0.2368        1,925   19.4
+vit_tiny               Transformer   0.7100  0.3266  0.7307  0.3135  0.2397    5,525,381   18.9
+retfound_linear        Foundation    0.7051  0.2315  0.6962  0.2752  0.3123        5,125   20.4
+vit_small              Transformer   0.6692  0.1560  0.6251  0.2425  0.2707   21,667,589   20.0
+retfound_full          Foundation    0.7112  0.1179  0.6353  0.2219  0.3126  303,306,757  115.3
+vit_base               Transformer   0.7364  0.0000  0.5545  0.1696  0.3006   85,802,501   23.3
+convnext_tiny          CNN           0.7364  0.0000  0.5171  0.1696  0.3532   27,823,973   24.5
+deit_small             Transformer   0.7364  0.0000  0.4909  0.1696  0.3398   21,667,589   18.9
+swin_tiny              Transformer   0.7364  0.0000  0.4944  0.1696  0.3289   27,523,199   21.2
+dinov2_small           Transformer   0.7364  0.0000  0.5526  0.1696  0.3786   21,630,725   23.0
+====================================================================================================
+22 models compared | saved to outputs/study/comparison/comparison.json
+
+====================================================================================================
+PAIRED BOOTSTRAP SIGNIFICANCE - QWK(complete) - QWK(other), 2000 resamples, same test images
+----------------------------------------------------------------------------------------------------
+vs                      QWK complete  QWK other    delta             95% CI        p   sig?
+abl_no_crop_moe               0.7405     0.7746  -0.0341  [-0.0502,-0.0190]   0.0000    yes
+abl_no_fusion                 0.7405     0.7311  +0.0094  [-0.0052,+0.0231]   0.1940     no
+regnety_016                   0.7405     0.6502  +0.0903  [+0.0654,+0.1149]   0.0000    yes
+abl_no_local                  0.7405     0.6429  +0.0977  [+0.0805,+0.1162]   0.0000    yes
+densenet121                   0.7405     0.6359  +0.1047  [+0.0826,+0.1277]   0.0000    yes
+resnext50                     0.7405     0.6288  +0.1117  [+0.0887,+0.1356]   0.0000    yes
+mobilenetv3_large             0.7405     0.6242  +0.1164  [+0.0916,+0.1399]   0.0000    yes
+efficientnet_b0               0.7405     0.6061  +0.1344  [+0.1110,+0.1613]   0.0000    yes
+vit_small_lora                0.7405     0.5802  +0.1603  [+0.1351,+0.1871]   0.0000    yes
+resnet50                      0.7405     0.5712  +0.1693  [+0.1444,+0.1958]   0.0000    yes
+resnet18                      0.7405     0.5603  +0.1802  [+0.1542,+0.2079]   0.0000    yes
+vit_small_linear              0.7405     0.4736  +0.2669  [+0.2355,+0.3002]   0.0000    yes
+vit_tiny                      0.7405     0.3266  +0.4139  [+0.3766,+0.4497]   0.0000    yes
+retfound_linear               0.7405     0.2315  +0.5090  [+0.4721,+0.5487]   0.0000    yes
+vit_small                     0.7405     0.1560  +0.5845  [+0.5473,+0.6204]   0.0000    yes
+retfound_full                 0.7405     0.1179  +0.6226  [+0.5838,+0.6611]   0.0000    yes
+vit_base                      0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+convnext_tiny                 0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+deit_small                    0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+swin_tiny                     0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+dinov2_small                  0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+====================================================================================================
+'complete' is significantly BETTER than 19/21 other entries, significantly WORSE than 1/21, and not significantly different from the rest.
+saved to outputs/study/comparison/significance.json
+
+[FAILED ENTRIES] 10: abl_no_moe (OutOfMemoryError: CUDA out of memory. Tried to allocate 784.), abl_no_ordinal (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_hierarchical (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_xai (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_allora (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_alpp (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_bidirectional (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_fixed_loss_weights (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_ladder_fix (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_lesion_gate (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53)
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 16, 'lr': 0.0003, 'seed': 7, 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+
+[run] abl_no_ordinal (proposed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+
+===== 2026-12-03T07:56:56  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/07_compare_models.py --cache /home/retfound-laft-xai-dr/data/cache --epochs 6 --max-train 0 --batch-size 32 --image-size 224 --seed 7 --retfound-ckpt /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin --backbone vit_small_patch16_224 --out /home/retfound-laft-xai-dr/outputs/study/comparison --workers 12 --device auto
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 32, 'lr': 0.0003, 'seed': 7, 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+[skip] resnet18 already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] resnet50 already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] resnext50 already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] efficientnet_b0 already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] mobilenetv3_large already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] regnety_016 already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] convnext_tiny already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] densenet121 already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] vit_tiny already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] vit_small already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] vit_base already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] deit_small already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] swin_tiny already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] dinov2_small already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] vit_small_linear already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] vit_small_lora already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] retfound_full already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] retfound_linear already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+[skip] complete already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+
+[run] abl_no_moe (proposed)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 872.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 77.53 GiB is allocated by PyTorch, and 362.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[skip] abl_no_fusion already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+
+[run] abl_no_ordinal (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 872.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.95 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_hierarchical (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 872.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.95 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_xai (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 872.69 MiB is free. Including non-PyTorch memory, this process has 78.38 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.95 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_allora (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 882.69 MiB is free. Including non-PyTorch memory, this process has 78.37 GiB memory in use. Of the allocated memory 72.95 GiB is allocated by PyTorch, and 4.92 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[skip] abl_no_local already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+
+[run] abl_no_alpp (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 946.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.30 GiB is allocated by PyTorch, and 5.51 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_bidirectional (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 946.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.87 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[skip] abl_no_crop_moe already in /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+
+[run] abl_fixed_loss_weights (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 946.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.87 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_ladder_fix (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 946.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.87 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] abl_no_lesion_gate (proposed)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 79.25 GiB of which 946.69 MiB is free. Including non-PyTorch memory, this process has 78.31 GiB memory in use. Of the allocated memory 72.94 GiB is allocated by PyTorch, and 4.87 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+====================================================================================================
+model                  family           acc     QWK  refAUC      F1     ECE    trainable    min
+----------------------------------------------------------------------------------------------------
+abl_no_crop_moe        Proposed      0.7940  0.7746  0.9204  0.5400  0.0381   13,605,747   70.4
+complete               Proposed      0.7526  0.7405  0.9159  0.5154  0.0573   13,617,267  135.0
+abl_no_fusion          Proposed      0.7514  0.7311  0.9128  0.4774  0.0692   13,617,267  134.2
+regnety_016            CNN           0.7697  0.6502  0.8830  0.4987  0.0361   10,317,875   19.1
+abl_no_local           Proposed      0.6869  0.6429  0.8676  0.4777  0.0733   13,605,747   18.1
+densenet121            CNN           0.7334  0.6359  0.8698  0.4737  0.0633    6,958,981   19.1
+resnext50              CNN           0.7425  0.6288  0.8829  0.4729  0.0394   22,990,149   19.7
+mobilenetv3_large      CNN           0.7467  0.6242  0.8620  0.4786  0.0286    4,208,437   18.4
+efficientnet_b0        CNN           0.7472  0.6061  0.8633  0.4789  0.0462    4,013,953   19.5
+vit_small_lora         Adaptation    0.7431  0.5802  0.8452  0.4613  0.1145      223,109   18.8
+resnet50               CNN           0.7093  0.5712  0.8548  0.4562  0.0381   23,518,277   11.1
+resnet18               CNN           0.7110  0.5603  0.8257  0.4284  0.0613   11,179,077   11.4
+vit_small_linear       Adaptation    0.7341  0.4736  0.7986  0.3932  0.2368        1,925   19.4
+vit_tiny               Transformer   0.7100  0.3266  0.7307  0.3135  0.2397    5,525,381   18.9
+retfound_linear        Foundation    0.7051  0.2315  0.6962  0.2752  0.3123        5,125   20.4
+vit_small              Transformer   0.6692  0.1560  0.6251  0.2425  0.2707   21,667,589   20.0
+retfound_full          Foundation    0.7112  0.1179  0.6353  0.2219  0.3126  303,306,757  115.3
+vit_base               Transformer   0.7364  0.0000  0.5545  0.1696  0.3006   85,802,501   23.3
+convnext_tiny          CNN           0.7364  0.0000  0.5171  0.1696  0.3532   27,823,973   24.5
+deit_small             Transformer   0.7364  0.0000  0.4909  0.1696  0.3398   21,667,589   18.9
+swin_tiny              Transformer   0.7364  0.0000  0.4944  0.1696  0.3289   27,523,199   21.2
+dinov2_small           Transformer   0.7364  0.0000  0.5526  0.1696  0.3786   21,630,725   23.0
+====================================================================================================
+22 models compared | saved to /home/retfound-laft-xai-dr/outputs/study/comparison/comparison.json
+
+====================================================================================================
+PAIRED BOOTSTRAP SIGNIFICANCE - QWK(complete) - QWK(other), 2000 resamples, same test images
+----------------------------------------------------------------------------------------------------
+vs                      QWK complete  QWK other    delta             95% CI        p   sig?
+abl_no_crop_moe               0.7405     0.7746  -0.0341  [-0.0502,-0.0190]   0.0000    yes
+abl_no_fusion                 0.7405     0.7311  +0.0094  [-0.0052,+0.0231]   0.1940     no
+regnety_016                   0.7405     0.6502  +0.0903  [+0.0654,+0.1149]   0.0000    yes
+abl_no_local                  0.7405     0.6429  +0.0977  [+0.0805,+0.1162]   0.0000    yes
+densenet121                   0.7405     0.6359  +0.1047  [+0.0826,+0.1277]   0.0000    yes
+resnext50                     0.7405     0.6288  +0.1117  [+0.0887,+0.1356]   0.0000    yes
+mobilenetv3_large             0.7405     0.6242  +0.1164  [+0.0916,+0.1399]   0.0000    yes
+efficientnet_b0               0.7405     0.6061  +0.1344  [+0.1110,+0.1613]   0.0000    yes
+vit_small_lora                0.7405     0.5802  +0.1603  [+0.1351,+0.1871]   0.0000    yes
+resnet50                      0.7405     0.5712  +0.1693  [+0.1444,+0.1958]   0.0000    yes
+resnet18                      0.7405     0.5603  +0.1802  [+0.1542,+0.2079]   0.0000    yes
+vit_small_linear              0.7405     0.4736  +0.2669  [+0.2355,+0.3002]   0.0000    yes
+vit_tiny                      0.7405     0.3266  +0.4139  [+0.3766,+0.4497]   0.0000    yes
+retfound_linear               0.7405     0.2315  +0.5090  [+0.4721,+0.5487]   0.0000    yes
+vit_small                     0.7405     0.1560  +0.5845  [+0.5473,+0.6204]   0.0000    yes
+retfound_full                 0.7405     0.1179  +0.6226  [+0.5838,+0.6611]   0.0000    yes
+vit_base                      0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+convnext_tiny                 0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+deit_small                    0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+swin_tiny                     0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+dinov2_small                  0.7405     0.0000  +0.7405  [+0.7193,+0.7603]   0.0000    yes
+====================================================================================================
+'complete' is significantly BETTER than 19/21 other entries, significantly WORSE than 1/21, and not significantly different from the rest.
+saved to /home/retfound-laft-xai-dr/outputs/study/comparison/significance.json
+
+[FAILED ENTRIES] 10: abl_no_moe (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_ordinal (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_hierarchical (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_xai (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_allora (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_alpp (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_bidirectional (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_fixed_loss_weights (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_ladder_fix (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53), abl_no_lesion_gate (OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53)

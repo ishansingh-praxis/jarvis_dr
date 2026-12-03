@@ -1,0 +1,26 @@
+
+===== 2026-12-03T07:59:22  /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/scripts/26_final_evaluation.py --val /home/retfound-laft-xai-dr/outputs/study/ensemble/predictions_val.npz --test /home/retfound-laft-xai-dr/outputs/study/ensemble/predictions_test.npz --out /home/retfound-laft-xai-dr/outputs/study/final_ensemble --external external=/home/retfound-laft-xai-dr/outputs/study/ensemble/predictions_external.npz
+[cuts] validation-fitted QWK cut-points: [0.738, 1.763, 2.196, 2.83]
+[decoders] logit-adjust tau=0.50; eye-fusion alpha=0.40
+# Final evaluation
+
+Patient-level bootstrap 95% CI, 1000 resamples. QWK cut-points fitted on validation: `[0.738, 1.763, 2.196, 2.83]`.
+
+| cohort | decoder | n | QWK | macro-F1 | accuracy | min recall | refAUC | STDR AUC |
+|---|---|---|---|---|---|---|---|---|
+| EyePACS test | as_saved | 5266 | 0.716 [0.687, 0.743] | 0.524 [0.495, 0.551] | 0.754 [0.740, 0.768] | 0.163 [0.125, 0.204] | 0.902 [0.889, 0.915] | 0.957 [0.936, 0.972] |
+| EyePACS test | tuned_cuts | 5266 | 0.737 [0.712, 0.761] | 0.430 [0.404, 0.454] | 0.713 [0.699, 0.728] | 0.171 [0.144, 0.199] | 0.902 [0.889, 0.915] | 0.957 [0.936, 0.972] |
+| EyePACS test | logit_adjust | 5266 | 0.702 [0.675, 0.728] | 0.482 [0.457, 0.505] | 0.690 [0.676, 0.704] | 0.250 [0.210, 0.295] | 0.902 [0.889, 0.915] | 0.957 [0.936, 0.972] |
+| EyePACS test | eye_fusion | 5266 | 0.754 [0.727, 0.778] | 0.445 [0.419, 0.473] | 0.739 [0.724, 0.753] | 0.141 [0.100, 0.184] | 0.902 [0.889, 0.915] | 0.957 [0.936, 0.972] |
+| external (external) | as_saved | 2999 | 0.604 [0.578, 0.630] | 0.293 [0.277, 0.310] | 0.324 [0.307, 0.343] | 0.043 [0.029, 0.058] | 0.858 [0.841, 0.873] | 0.897 [0.882, 0.911] |
+| external (external) | tuned_cuts | 2999 | 0.638 [0.612, 0.662] | 0.325 [0.309, 0.341] | 0.365 [0.346, 0.385] | 0.060 [0.041, 0.075] | 0.858 [0.841, 0.873] | 0.897 [0.882, 0.911] |
+| external (external) | logit_adjust | 2999 | 0.651 [0.626, 0.675] | 0.344 [0.326, 0.360] | 0.371 [0.352, 0.390] | 0.053 [0.037, 0.070] | 0.858 [0.841, 0.873] | 0.897 [0.882, 0.911] |
+
+## Screening (STDR, grade >= 3): threshold fitted on validation, applied to test
+
+| NPV target | cleared | NPV [exact 95% CI] | sensitivity | specificity | PPV | missed | prevalence |
+|---|---|---|---|---|---|---|---|
+| 0.985 | 0.949 | 0.9850 [0.9812, 0.9882] | 0.685 | 0.979 | 0.606 | 75 | 0.045 |
+| 0.99 | 0.930 | 0.9900 [0.9868, 0.9926] | 0.794 | 0.964 | 0.512 | 49 | 0.045 |
+
+[saved] /home/retfound-laft-xai-dr/outputs/study/final_ensemble/final_evaluation.json

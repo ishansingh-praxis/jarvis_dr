@@ -1,0 +1,318 @@
+/home/retfound-laft-xai-dr/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[setup] device = cuda  threads = 28
+[data] train=24575  val=5000
+[data] cache 1024px -> global 512px + 8 local crops of 320px fed at 288px
+[data] train grade counts = [18045, 1701, 3719, 619, 491]
+[A4] backbone: vit_large_patch16_224
+[resume] found outputs/study/pilot_s4reg/checkpoint.pt - continuing the run instead of starting over
+[resume] LoRA adapters reinjected from saved ranks [13, 8, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 9, 9, 9, 10, 8, 7, 7, 8, 7, 7, 3]; model weights restored
+[A4] RETFound weights loaded from data/checkpoints/RETFound_MAE/pytorch_model.bin (matched 294, missing 0, unexpected 0, backbone coverage 100.0%)
+[A4] gradient checkpointing ON for the backbone blocks
+[A3] resuming: lesion-encoder transfer (if any) is already reflected in the loaded checkpoint
+[A4] resuming: LoRA ranks already reinjected above, skipping the calibration pass
+[A6] resuming: CORAL ladder already reflects the loaded checkpoint's model state
+[A6] ordinal ladder trains at head_lr * 10 (1.0 reproduces the old, effectively-frozen behaviour)
+[resume] continuing after stage 3 epoch 14 (global epoch 41, best score -1.0000 at epoch 0)
+
+======================================================================
+[stage 3/5] s3_unfreeze | 14 epochs
+  A2 ALPP trainable
+  unfrozen blocks 8/24, LoRA on
+  LRs: head 5.0e-05 | ladder 5.0e-04 | lora 5.0e-05 | backbone 2.0e-05
+  trainable 116,257,651 / 319,637,363 (36.372%)
+======================================================================
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[resume] optimizer/scheduler/EMA state restored for stage 3; continuing at epoch 15/14
+
+======================================================================
+[stage 4/5] s4_full | 4 epochs
+  A2 ALPP trainable
+  unfrozen blocks 24/24, LoRA on
+  LRs: head 2.0e-05 | ladder 2.0e-04 | lora 2.0e-05 | backbone 2.0e-05
+  trainable 318,586,739 / 319,637,363 (99.671%)
+======================================================================
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+  s4e1 step 0/750 loss=2.3819 (ord 0.292 hier 0.384 bnd 0.528 con 2.843 les 2.460 pa 0.002 xai 0.987@0.028) 1.63 img/s
+           [checkpoint] stage 4 epoch 1 step 25/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 25/750 loss=2.6649 (ord 0.390 hier 0.677 bnd 0.731 con 2.608 les 2.602 pa 0.002 xai 0.989@0.028) 3.51 img/s
+           [checkpoint] stage 4 epoch 1 step 50/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 50/750 loss=2.5263 (ord 0.361 hier 0.575 bnd 0.664 con 2.570 les 2.589 pa 0.002 xai 0.989@0.028) 3.66 img/s
+           [checkpoint] stage 4 epoch 1 step 75/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 75/750 loss=2.6459 (ord 0.385 hier 0.670 bnd 0.713 con 2.645 les 2.614 pa 0.002 xai 0.989@0.028) 3.72 img/s
+           [checkpoint] stage 4 epoch 1 step 100/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 100/750 loss=2.6085 (ord 0.385 hier 0.629 bnd 0.715 con 2.625 les 2.611 pa 0.002 xai 0.989@0.028) 3.73 img/s
+           [checkpoint] stage 4 epoch 1 step 125/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 125/750 loss=2.5981 (ord 0.378 hier 0.616 bnd 0.708 con 2.632 les 2.609 pa 0.002 xai 0.989@0.028) 3.74 img/s
+           [checkpoint] stage 4 epoch 1 step 150/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 150/750 loss=2.5962 (ord 0.375 hier 0.617 bnd 0.703 con 2.616 les 2.605 pa 0.003 xai 0.989@0.028) 3.76 img/s
+           [checkpoint] stage 4 epoch 1 step 175/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 175/750 loss=2.5837 (ord 0.371 hier 0.610 bnd 0.698 con 2.614 les 2.602 pa 0.003 xai 0.989@0.028) 3.77 img/s
+           [checkpoint] stage 4 epoch 1 step 200/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 200/750 loss=2.5590 (ord 0.365 hier 0.598 bnd 0.688 con 2.585 les 2.602 pa 0.002 xai 0.989@0.028) 3.77 img/s
+           [checkpoint] stage 4 epoch 1 step 225/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 225/750 loss=2.5427 (ord 0.361 hier 0.588 bnd 0.684 con 2.581 les 2.600 pa 0.002 xai 0.989@0.028) 3.78 img/s
+           [checkpoint] stage 4 epoch 1 step 250/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 250/750 loss=2.5278 (ord 0.359 hier 0.575 bnd 0.679 con 2.570 les 2.604 pa 0.002 xai 0.989@0.028) 3.79 img/s
+           [checkpoint] stage 4 epoch 1 step 275/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 275/750 loss=2.5216 (ord 0.358 hier 0.565 bnd 0.679 con 2.560 les 2.605 pa 0.002 xai 0.989@0.028) 3.79 img/s
+           [checkpoint] stage 4 epoch 1 step 300/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 300/750 loss=2.5031 (ord 0.354 hier 0.549 bnd 0.672 con 2.551 les 2.604 pa 0.002 xai 0.989@0.028) 3.79 img/s
+           [checkpoint] stage 4 epoch 1 step 325/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 325/750 loss=2.4843 (ord 0.351 hier 0.537 bnd 0.665 con 2.541 les 2.605 pa 0.002 xai 0.989@0.028) 3.80 img/s
+           [checkpoint] stage 4 epoch 1 step 350/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 350/750 loss=2.4874 (ord 0.352 hier 0.536 bnd 0.667 con 2.544 les 2.609 pa 0.002 xai 0.989@0.028) 3.80 img/s
+           [checkpoint] stage 4 epoch 1 step 375/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 375/750 loss=2.4745 (ord 0.350 hier 0.527 bnd 0.663 con 2.528 les 2.612 pa 0.002 xai 0.989@0.028) 3.80 img/s
+           [checkpoint] stage 4 epoch 1 step 400/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 400/750 loss=2.4605 (ord 0.346 hier 0.521 bnd 0.656 con 2.515 les 2.612 pa 0.002 xai 0.989@0.028) 3.81 img/s
+           [checkpoint] stage 4 epoch 1 step 425/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 425/750 loss=2.4513 (ord 0.344 hier 0.515 bnd 0.652 con 2.511 les 2.614 pa 0.002 xai 0.989@0.028) 3.80 img/s
+           [checkpoint] stage 4 epoch 1 step 450/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 450/750 loss=2.4447 (ord 0.344 hier 0.510 bnd 0.650 con 2.509 les 2.617 pa 0.002 xai 0.989@0.028) 3.81 img/s
+           [checkpoint] stage 4 epoch 1 step 475/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 475/750 loss=2.4301 (ord 0.341 hier 0.502 bnd 0.645 con 2.497 les 2.620 pa 0.002 xai 0.989@0.028) 3.81 img/s
+           [checkpoint] stage 4 epoch 1 step 500/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 500/750 loss=2.4216 (ord 0.339 hier 0.498 bnd 0.642 con 2.488 les 2.619 pa 0.002 xai 0.989@0.028) 3.81 img/s
+           [checkpoint] stage 4 epoch 1 step 525/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 525/750 loss=2.4108 (ord 0.337 hier 0.493 bnd 0.639 con 2.474 les 2.621 pa 0.002 xai 0.989@0.028) 3.81 img/s
+           [checkpoint] stage 4 epoch 1 step 550/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 550/750 loss=2.4024 (ord 0.336 hier 0.488 bnd 0.634 con 2.471 les 2.620 pa 0.002 xai 0.989@0.028) 3.82 img/s
+           [checkpoint] stage 4 epoch 1 step 575/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 575/750 loss=2.4016 (ord 0.336 hier 0.487 bnd 0.635 con 2.473 les 2.622 pa 0.002 xai 0.989@0.028) 3.82 img/s
+           [checkpoint] stage 4 epoch 1 step 600/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 600/750 loss=2.4033 (ord 0.337 hier 0.486 bnd 0.637 con 2.473 les 2.622 pa 0.002 xai 0.989@0.028) 3.82 img/s
+           [checkpoint] stage 4 epoch 1 step 625/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 625/750 loss=2.4030 (ord 0.338 hier 0.483 bnd 0.639 con 2.475 les 2.622 pa 0.002 xai 0.989@0.028) 3.82 img/s
+           [checkpoint] stage 4 epoch 1 step 650/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 650/750 loss=2.3977 (ord 0.336 hier 0.479 bnd 0.636 con 2.474 les 2.622 pa 0.002 xai 0.989@0.028) 3.82 img/s
+           [checkpoint] stage 4 epoch 1 step 675/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 675/750 loss=2.3921 (ord 0.334 hier 0.474 bnd 0.633 con 2.469 les 2.624 pa 0.002 xai 0.989@0.028) 3.82 img/s
+           [checkpoint] stage 4 epoch 1 step 700/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 700/750 loss=2.3870 (ord 0.333 hier 0.471 bnd 0.631 con 2.469 les 2.625 pa 0.002 xai 0.989@0.028) 3.82 img/s
+           [checkpoint] stage 4 epoch 1 step 725/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e1 step 725/750 loss=2.3848 (ord 0.332 hier 0.470 bnd 0.631 con 2.467 les 2.625 pa 0.002 xai 0.989@0.028) 3.82 img/s
+           [checkpoint] stage 4 epoch 1 step 750/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  [sampling] realised class mix this epoch [0.399, 0.212, 0.25, 0.083, 0.056] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+[s4_full e1] loss=2.3824 | QWK 0.6995 F1 0.4928 minRec 0.4120 | score 0.5800 | acc 0.7150 refAUC 0.9021 (2224.8s)
+           screening: cleared  95.2% at NPV 0.9851 (target 0.985, MET) | thr 0.538 missed 71 | STDR AUC 0.9614
+           per-grade recall [0.819, 0.195, 0.501, 0.539, 0.48] | miner p90 H 1.46 boundary 0.14
+           saved new best (score 0.5800)
+           [checkpoint] stage 4 epoch 1 saved -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 0/750 loss=1.9770 (ord 0.261 hier 0.238 bnd 0.413 con 1.864 les 2.795 pa 0.001 xai 0.988@0.035) 2.79 img/s
+           [checkpoint] stage 4 epoch 2 step 25/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 25/750 loss=2.2027 (ord 0.303 hier 0.379 bnd 0.567 con 2.240 les 2.587 pa 0.001 xai 0.989@0.035) 3.63 img/s
+           [checkpoint] stage 4 epoch 2 step 50/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 50/750 loss=2.1920 (ord 0.301 hier 0.358 bnd 0.560 con 2.289 les 2.615 pa 0.002 xai 0.989@0.035) 3.72 img/s
+           [checkpoint] stage 4 epoch 2 step 75/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 75/750 loss=2.1787 (ord 0.293 hier 0.358 bnd 0.551 con 2.265 les 2.638 pa 0.002 xai 0.989@0.035) 3.76 img/s
+           [checkpoint] stage 4 epoch 2 step 100/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 100/750 loss=2.2442 (ord 0.314 hier 0.391 bnd 0.592 con 2.279 les 2.634 pa 0.001 xai 0.989@0.035) 3.76 img/s
+           [checkpoint] stage 4 epoch 2 step 125/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 125/750 loss=2.2218 (ord 0.303 hier 0.382 bnd 0.569 con 2.289 les 2.636 pa 0.001 xai 0.989@0.035) 3.77 img/s
+           [checkpoint] stage 4 epoch 2 step 150/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 150/750 loss=2.2385 (ord 0.306 hier 0.384 bnd 0.583 con 2.301 les 2.639 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 175/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 175/750 loss=2.2297 (ord 0.304 hier 0.374 bnd 0.576 con 2.319 les 2.636 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 200/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 200/750 loss=2.2308 (ord 0.304 hier 0.377 bnd 0.579 con 2.319 les 2.633 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 225/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 225/750 loss=2.2397 (ord 0.307 hier 0.378 bnd 0.587 con 2.326 les 2.628 pa 0.001 xai 0.989@0.035) 3.80 img/s
+           [checkpoint] stage 4 epoch 2 step 250/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 250/750 loss=2.2307 (ord 0.303 hier 0.373 bnd 0.579 con 2.329 les 2.628 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 275/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 275/750 loss=2.2321 (ord 0.303 hier 0.374 bnd 0.577 con 2.333 les 2.627 pa 0.001 xai 0.989@0.035) 3.78 img/s
+           [checkpoint] stage 4 epoch 2 step 300/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 300/750 loss=2.2481 (ord 0.307 hier 0.383 bnd 0.588 con 2.338 les 2.624 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 325/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 325/750 loss=2.2452 (ord 0.307 hier 0.381 bnd 0.587 con 2.336 les 2.624 pa 0.001 xai 0.989@0.035) 3.80 img/s
+           [checkpoint] stage 4 epoch 2 step 350/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 350/750 loss=2.2422 (ord 0.306 hier 0.380 bnd 0.584 con 2.334 les 2.624 pa 0.001 xai 0.989@0.035) 3.80 img/s
+           [checkpoint] stage 4 epoch 2 step 375/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 375/750 loss=2.2356 (ord 0.305 hier 0.376 bnd 0.580 con 2.330 les 2.624 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 400/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 400/750 loss=2.2423 (ord 0.306 hier 0.377 bnd 0.583 con 2.341 les 2.627 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 425/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 425/750 loss=2.2382 (ord 0.307 hier 0.374 bnd 0.583 con 2.338 les 2.629 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 450/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 450/750 loss=2.2399 (ord 0.306 hier 0.375 bnd 0.582 con 2.337 les 2.628 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 475/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 475/750 loss=2.2416 (ord 0.307 hier 0.377 bnd 0.583 con 2.338 les 2.626 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 500/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 500/750 loss=2.2404 (ord 0.306 hier 0.378 bnd 0.581 con 2.336 les 2.625 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 525/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 525/750 loss=2.2449 (ord 0.307 hier 0.382 bnd 0.582 con 2.340 les 2.627 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 550/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 550/750 loss=2.2408 (ord 0.306 hier 0.379 bnd 0.580 con 2.338 les 2.626 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 575/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 575/750 loss=2.2399 (ord 0.305 hier 0.378 bnd 0.579 con 2.341 les 2.627 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 600/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 600/750 loss=2.2351 (ord 0.304 hier 0.376 bnd 0.576 con 2.338 les 2.627 pa 0.001 xai 0.989@0.035) 3.79 img/s
+           [checkpoint] stage 4 epoch 2 step 625/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 625/750 loss=2.2344 (ord 0.304 hier 0.376 bnd 0.576 con 2.340 les 2.628 pa 0.001 xai 0.989@0.035) 3.80 img/s
+           [checkpoint] stage 4 epoch 2 step 650/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 650/750 loss=2.2324 (ord 0.303 hier 0.374 bnd 0.574 con 2.342 les 2.628 pa 0.001 xai 0.989@0.035) 3.80 img/s
+           [checkpoint] stage 4 epoch 2 step 675/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 675/750 loss=2.2296 (ord 0.303 hier 0.371 bnd 0.573 con 2.341 les 2.629 pa 0.001 xai 0.989@0.035) 3.80 img/s
+           [checkpoint] stage 4 epoch 2 step 700/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 700/750 loss=2.2298 (ord 0.303 hier 0.371 bnd 0.572 con 2.343 les 2.627 pa 0.001 xai 0.989@0.035) 3.80 img/s
+           [checkpoint] stage 4 epoch 2 step 725/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e2 step 725/750 loss=2.2241 (ord 0.301 hier 0.368 bnd 0.569 con 2.340 les 2.625 pa 0.001 xai 0.989@0.035) 3.80 img/s
+           [checkpoint] stage 4 epoch 2 step 750/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  [sampling] realised class mix this epoch [0.395, 0.211, 0.246, 0.086, 0.062] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+  [ema] using EMA weights for this epoch's selection (1.1927 >= 1.1881 raw)
+[s4_full e2] loss=2.2249 | QWK 0.7117 F1 0.5000 minRec 0.3912 | score 0.5841 | acc 0.7370 refAUC 0.9045 (2236.7s)
+           screening: cleared  95.2% at NPV 0.9851 (target 0.985, MET) | thr 0.512 missed 71 | STDR AUC 0.9611
+           per-grade recall [0.854, 0.175, 0.485, 0.513, 0.48] | miner p90 H 1.45 boundary 0.14
+           saved new best (score 0.5841, EMA weights)
+           [checkpoint] stage 4 epoch 2 saved -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 0/750 loss=2.1863 (ord 0.237 hier 0.339 bnd 0.536 con 2.399 les 2.951 pa 0.001 xai 0.987@0.043) 2.77 img/s
+           [checkpoint] stage 4 epoch 3 step 25/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 25/750 loss=2.3610 (ord 0.333 hier 0.420 bnd 0.640 con 2.351 les 2.662 pa 0.001 xai 0.988@0.043) 3.63 img/s
+           [checkpoint] stage 4 epoch 3 step 50/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 50/750 loss=2.2536 (ord 0.308 hier 0.373 bnd 0.591 con 2.342 les 2.647 pa 0.001 xai 0.988@0.043) 3.69 img/s
+           [checkpoint] stage 4 epoch 3 step 75/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 75/750 loss=2.2413 (ord 0.302 hier 0.386 bnd 0.578 con 2.325 les 2.639 pa 0.001 xai 0.988@0.043) 3.74 img/s
+           [checkpoint] stage 4 epoch 3 step 100/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 100/750 loss=2.2551 (ord 0.308 hier 0.384 bnd 0.585 con 2.342 les 2.624 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 125/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 125/750 loss=2.2822 (ord 0.315 hier 0.394 bnd 0.603 con 2.363 les 2.626 pa 0.001 xai 0.989@0.043) 3.79 img/s
+           [checkpoint] stage 4 epoch 3 step 150/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 150/750 loss=2.2707 (ord 0.306 hier 0.393 bnd 0.584 con 2.345 les 2.635 pa 0.001 xai 0.989@0.043) 3.78 img/s
+           [checkpoint] stage 4 epoch 3 step 175/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 175/750 loss=2.2625 (ord 0.304 hier 0.386 bnd 0.582 con 2.341 les 2.632 pa 0.001 xai 0.989@0.043) 3.78 img/s
+           [checkpoint] stage 4 epoch 3 step 200/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 200/750 loss=2.2879 (ord 0.312 hier 0.395 bnd 0.596 con 2.380 les 2.632 pa 0.001 xai 0.989@0.043) 3.78 img/s
+           [checkpoint] stage 4 epoch 3 step 225/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 225/750 loss=2.2659 (ord 0.307 hier 0.389 bnd 0.585 con 2.370 les 2.629 pa 0.001 xai 0.989@0.043) 3.77 img/s
+           [checkpoint] stage 4 epoch 3 step 250/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 250/750 loss=2.2613 (ord 0.306 hier 0.383 bnd 0.581 con 2.380 les 2.631 pa 0.001 xai 0.989@0.043) 3.78 img/s
+           [checkpoint] stage 4 epoch 3 step 275/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 275/750 loss=2.2703 (ord 0.308 hier 0.386 bnd 0.584 con 2.390 les 2.630 pa 0.001 xai 0.989@0.043) 3.78 img/s
+           [checkpoint] stage 4 epoch 3 step 300/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 300/750 loss=2.2690 (ord 0.309 hier 0.385 bnd 0.584 con 2.389 les 2.626 pa 0.001 xai 0.989@0.043) 3.78 img/s
+           [checkpoint] stage 4 epoch 3 step 325/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 325/750 loss=2.2633 (ord 0.309 hier 0.383 bnd 0.581 con 2.385 les 2.623 pa 0.001 xai 0.989@0.043) 3.78 img/s
+           [checkpoint] stage 4 epoch 3 step 350/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 350/750 loss=2.2533 (ord 0.307 hier 0.378 bnd 0.577 con 2.376 les 2.624 pa 0.001 xai 0.989@0.043) 3.78 img/s
+           [checkpoint] stage 4 epoch 3 step 375/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 375/750 loss=2.2507 (ord 0.306 hier 0.376 bnd 0.577 con 2.369 les 2.626 pa 0.001 xai 0.989@0.043) 3.78 img/s
+           [checkpoint] stage 4 epoch 3 step 400/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 400/750 loss=2.2437 (ord 0.304 hier 0.376 bnd 0.572 con 2.359 les 2.624 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 425/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 425/750 loss=2.2387 (ord 0.303 hier 0.375 bnd 0.571 con 2.351 les 2.624 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 450/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 450/750 loss=2.2384 (ord 0.303 hier 0.376 bnd 0.571 con 2.343 les 2.623 pa 0.001 xai 0.989@0.043) 3.79 img/s
+           [checkpoint] stage 4 epoch 3 step 475/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 475/750 loss=2.2366 (ord 0.301 hier 0.378 bnd 0.568 con 2.342 les 2.622 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 500/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 500/750 loss=2.2273 (ord 0.300 hier 0.376 bnd 0.564 con 2.330 les 2.621 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 525/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 525/750 loss=2.2307 (ord 0.301 hier 0.377 bnd 0.567 con 2.335 les 2.621 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 550/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 550/750 loss=2.2231 (ord 0.299 hier 0.374 bnd 0.562 con 2.327 les 2.618 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 575/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 575/750 loss=2.2235 (ord 0.299 hier 0.373 bnd 0.563 con 2.333 les 2.619 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 600/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 600/750 loss=2.2163 (ord 0.298 hier 0.371 bnd 0.561 con 2.323 les 2.618 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 625/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 625/750 loss=2.2149 (ord 0.299 hier 0.370 bnd 0.560 con 2.320 les 2.620 pa 0.001 xai 0.989@0.043) 3.79 img/s
+           [checkpoint] stage 4 epoch 3 step 650/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 650/750 loss=2.2128 (ord 0.299 hier 0.369 bnd 0.559 con 2.315 les 2.621 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 675/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 675/750 loss=2.2154 (ord 0.299 hier 0.372 bnd 0.559 con 2.317 les 2.619 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 700/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 700/750 loss=2.2110 (ord 0.297 hier 0.370 bnd 0.556 con 2.316 les 2.620 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 725/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e3 step 725/750 loss=2.2085 (ord 0.297 hier 0.369 bnd 0.555 con 2.314 les 2.618 pa 0.001 xai 0.989@0.043) 3.80 img/s
+           [checkpoint] stage 4 epoch 3 step 750/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  [sampling] realised class mix this epoch [0.405, 0.206, 0.24, 0.087, 0.062] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+  [ema] using EMA weights for this epoch's selection (1.1910 >= 1.1902 raw)
+[s4_full e3] loss=2.2083 | QWK 0.7087 F1 0.4979 minRec 0.4002 | score 0.5838 | acc 0.7278 refAUC 0.9059 (2237.1s)
+           screening: cleared  95.1% at NPV 0.9851 (target 0.985, MET) | thr 0.531 missed 71 | STDR AUC 0.9609
+           per-grade recall [0.839, 0.19, 0.489, 0.522, 0.5] | miner p90 H 1.46 boundary 0.15
+           [checkpoint] stage 4 epoch 3 saved -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 0/750 loss=1.7951 (ord 0.164 hier 0.197 bnd 0.252 con 1.915 les 2.924 pa 0.001 xai 0.988@0.050) 2.67 img/s
+           [checkpoint] stage 4 epoch 4 step 25/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 25/750 loss=2.1769 (ord 0.291 hier 0.313 bnd 0.532 con 2.375 les 2.615 pa 0.001 xai 0.988@0.050) 3.71 img/s
+           [checkpoint] stage 4 epoch 4 step 50/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 50/750 loss=2.1384 (ord 0.283 hier 0.326 bnd 0.524 con 2.276 les 2.605 pa 0.001 xai 0.988@0.050) 3.73 img/s
+           [checkpoint] stage 4 epoch 4 step 75/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 75/750 loss=2.1282 (ord 0.277 hier 0.326 bnd 0.513 con 2.274 les 2.610 pa 0.001 xai 0.989@0.050) 3.70 img/s
+           [checkpoint] stage 4 epoch 4 step 100/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 100/750 loss=2.1474 (ord 0.281 hier 0.336 bnd 0.518 con 2.303 les 2.611 pa 0.001 xai 0.988@0.050) 3.71 img/s
+           [checkpoint] stage 4 epoch 4 step 125/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 125/750 loss=2.1776 (ord 0.288 hier 0.346 bnd 0.532 con 2.331 les 2.607 pa 0.001 xai 0.989@0.050) 3.72 img/s
+           [checkpoint] stage 4 epoch 4 step 150/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 150/750 loss=2.1867 (ord 0.288 hier 0.354 bnd 0.536 con 2.325 les 2.613 pa 0.001 xai 0.988@0.050) 3.73 img/s
+           [checkpoint] stage 4 epoch 4 step 175/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 175/750 loss=2.1677 (ord 0.284 hier 0.348 bnd 0.529 con 2.305 les 2.611 pa 0.001 xai 0.988@0.050) 3.78 img/s
+           [checkpoint] stage 4 epoch 4 step 200/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 200/750 loss=2.1695 (ord 0.286 hier 0.350 bnd 0.531 con 2.294 les 2.610 pa 0.001 xai 0.988@0.050) 3.79 img/s
+           [checkpoint] stage 4 epoch 4 step 225/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 225/750 loss=2.1881 (ord 0.292 hier 0.356 bnd 0.539 con 2.308 les 2.611 pa 0.001 xai 0.988@0.050) 3.78 img/s
+           [checkpoint] stage 4 epoch 4 step 250/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 250/750 loss=2.1884 (ord 0.294 hier 0.354 bnd 0.542 con 2.307 les 2.610 pa 0.001 xai 0.988@0.050) 3.79 img/s
+           [checkpoint] stage 4 epoch 4 step 275/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 275/750 loss=2.1900 (ord 0.295 hier 0.354 bnd 0.545 con 2.311 les 2.611 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 300/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 300/750 loss=2.1847 (ord 0.293 hier 0.353 bnd 0.540 con 2.310 les 2.613 pa 0.001 xai 0.988@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 325/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 325/750 loss=2.1789 (ord 0.289 hier 0.355 bnd 0.534 con 2.303 les 2.613 pa 0.001 xai 0.989@0.050) 3.79 img/s
+           [checkpoint] stage 4 epoch 4 step 350/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 350/750 loss=2.1838 (ord 0.291 hier 0.355 bnd 0.537 con 2.308 les 2.613 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 375/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 375/750 loss=2.1854 (ord 0.291 hier 0.354 bnd 0.539 con 2.316 les 2.609 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 400/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 400/750 loss=2.1864 (ord 0.291 hier 0.353 bnd 0.539 con 2.322 les 2.609 pa 0.001 xai 0.989@0.050) 3.79 img/s
+           [checkpoint] stage 4 epoch 4 step 425/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 425/750 loss=2.1866 (ord 0.292 hier 0.354 bnd 0.540 con 2.318 les 2.609 pa 0.001 xai 0.989@0.050) 3.79 img/s
+           [checkpoint] stage 4 epoch 4 step 450/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 450/750 loss=2.1818 (ord 0.290 hier 0.351 bnd 0.538 con 2.312 les 2.610 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 475/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 475/750 loss=2.1774 (ord 0.289 hier 0.348 bnd 0.536 con 2.312 les 2.610 pa 0.001 xai 0.989@0.050) 3.79 img/s
+           [checkpoint] stage 4 epoch 4 step 500/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 500/750 loss=2.1832 (ord 0.291 hier 0.350 bnd 0.540 con 2.313 les 2.610 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 525/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 525/750 loss=2.1831 (ord 0.291 hier 0.350 bnd 0.540 con 2.316 les 2.610 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 550/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 550/750 loss=2.1863 (ord 0.292 hier 0.350 bnd 0.543 con 2.317 les 2.610 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 575/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 575/750 loss=2.1907 (ord 0.293 hier 0.353 bnd 0.545 con 2.319 les 2.611 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 600/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 600/750 loss=2.1922 (ord 0.293 hier 0.356 bnd 0.546 con 2.318 les 2.611 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 625/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 625/750 loss=2.1927 (ord 0.292 hier 0.357 bnd 0.546 con 2.318 les 2.611 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 650/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 650/750 loss=2.1989 (ord 0.293 hier 0.360 bnd 0.550 con 2.323 les 2.612 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 675/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 675/750 loss=2.1987 (ord 0.293 hier 0.359 bnd 0.550 con 2.326 les 2.612 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 700/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 700/750 loss=2.1991 (ord 0.293 hier 0.359 bnd 0.551 con 2.325 les 2.613 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 725/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  s4e4 step 725/750 loss=2.2001 (ord 0.294 hier 0.361 bnd 0.551 con 2.324 les 2.612 pa 0.001 xai 0.989@0.050) 3.80 img/s
+           [checkpoint] stage 4 epoch 4 step 750/750 saved (mid-epoch, resumable at this exact step) -> outputs/study/pilot_s4reg/checkpoint.pt
+  [sampling] realised class mix this epoch [0.402, 0.204, 0.237, 0.092, 0.064] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+  [ema] using EMA weights for this epoch's selection (1.1904 >= 1.1903 raw)
+[s4_full e4] loss=2.1970 | QWK 0.7072 F1 0.4962 minRec 0.4007 | score 0.5826 | acc 0.7266 refAUC 0.9048 (2239.1s)
+           screening: cleared  95.0% at NPV 0.9853 (target 0.985, MET) | thr 0.521 missed 70 | STDR AUC 0.9608
+           per-grade recall [0.838, 0.181, 0.491, 0.53, 0.49] | miner p90 H 1.46 boundary 0.15
+           [checkpoint] stage 4 epoch 4 saved -> outputs/study/pilot_s4reg/checkpoint.pt
+[stage 5] s5_crt: loaded best checkpoint (epoch 43); class-balanced sampling power -1.0
+
+======================================================================
+[stage 5/5] s5_crt | 0 epochs
+  A2 ALPP frozen (avoids a full-depth backward)
+  unfrozen blocks 0/24, LoRA off
+  LRs: head 3.0e-05 | ladder 3.0e-04 | lora 0.0e+00 | backbone 0.0e+00
+  trainable 14,220,571 / 319,637,363 (4.449%)
+======================================================================
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[stage 5] resetting patience counter (was 2 epochs stale from the previous stage) - this stage gets its own 8-epoch budget
+
+[A9] lambda_XAI reached a peak of 0.0500 during this run - the attribution-consistency loss WAS applied.
+
+[A10] fitting calibrator on the validation split
+[A10] fitted temperature T = 0.7861
+
+[done] best selection score 0.5841 at epoch 43 | total 154.7 min | artefacts in outputs/study/pilot_s4reg

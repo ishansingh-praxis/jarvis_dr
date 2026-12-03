@@ -1,0 +1,11 @@
+{
+  "ddr": {
+    "images": 757,
+    "masks_per_channel": {
+      "MA": 757,
+      "HE": 757,
+      "EX_H": 757,
+      "EX_S": 757
+    }
+  }
+}

@@ -1,0 +1,2674 @@
+[
+  {
+    "section": "environment",
+    "parameter": "python",
+    "value": "3.10.22",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "platform",
+    "value": "Linux-6.8.0-107-generic-x86_64-with-glibc2.35",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "torch_version",
+    "value": "2.11.0+cu130",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "torchvision_version",
+    "value": "0.26.0+cu130",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "timm_version",
+    "value": "1.0.31",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "numpy_version",
+    "value": "2.2.6",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "pandas_version",
+    "value": "2.3.3",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "sklearn_version",
+    "value": "1.7.2",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "cv2_version",
+    "value": "5.1.0",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "gpu_name",
+    "value": "NVIDIA A100-SXM4-80GB",
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "gpu_memory_gb",
+    "value": 85.1,
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "gpu_count",
+    "value": 1,
+    "source": "runtime",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "environment",
+    "parameter": "git_commit",
+    "value": "9378b67f3cf5d86a20ba1113002d3258b00c6ff9",
+    "source": "git",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Total Images",
+    "value": 35108,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Total Patients",
+    "value": 17561,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Training Images",
+    "value": 24575,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Training Patients",
+    "value": 12293,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Training Grade 0 Image Count",
+    "value": 18045,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Training Grade 1 Image Count",
+    "value": 1701,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Training Grade 2 Image Count",
+    "value": 3719,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Training Grade 3 Image Count",
+    "value": 619,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Training Grade 4 Image Count",
+    "value": 491,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Training Grade-wise Class Distribution",
+    "value": "[0.7343, 0.0692, 0.1513, 0.0252, 0.02]",
+    "source": "dataset_summary.json",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Validation Images",
+    "value": 5267,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Validation Patients",
+    "value": 2634,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Validation Grade 0 Image Count",
+    "value": 3879,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Validation Grade 1 Image Count",
+    "value": 369,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Validation Grade 2 Image Count",
+    "value": 787,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Validation Grade 3 Image Count",
+    "value": 128,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Validation Grade 4 Image Count",
+    "value": 104,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Validation Grade-wise Class Distribution",
+    "value": "[0.7365, 0.0701, 0.1494, 0.0243, 0.0197]",
+    "source": "dataset_summary.json",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Test Images",
+    "value": 5266,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Test Patients",
+    "value": 2634,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Test Grade 0 Image Count",
+    "value": 3878,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Test Grade 1 Image Count",
+    "value": 368,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Test Grade 2 Image Count",
+    "value": 782,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Test Grade 3 Image Count",
+    "value": 125,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Test Grade 4 Image Count",
+    "value": 113,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Test Grade-wise Class Distribution",
+    "value": "[0.7364, 0.0699, 0.1485, 0.0237, 0.0215]",
+    "source": "dataset_summary.json",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Class Imbalance Ratio (max:min)",
+    "value": 36.75,
+    "source": "dataset_summary.json",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "dataset",
+    "parameter": "Class Imbalance Ratio (grade0:grade4)",
+    "value": 36.75,
+    "source": "dataset_summary.json",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "sampling",
+    "parameter": "Sampling exponent (n^power)",
+    "value": -0.25,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "sampling",
+    "parameter": "Class-Weight Exponent",
+    "value": 0.0,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "sampling",
+    "parameter": "Grade 4-to-Grade 0 Sampling Weight",
+    "value": 2.4622,
+    "source": "dataset_summary.json",
+    "status": "derived",
+    "note": "ratio of per-image sampling probability, ignoring hard-example mining"
+  },
+  {
+    "section": "sampling",
+    "parameter": "Sampling Ratio (grade 4 : grade 0, expected per epoch)",
+    "value": 0.067,
+    "source": "dataset_summary.json",
+    "status": "derived",
+    "note": "expected share of draws, class-level"
+  },
+  {
+    "section": "sampling",
+    "parameter": "Grade 4-to-Grade 0 Sampling Weight (logged by 03)",
+    "value": 2.462174610144173,
+    "source": "dataset_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "RETFound Backbone Parameters",
+    "value": 305525760,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "Model Total Parameters",
+    "value": 319803251,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "RETFound Tensor Loading Coverage",
+    "value": 1.0,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "RETFound matched tensors",
+    "value": 294,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "RETFound loaded",
+    "value": true,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s1_frozen] Trainable Parameters",
+    "value": 14220571,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s1_frozen] Trainable Parameter Percentage",
+    "value": 4.447,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s1_frozen] Unfrozen Transformer Blocks",
+    "value": "0/24",
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s1_frozen] LoRA trainable",
+    "value": false,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s1_frozen] Head Learning Rate",
+    "value": 0.0001,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s1_frozen] Ladder Learning Rate",
+    "value": 0.001,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s1_frozen] Lora Learning Rate",
+    "value": 0.0,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s1_frozen] Backbone Learning Rate",
+    "value": 0.0,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s1_frozen] Stage-wise Epoch Count (planned)",
+    "value": 5,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s2_lora] Trainable Parameters",
+    "value": 15653747,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s2_lora] Trainable Parameter Percentage",
+    "value": 4.895,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s2_lora] Unfrozen Transformer Blocks",
+    "value": "0/24",
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s2_lora] LoRA trainable",
+    "value": true,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s2_lora] Head Learning Rate",
+    "value": 0.0001,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s2_lora] Ladder Learning Rate",
+    "value": 0.001,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s2_lora] Lora Learning Rate",
+    "value": 5e-05,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s2_lora] Backbone Learning Rate",
+    "value": 0.0,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s2_lora] Stage-wise Epoch Count (planned)",
+    "value": 12,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s3_unfreeze] Trainable Parameters",
+    "value": 116423539,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s3_unfreeze] Trainable Parameter Percentage",
+    "value": 36.405,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s3_unfreeze] Unfrozen Transformer Blocks",
+    "value": "8/24",
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s3_unfreeze] LoRA trainable",
+    "value": true,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s3_unfreeze] Head Learning Rate",
+    "value": 5e-05,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s3_unfreeze] Ladder Learning Rate",
+    "value": 0.0005,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s3_unfreeze] Lora Learning Rate",
+    "value": 5e-05,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s3_unfreeze] Backbone Learning Rate",
+    "value": 2e-05,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s3_unfreeze] Stage-wise Epoch Count (planned)",
+    "value": 14,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s4_full] Trainable Parameters",
+    "value": 318752627,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s4_full] Trainable Parameter Percentage",
+    "value": 99.671,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s4_full] Unfrozen Transformer Blocks",
+    "value": "24/24",
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s4_full] LoRA trainable",
+    "value": true,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s4_full] Head Learning Rate",
+    "value": 2e-05,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s4_full] Ladder Learning Rate",
+    "value": 0.0002,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s4_full] Lora Learning Rate",
+    "value": 2e-05,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s4_full] Backbone Learning Rate",
+    "value": 2e-05,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s4_full] Stage-wise Epoch Count (planned)",
+    "value": 14,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s5_crt] Trainable Parameters",
+    "value": 14220571,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s5_crt] Trainable Parameter Percentage",
+    "value": 4.447,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s5_crt] Unfrozen Transformer Blocks",
+    "value": "0/24",
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "[s5_crt] LoRA trainable",
+    "value": false,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s5_crt] Head Learning Rate",
+    "value": 3e-05,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s5_crt] Ladder Learning Rate",
+    "value": 0.00030000000000000003,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s5_crt] Lora Learning Rate",
+    "value": 0.0,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s5_crt] Backbone Learning Rate",
+    "value": 0.0,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "[s5_crt] Stage-wise Epoch Count (planned)",
+    "value": 0,
+    "source": "param_summary.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "Trainable Parameters (peak over stages)",
+    "value": 318752627,
+    "source": "param_summary.json",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "GLA-LoRA Parameters",
+    "value": 1376256,
+    "source": "gla_lora.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "GLA-LoRA Parameter Percentage",
+    "value": 0.4303,
+    "source": "gla_lora.json",
+    "status": "derived",
+    "note": "of all model parameters"
+  },
+  {
+    "section": "model",
+    "parameter": "LoRA Rank Allocation",
+    "value": "[16, 10, 9, 10, 11, 10, 10, 10, 9, 10, 11, 10, 8, 9, 9, 8, 10, 8, 9, 8, 9, 9, 7, 4]",
+    "source": "gla_lora.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "LoRA mean rank",
+    "value": 9.333,
+    "source": "gla_lora.json",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "model",
+    "parameter": "Blocks pinned at max rank",
+    "value": 1,
+    "source": "gla_lora.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "resolution",
+    "parameter": "cache_size",
+    "value": 1024,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "resolution",
+    "parameter": "global_size",
+    "value": 512,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "resolution",
+    "parameter": "crop_size",
+    "value": 320,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "resolution",
+    "parameter": "crop_input",
+    "value": 288,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "resolution",
+    "parameter": "n_crops",
+    "value": 8,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "train.batch_size",
+    "value": 16,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "train.weight_decay",
+    "value": 0.02,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "train.seed",
+    "value": 7,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "train.grad_accum",
+    "value": 1,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "train.patience",
+    "value": 14,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "train.amp",
+    "value": true,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "schedule",
+    "parameter": "train.ema_decay",
+    "value": 0.995,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Completed Epochs",
+    "value": 45,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Planned Epochs",
+    "value": 45,
+    "source": "config.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Training Stage (last)",
+    "value": "s4_full",
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Run complete",
+    "value": true,
+    "source": "history.csv",
+    "status": "derived",
+    "note": "False means 'best' values are NOT final (early stop also leaves this False)"
+  },
+  {
+    "section": "training",
+    "parameter": "Stage-wise Epoch Count (done) [s1_frozen]",
+    "value": 5,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average QWK [s1_frozen]",
+    "value": 0.44398,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Best QWK [s1_frozen]",
+    "value": 0.51439,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Selection Score [s1_frozen]",
+    "value": 0.38744,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Best Selection Score [s1_frozen]",
+    "value": 0.44525,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Referable DR AUC [s1_frozen]",
+    "value": 0.79713,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Minimum Recall [s1_frozen]",
+    "value": 0.01469,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Stage-wise Epoch Count (done) [s2_lora]",
+    "value": 12,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average QWK [s2_lora]",
+    "value": 0.62785,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Best QWK [s2_lora]",
+    "value": 0.69488,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Selection Score [s2_lora]",
+    "value": 0.55026,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Best Selection Score [s2_lora]",
+    "value": 0.6128,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Referable DR AUC [s2_lora]",
+    "value": 0.8606,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Minimum Recall [s2_lora]",
+    "value": 0.05273,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Stage-wise Epoch Count (done) [s3_unfreeze]",
+    "value": 14,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average QWK [s3_unfreeze]",
+    "value": 0.70593,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Best QWK [s3_unfreeze]",
+    "value": 0.71654,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Selection Score [s3_unfreeze]",
+    "value": 0.61971,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Best Selection Score [s3_unfreeze]",
+    "value": 0.62906,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Referable DR AUC [s3_unfreeze]",
+    "value": 0.89872,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Minimum Recall [s3_unfreeze]",
+    "value": 0.10835,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Stage-wise Epoch Count (done) [s4_full]",
+    "value": 14,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average QWK [s4_full]",
+    "value": 0.70933,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Best QWK [s4_full]",
+    "value": 0.71904,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Selection Score [s4_full]",
+    "value": 0.62142,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Best Selection Score [s4_full]",
+    "value": 0.62593,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Referable DR AUC [s4_full]",
+    "value": 0.90038,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "training",
+    "parameter": "Average Minimum Recall [s4_full]",
+    "value": 0.11299,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "timing",
+    "parameter": "Epoch Wall-clock Time (last, s)",
+    "value": 981.8,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "timing",
+    "parameter": "Average Training Time per Epoch (min)",
+    "value": 15.821,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "timing",
+    "parameter": "Total training time (h)",
+    "value": 11.866,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "timing",
+    "parameter": "Score versus Training Time (Pearson r)",
+    "value": 0.7508,
+    "source": "history.csv",
+    "status": "derived",
+    "note": "figure: paper_tables/score_vs_time.png and the PDF report"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Training Loss",
+    "value": 2.376761,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Training Loss",
+    "value": 2.347844,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Accuracy",
+    "value": 0.7618,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Accuracy",
+    "value": 0.7642,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Macro F1",
+    "value": 0.489944,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Macro F1",
+    "value": 0.497854,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Quadratic Weighted Kappa (QWK)",
+    "value": 0.710375,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Quadratic Weighted Kappa (QWK)",
+    "value": 0.716536,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Minimum Grade Recall",
+    "value": 0.10452,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Minimum Grade Recall",
+    "value": 0.135593,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Referable DR AUC (refAUC)",
+    "value": 0.899977,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Referable DR AUC (refAUC)",
+    "value": 0.901417,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Sight-Threatening DR AUC (STDR AUC)",
+    "value": 0.960048,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Sight-Threatening DR AUC (STDR AUC)",
+    "value": 0.960243,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Screening Cleared Rate",
+    "value": 0.9474,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Screening Cleared Rate",
+    "value": 0.9454,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Screening NPV",
+    "value": 0.985223,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Screening NPV",
+    "value": 0.985403,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Screening Threshold",
+    "value": 0.497511,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Screening Threshold",
+    "value": 0.482209,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Composite Selection Score",
+    "value": 0.622203,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Composite Selection Score",
+    "value": 0.629063,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Miner 90th-Percentile Hardness",
+    "value": 1.678802,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Miner 90th-Percentile Hardness",
+    "value": 1.679641,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Boundary Error Rate",
+    "value": 0.15173,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Boundary Error Rate",
+    "value": 0.145529,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Per-grade Recall Spread",
+    "value": 0.806296,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_epoch",
+    "parameter": "Per-grade Recall Spread",
+    "value": 0.772783,
+    "source": "history.csv",
+    "status": "computed",
+    "note": "epoch 30 (best composite selection score)"
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Grade 0 Recall",
+    "value": 0.910816,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Grade 1 Recall",
+    "value": 0.10452,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Grade 2 Recall",
+    "value": 0.408108,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Grade 3 Recall",
+    "value": 0.483333,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_last_epoch",
+    "parameter": "Grade 4 Recall",
+    "value": 0.536082,
+    "source": "history.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_over_run",
+    "parameter": "Best QWK",
+    "value": 0.719043,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_over_run",
+    "parameter": "Best Selection Score",
+    "value": 0.629063,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_over_run",
+    "parameter": "Best Minimum-Class Recall",
+    "value": 0.169492,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_over_run",
+    "parameter": "Best Referable DR AUC",
+    "value": 0.902905,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "metrics_best_over_run",
+    "parameter": "Best STDR AUC",
+    "value": 0.962117,
+    "source": "history.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_ord (mean / flag)",
+    "value": "0.31440 / ok",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_hier (mean / flag)",
+    "value": "0.50022 / ok",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_bnd (mean / flag)",
+    "value": "0.62466 / ok",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_con (mean / flag)",
+    "value": "3.18520 / flat",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_les (mean / flag)",
+    "value": "4.91517 / flat",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_pa (mean / flag)",
+    "value": "0.00707 / ok",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_cbf (mean / flag)",
+    "value": "0.45981 / ok",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_xai (mean / flag)",
+    "value": "0.69566 / ok",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_aux_les (mean / flag)",
+    "value": "0.00000 / near-zero",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_aux_xai (mean / flag)",
+    "value": "0.00000 / near-zero",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "loss_audit",
+    "parameter": "train_dqk (mean / flag)",
+    "value": "0.44823 / ok",
+    "source": "history.csv",
+    "status": "derived",
+    "note": "near-zero or flat terms contribute no learning signal - check with the abl_* runs"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] qwk",
+    "value": "0.7001 [0.6707, 0.7279]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] macro_f1",
+    "value": "0.5104 [0.4793, 0.5377]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] accuracy",
+    "value": "0.7586 [0.7444, 0.7722]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] min_grade_recall",
+    "value": "0.1304 [0.0964, 0.1657]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] recall_spread",
+    "value": "0.7731 [0.7359, 0.8071]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] ref_auc",
+    "value": "0.8938 [0.8803, 0.9071]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] stdr_auc",
+    "value": "0.9581 [0.9377, 0.9731]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] recall grade 0",
+    "value": "0.9036 [0.8925, 0.9138]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] recall grade 1",
+    "value": "0.1304 [0.0964, 0.1657]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] recall grade 2",
+    "value": "0.3951 [0.3594, 0.4315]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] recall grade 3",
+    "value": "0.5760 [0.4671, 0.6667]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] recall grade 4",
+    "value": "0.5487 [0.4330, 0.6598]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[as_saved] n_images / n_patients",
+    "value": "5266 / 2634",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] qwk",
+    "value": "0.7212 [0.6940, 0.7468]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] macro_f1",
+    "value": "0.4230 [0.3976, 0.4479]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] accuracy",
+    "value": "0.7205 [0.7062, 0.7345]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] min_grade_recall",
+    "value": "0.1726 [0.1341, 0.1911]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] recall_spread",
+    "value": "0.7196 [0.6978, 0.7579]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] ref_auc",
+    "value": "0.8938 [0.8803, 0.9071]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] stdr_auc",
+    "value": "0.9581 [0.9377, 0.9731]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] recall grade 0",
+    "value": "0.8922 [0.8810, 0.9034]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] recall grade 1",
+    "value": "0.1766 [0.1354, 0.2176]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] recall grade 2",
+    "value": "0.1726 [0.1455, 0.2018]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] recall grade 3",
+    "value": "0.4240 [0.3140, 0.5285]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] recall grade 4",
+    "value": "0.7168 [0.6168, 0.8120]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[tuned_cuts] n_images / n_patients",
+    "value": "5266 / 2634",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] qwk",
+    "value": "0.7028 [0.6757, 0.7287]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] macro_f1",
+    "value": "0.4651 [0.4403, 0.4896]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] accuracy",
+    "value": "0.7079 [0.6941, 0.7211]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] min_grade_recall",
+    "value": "0.1957 [0.1593, 0.2366]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] recall_spread",
+    "value": "0.6489 [0.6070, 0.6879]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] ref_auc",
+    "value": "0.8938 [0.8803, 0.9071]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] stdr_auc",
+    "value": "0.9581 [0.9377, 0.9731]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] recall grade 0",
+    "value": "0.8445 [0.8319, 0.8576]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] recall grade 1",
+    "value": "0.1957 [0.1593, 0.2366]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] recall grade 2",
+    "value": "0.2992 [0.2644, 0.3325]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] recall grade 3",
+    "value": "0.6320 [0.5403, 0.7222]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] recall grade 4",
+    "value": "0.6018 [0.4904, 0.7063]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[logit_adjust] n_images / n_patients",
+    "value": "5266 / 2634",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] qwk",
+    "value": "0.7427 [0.7159, 0.7665]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] macro_f1",
+    "value": "0.4408 [0.4115, 0.4698]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] accuracy",
+    "value": "0.7193 [0.7038, 0.7355]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] min_grade_recall",
+    "value": "0.2174 [0.1657, 0.2539]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] recall_spread",
+    "value": "0.6552 [0.6144, 0.7102]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] ref_auc",
+    "value": "0.8938 [0.8803, 0.9071]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] stdr_auc",
+    "value": "0.9581 [0.9377, 0.9731]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "patient-level bootstrap 95% CI"
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] recall grade 0",
+    "value": "0.8726 [0.8588, 0.8873]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] recall grade 1",
+    "value": "0.2174 [0.1657, 0.2715]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] recall grade 2",
+    "value": "0.2519 [0.2131, 0.2932]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] recall grade 3",
+    "value": "0.3760 [0.2671, 0.4867]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] recall grade 4",
+    "value": "0.7080 [0.5922, 0.8125]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_results",
+    "parameter": "[eye_fusion] n_images / n_patients",
+    "value": "5266 / 2634",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.985] threshold",
+    "value": 0.48223,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.985] cleared_rate",
+    "value": 0.94379,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.985] npv",
+    "value": 0.98612,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.985] sensitivity",
+    "value": 0.71008,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.985] specificity",
+    "value": 0.97474,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.985] ppv",
+    "value": 0.57095,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.985] missed",
+    "value": 69,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.985] prevalence",
+    "value": 0.0452,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.985] npv 95% CI (exact)",
+    "value": "[0.98246, 0.98918]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.99] threshold",
+    "value": 0.34186,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.99] cleared_rate",
+    "value": 0.92442,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.99] npv",
+    "value": 0.99055,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.99] sensitivity",
+    "value": 0.80672,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.99] specificity",
+    "value": 0.95903,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.99] ppv",
+    "value": 0.48241,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.99] missed",
+    "value": 46,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.99] prevalence",
+    "value": 0.0452,
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "threshold fitted on validation"
+  },
+  {
+    "section": "test_screening",
+    "parameter": "[npv_target_0.99] npv 95% CI (exact)",
+    "value": "[0.98742, 0.99307]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [as_saved] qwk",
+    "value": "0.6138 [0.5881, 0.6391]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [as_saved] macro_f1",
+    "value": "0.2965 [0.2798, 0.3139]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [as_saved] accuracy",
+    "value": "0.3308 [0.3131, 0.3508]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [as_saved] min_grade_recall",
+    "value": "0.0143 [0.0066, 0.0241]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [as_saved] ref_auc",
+    "value": "0.8745 [0.8588, 0.8888]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [as_saved] stdr_auc",
+    "value": "0.9099 [0.8969, 0.9221]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [tuned_cuts] qwk",
+    "value": "0.6387 [0.6124, 0.6637]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [tuned_cuts] macro_f1",
+    "value": "0.3197 [0.3039, 0.3355]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [tuned_cuts] accuracy",
+    "value": "0.3645 [0.3449, 0.3855]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [tuned_cuts] min_grade_recall",
+    "value": "0.0371 [0.0240, 0.0516]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [tuned_cuts] ref_auc",
+    "value": "0.8745 [0.8588, 0.8888]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [tuned_cuts] stdr_auc",
+    "value": "0.9099 [0.8969, 0.9221]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [logit_adjust] qwk",
+    "value": "0.6492 [0.6233, 0.6727]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [logit_adjust] macro_f1",
+    "value": "0.3302 [0.3134, 0.3474]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [logit_adjust] accuracy",
+    "value": "0.3635 [0.3446, 0.3845]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [logit_adjust] min_grade_recall",
+    "value": "0.0428 [0.0292, 0.0593]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [logit_adjust] ref_auc",
+    "value": "0.8745 [0.8588, 0.8888]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "external",
+    "parameter": "external [logit_adjust] stdr_auc",
+    "value": "0.9099 [0.8969, 0.9221]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "seeds",
+    "parameter": "qwk mean +/- SD over 3 runs",
+    "value": "0.7198 +/- 0.0070",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "seeds",
+    "parameter": "macro_f1 mean +/- SD over 3 runs",
+    "value": "0.4337 +/- 0.0124",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "seeds",
+    "parameter": "ref_auc mean +/- SD over 3 runs",
+    "value": "0.8953 +/- 0.0033",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "seeds",
+    "parameter": "stdr_auc mean +/- SD over 3 runs",
+    "value": "0.9529 +/- 0.0049",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "decoders",
+    "parameter": "cutpoints",
+    "value": "[0.7270336119418556, 1.6808518760939124, 2.176243149637412, 2.9188300599526613]",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "decoders",
+    "parameter": "logit_adjust_tau",
+    "value": "0.5",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "decoders",
+    "parameter": "eye_fusion_alpha",
+    "value": "0.45",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "comparison",
+    "parameter": "abl_no_crop_moe: dQWK (reference - model)",
+    "value": "-0.0341 [-0.0503, -0.0182] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "abl_no_fusion: dQWK (reference - model)",
+    "value": "+0.0094 [-0.0057, +0.0248] p_holm=0.198",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "abl_no_local: dQWK (reference - model)",
+    "value": "+0.0977 [+0.0771, +0.1165] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "convnext_tiny: dQWK (reference - model)",
+    "value": "+0.7405 [+0.7146, +0.7636] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "deit_small: dQWK (reference - model)",
+    "value": "+0.7405 [+0.7146, +0.7636] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "densenet121: dQWK (reference - model)",
+    "value": "+0.1047 [+0.0804, +0.1289] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "dinov2_small: dQWK (reference - model)",
+    "value": "+0.7405 [+0.7146, +0.7636] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "efficientnet_b0: dQWK (reference - model)",
+    "value": "+0.1344 [+0.1077, +0.1606] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "mobilenetv3_large: dQWK (reference - model)",
+    "value": "+0.1164 [+0.0916, +0.1417] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "regnety_016: dQWK (reference - model)",
+    "value": "+0.0903 [+0.0631, +0.1166] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "resnet18: dQWK (reference - model)",
+    "value": "+0.1802 [+0.1489, +0.2082] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "resnet50: dQWK (reference - model)",
+    "value": "+0.1693 [+0.1411, +0.1974] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "resnext50: dQWK (reference - model)",
+    "value": "+0.1117 [+0.0864, +0.1363] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "retfound_full: dQWK (reference - model)",
+    "value": "+0.6226 [+0.5780, +0.6636] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "retfound_linear: dQWK (reference - model)",
+    "value": "+0.5090 [+0.4614, +0.5479] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "swin_tiny: dQWK (reference - model)",
+    "value": "+0.7405 [+0.7146, +0.7636] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "vit_base: dQWK (reference - model)",
+    "value": "+0.7405 [+0.7146, +0.7636] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "vit_small: dQWK (reference - model)",
+    "value": "+0.5845 [+0.5451, +0.6244] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "vit_small_linear: dQWK (reference - model)",
+    "value": "+0.2669 [+0.2280, +0.3033] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "vit_small_lora: dQWK (reference - model)",
+    "value": "+0.1603 [+0.1308, +0.1890] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "comparison",
+    "parameter": "vit_tiny: dQWK (reference - model)",
+    "value": "+0.4139 [+0.3716, +0.4540] p_holm=0.021",
+    "source": "final_evaluation.json",
+    "status": "computed",
+    "note": "matched-budget, paired, Holm-corrected"
+  },
+  {
+    "section": "preprocessing",
+    "parameter": "A1 gate decision: accept",
+    "value": 24003,
+    "source": "cache/meta.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "preprocessing",
+    "parameter": "A1 gate decision: enhance",
+    "value": 10940,
+    "source": "cache/meta.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "preprocessing",
+    "parameter": "A1 gate decision: retake",
+    "value": 165,
+    "source": "cache/meta.csv",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "preprocessing",
+    "parameter": "mean q_quality",
+    "value": 0.7888,
+    "source": "cache/meta.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "preprocessing",
+    "parameter": "mean q_domain",
+    "value": 0.6511,
+    "source": "cache/meta.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "preprocessing",
+    "parameter": "mean q_lesion",
+    "value": 0.5059,
+    "source": "cache/meta.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "preprocessing",
+    "parameter": "mean q_blur",
+    "value": 0.5534,
+    "source": "cache/meta.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "preprocessing",
+    "parameter": "mean q_illumination",
+    "value": 0.7195,
+    "source": "cache/meta.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "preprocessing",
+    "parameter": "mean quality_score",
+    "value": 0.6468,
+    "source": "cache/meta.csv",
+    "status": "derived",
+    "note": ""
+  },
+  {
+    "section": "lesion_pretraining",
+    "parameter": "epoch",
+    "value": 10,
+    "source": "lesion_pretrain/history.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "lesion_pretraining",
+    "parameter": "train_loss",
+    "value": 1.95492,
+    "source": "lesion_pretrain/history.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "lesion_pretraining",
+    "parameter": "dice_MA",
+    "value": 0.00306,
+    "source": "lesion_pretrain/history.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "lesion_pretraining",
+    "parameter": "dice_HE",
+    "value": 0.036,
+    "source": "lesion_pretrain/history.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "lesion_pretraining",
+    "parameter": "dice_EX_H",
+    "value": 0.13188,
+    "source": "lesion_pretrain/history.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "lesion_pretraining",
+    "parameter": "dice_EX_S",
+    "value": 0.00233,
+    "source": "lesion_pretrain/history.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "lesion_pretraining",
+    "parameter": "dice_NV",
+    "value": NaN,
+    "source": "lesion_pretrain/history.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "lesion_pretraining",
+    "parameter": "dice_ME",
+    "value": NaN,
+    "source": "lesion_pretrain/history.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "lesion_pretraining",
+    "parameter": "dice_mean",
+    "value": 0.04332,
+    "source": "lesion_pretrain/history.json",
+    "status": "computed",
+    "note": ""
+  },
+  {
+    "section": "calibration",
+    "parameter": "calibrator.pt present",
+    "value": true,
+    "source": "calibrator.pt",
+    "status": "computed",
+    "note": ""
+  }
+]

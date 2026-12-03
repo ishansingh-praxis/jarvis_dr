@@ -1,0 +1,85 @@
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 32, 'lr': 0.0003, 'seed': 7, 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+
+[run] resnext50 (baseline)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+      FAILED: AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[run] efficientnet_b0 (baseline)
+      FAILED: AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[run] mobilenetv3_large (baseline)
+      FAILED: AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[run] regnety_016 (baseline)
+      FAILED: AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[run] convnext_tiny (baseline)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 30.50 MiB is free. Process 481278 has 5.74 GiB memory in use. Process 481505 has 72.26 GiB memory in use. Including non-PyTorch memory, this process has 1.19 GiB memory in use. Of the allocated memory 689.31 MiB is allocated by PyTorch, and 22.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] densenet121 (baseline)
+      FAILED: OutOfMemoryError: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 50.50 MiB is free. Process 481278 has 5.74 GiB memory in use. Process 481505 has 72.25 GiB memory in use. Including non-PyTorch memory, this process has 1.18 GiB memory in use. Of the allocated memory 672.85 MiB is allocated by PyTorch, and 29.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[run] vit_tiny (baseline)
+      acc=0.7100 QWK=0.3266 refAUC=0.7307 trainable=5,525,381 (18.9 min)
+
+[run] vit_small (baseline)
+      acc=0.6692 QWK=0.1560 refAUC=0.6251 trainable=21,667,589 (20.0 min)
+
+[run] deit_small (baseline)
+      acc=0.7364 QWK=0.0000 refAUC=0.4909 trainable=21,667,589 (18.94 min)
+
+[run] swin_tiny (baseline)
+      acc=0.7364 QWK=0.0000 refAUC=0.4944 trainable=27,523,199 (21.2 min)
+
+[run] dinov2_small (baseline)
+      acc=0.7364 QWK=0.0000 refAUC=0.5526 trainable=21,630,725 (23.01 min)
+
+[run] vit_small_linear (baseline)
+      acc=0.7341 QWK=0.4736 refAUC=0.7986 trainable=1,925 (19.43 min)
+
+[run] vit_small_lora (baseline)
+      acc=0.7431 QWK=0.5802 refAUC=0.8452 trainable=223,109 (18.79 min)
+
+====================================================================================================
+model                  family           acc     QWK  refAUC      F1     ECE    trainable    min
+----------------------------------------------------------------------------------------------------
+vit_small_lora         Adaptation    0.7431  0.5802  0.8452  0.4613  0.1145      223,109   18.8
+vit_small_linear       Adaptation    0.7341  0.4736  0.7986  0.3932  0.2368        1,925   19.4
+vit_tiny               Transformer   0.7100  0.3266  0.7307  0.3135  0.2397    5,525,381   18.9
+vit_small              Transformer   0.6692  0.1560  0.6251  0.2425  0.2707   21,667,589   20.0
+deit_small             Transformer   0.7364  0.0000  0.4909  0.1696  0.3398   21,667,589   18.9
+swin_tiny              Transformer   0.7364  0.0000  0.4944  0.1696  0.3289   27,523,199   21.2
+dinov2_small           Transformer   0.7364  0.0000  0.5526  0.1696  0.3786   21,630,725   23.0
+====================================================================================================
+7 models compared | saved to outputs/study/comparison_shards/s4/comparison.json
+
+[significance] 'complete' has no cached predictions yet - run it (or don't --only exclude it) to get the significance table.
+
+[FAILED ENTRIES] 6: resnext50 (AcceleratorError: CUDA error: out of memory
+Search for `cuda), efficientnet_b0 (AcceleratorError: CUDA error: out of memory
+Search for `cuda), mobilenetv3_large (AcceleratorError: CUDA error: out of memory
+Search for `cuda), regnety_016 (AcceleratorError: CUDA error: out of memory
+Search for `cuda), convnext_tiny (OutOfMemoryError: CUDA out of memory. Tried to allocate 38.0), densenet121 (OutOfMemoryError: CUDA out of memory. Tried to allocate 50.0)

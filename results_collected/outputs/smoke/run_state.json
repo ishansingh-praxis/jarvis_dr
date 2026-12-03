@@ -1,0 +1,58 @@
+{
+  "steps": {
+    "selftest": {
+      "status": "done",
+      "critical": true,
+      "seconds": 24.8,
+      "returncode": 0,
+      "started": "2026-11-30T10:19:33",
+      "log": "logs/selftest.log",
+      "note": ""
+    },
+    "data_synth": {
+      "status": "done",
+      "critical": true,
+      "seconds": 1.3,
+      "returncode": 0,
+      "started": "2026-11-30T10:19:58",
+      "log": "logs/data_synth.log",
+      "note": ""
+    },
+    "data_synth_ext": {
+      "status": "done",
+      "critical": false,
+      "seconds": 0.7,
+      "returncode": 0,
+      "started": "2026-11-30T10:19:59",
+      "log": "logs/data_synth_ext.log",
+      "note": ""
+    },
+    "preprocess": {
+      "status": "done",
+      "critical": true,
+      "seconds": 13.5,
+      "returncode": 0,
+      "started": "2026-11-30T10:20:00",
+      "log": "logs/preprocess.log",
+      "note": ""
+    },
+    "preprocess_external": {
+      "status": "done",
+      "critical": false,
+      "seconds": 8.7,
+      "returncode": 0,
+      "started": "2026-11-30T10:20:13",
+      "log": "logs/preprocess_external.log",
+      "note": ""
+    },
+    "lesion_pretrain": {
+      "status": "done",
+      "critical": false,
+      "seconds": 21.5,
+      "returncode": 0,
+      "started": "2026-11-30T10:20:22",
+      "log": "logs/lesion_pretrain.log",
+      "note": ""
+    }
+  }
+}
