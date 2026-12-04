@@ -29,7 +29,7 @@ with them, for a fair comparison: the frozen patient split and the external coho
 | P12 | One eye at a time | +0.03–0.04 QWK available | Fellow-eye head + decoder (paired on EyePACS and Messidor-2) |
 | P13 | Untested additions | drop-path / layer decay / mass XAI / noise weights: +0.001 | Every R8 choice tested against a measured seed-noise floor (S0) |
 | P14 | Double enhancement | ALPP still mixes enhancement branches on top of RMLN | Tested on/off (S2); simpler wins a tie |
-| P15 | Late-stage compute with little gain | stage 4 ≤ +0.004; stage 5 crt negative for 1337 | Kept for seed 101 (cannot be judged in short runs); revisited after seed 101 |
+| P15 | Late-stage compute with little gain | stage 4 ≤ +0.004; stage 5 crt negative for 1337 | Stage 4 made a real full fine-tune for seed 101 (backbone lr 1e-4, layer decay 0.75); it declined, so it was rerun from the stage-3 end at backbone lr 5e-5 with lambda_XAI held at 0.02 (section 5) |
 | P16 | Post-training chain untested | calibration/decoding/referral/TTA/XAI not built for R8 | Built and tested end to end on the pilot model **before** the main run |
 | P17 | Claims not comparable to published | internal split ≠ Kaggle test; RETFound papers in-domain | Claims: same-protocol baselines, Messidor-2 vs same-public-data work, IDRiD official 103-image split |
 
@@ -45,10 +45,10 @@ with them, for a fair comparison: the frozen patient split and the external coho
 | Lesion segmenter | U-Net (ResNet-34), DDR train, thresholds on DDR val, checked on DDR test; binary pseudo-masks for MA, HE, EX, SE; crop centres from lesion peaks + macula + disc | ✅ (A9–A12) |
 | Label noise | 5-fold out-of-fold RETFound features + fellow eye; ungradable ×0.3 | ✅ (A13) |
 | Model | RETFound ViT-L + GLA-LoRA; global + crop views; lesion experts (prior-initialised); pathology–anatomy fusion; CORAL ordinal head (ladder from class prior) | ✅ learns (A15b) |
-| Losses | ordinal (label smoothing 0.1) · hierarchical 0.5 · class-balanced focal 0.3 · kappa 0.5 · boundary 0.2 · under-grading 0.15 (stages 3–4) · lesion 0.3 or 0.1 · contrastive 0.1 (4,096 memory) · XAI mass 0→0.02→0.05 | lesion weight by S3; lesion on/off by S7 |
+| Losses | ordinal (label smoothing 0.1) · hierarchical 0.5 · class-balanced focal 0.3 · kappa 0.5 · boundary 0.2 · under-grading 0.15 (stages 3–4) · lesion 0.3 or 0.1 · contrastive off (0.0; 4,096 memory) · XAI mass 0 → 0 → ramp to 0.02 in stage 3 → held at 0.02 in stage 4 (was ramp to 0.05) | lesion weight by S3; lesion on/off by S7; contrastive and XAI decided 3–4 Dec |
 | Sampling | class power −0.25 + hard-example mining; 8,000 images/epoch | fixed (P2 lesson) |
 | Augmentation | flip, ±15° rotation, 0.9–1.1 scale; colour/gamma/JPEG/noise/blur from stage 2 | ✅ (A2) |
-| Schedule | stages 5 / 12 / 14 / 14 / 3 (frozen → LoRA → top third → full → balanced head), patience 14 | ✅ dry run (A20) |
+| Schedule | stages 5 / 12 / 14 / 14 / 3 (frozen → LoRA → top third → full → balanced head), patience 14. Stage 3: top 8 of 24 blocks, backbone lr 2e-5, layer decay 0.65. Stage 4: all 24 blocks, backbone lr **5e-5**, layer decay 0.75, head lr 2e-5 | ✅ dry run (A20); stage-4 lr changed 4 Dec (section 5) |
 | Selection | full validation set; 3-epoch moving average; best.pt = average of that window | ✅ (A16, A17) |
 | Calibration & decoding | per-class temperature; cut-offs on validation; fellow-eye head + blend; balanced (primary) and QWK-optimised operating points | built + tested on the pilot model |
 | Referral | ungradable, high entropy or TTA disagreement → human; coverage-vs-error curves | built + tested on the pilot model |
@@ -81,3 +81,26 @@ Start: after run_all (expected 3 Dec, 8 AM–2 PM IST). Sensitivity + pilot repo
 
 Honest limits: published results built on large multi-graded private data (Gulshan 2016) are not a fair target; the
 Kaggle official test set is not used, so no head-to-head EyePACS leaderboard claim.
+
+## 5. Stage-4 change (4 Dec 2026)
+
+Seed 101's first stage 4 (backbone lr 1e-4, layer decay 0.75, lambda_XAI ramping 0.02 → 0.05) peaked at 0.679 at stage-4 epoch 3 (global epoch 34) and fell to 0.655 by epoch 38. No stage-4 epoch beat the stage-3 reference (0.6804 + 0.003). It was stopped mid-epoch 39 and archived in `outputs/r8/seed101_s4run1_lr1e-4_archive/`.
+
+Stage 4 was rerun from the stage-3-end snapshot (epoch 31) with two corrections, which seeds 202 and 303 inherit through `outputs/r8/sens/final_settings.json`:
+
+| Setting | Run 1 | Rerun (current recipe) |
+|---|---|---|
+| Stage-4 backbone lr / layer decay | 1e-4 / 0.75 | **5e-5** / 0.75 |
+| lambda_XAI in stage 4 | ramp 0.02 → 0.05 | **held at 0.02** (`xai_weight` "0,0,0.02,0.02,0") |
+
+Stage-4 epochs 1–7 (global 32–38), balanced score on validation:
+
+| Epoch | 32 | 33 | 34 | 35 | 36 | 37 | 38 |
+|---|---|---|---|---|---|---|---|
+| Run 1 | 0.673 | 0.672 | 0.679 | 0.669 | 0.664 | 0.661 | 0.655 |
+| Rerun | 0.658 | 0.673 | 0.676 | 0.669 | 0.659 | 0.662 | 0.675 |
+
+The rerun ended its seventh stage-4 epoch rising (0.675 against 0.655) and was kept. Neither run beat the stage-3 best (epoch 29, 0.682), which stays in `best.pt`.
+
+Diagnosis: both runs show the same shape, so the learning rate and the XAI ramp are not the main cause. Training loss jumps from about 1.38 to 1.57–1.67 within the first 25 stage-4 steps, while the warm-up learning rate is still about 3.5% of its peak. This points to the stage switch itself: 16 more blocks become trainable, drop-path turns on in 15 of them, and the optimiser restarts. Training loss only returns to its stage-3 level by epoch 38, so this is recovery from a disruption, not overfitting. Not tested (would need code changes and reruns of all seeds): drop-path only on blocks trained in stage 3, gradual unfreezing within stage 4.
+

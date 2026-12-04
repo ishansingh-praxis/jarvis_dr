@@ -1,5 +1,10 @@
 # Runbook: one command on a cloud GPU
 
+> Updated 4 Dec 2026. Two pipelines live in this repo: the **study** (`run_all.py`, seeds 1337 / 2024 / 7,
+> outputs in `outputs/study/`) and **R8**, the new methodology (`r8/run_r8.py`, seeds 101 / 202 / 303,
+> outputs in `outputs/r8/`). Both have been run on real data on a CUDA GPU. The 30 Nov version of this file is
+> in `outputs/archive_2026-11-30/docs/`. R8 is described in [R8](#r8-the-new-methodology) at the end.
+
 ```bash
 export KAGGLE_API_TOKEN=...                  # EyePACS + DDR: new-style Kaggle token (Kaggle -> Settings -> API)
 # or the legacy pair:  export KAGGLE_USERNAME=...  KAGGLE_KEY=...   (or a ~/.kaggle/access_token / kaggle.json file)
@@ -54,6 +59,11 @@ continues. The reports are produced **even after a failure**, from whatever fini
 
 ## What is real and what is not
 
+* **Status 4 Dec 2026:** the study has run end to end on real EyePACS / DDR / FDR26 / Messidor-2 / IDRiD on a
+  CUDA GPU (ViT-Large at 512 px). The notes below were written before that run and are kept for context.
+* **Fixed after the real run:** the matched baselines in `comparison` / `final_matched` collapsed (constant lr
+  3e-4 for full fine-tuning, inputs not normalised); `scripts/07_compare_models.py` was fixed on 3 Dec and the
+  18 baselines re-run with `outputs/study/tools/rerun_baselines_v2.sh` into `comparison_v2` / `final_matched_v2`.
 * **Verified here (CPU, synthetic data):** the architecture self-test (25/25), the rebuilt `dr.data` package,
   preprocessing, lesion pretraining, the statistics and the reports. Run `--smoke` on the cloud machine first:
   it exercises every step in the order the real run uses.
@@ -70,3 +80,40 @@ continues. The reports are produced **even after a failure**, from whatever fini
 * FDR26 is near-balanced and curated: its NPV / cleared-rate are deliberately not reported; patient ids there are
   inferred from file names.
 * The old `outputs/retfound_plus_laft_xai` results predate all of this (32/45 epochs, 6,000-image subset, 224 px).
+
+<a name="r8-the-new-methodology"></a>
+## R8, the new methodology
+
+```bash
+python r8/run_r8.py --main --confirm-main --seeds 101 --until p11_baselines_v2   # seed 101 + fixed baselines
+python r8/run_r8.py --main --confirm-main --seeds 101,202,303 [--p13]            # all seeds, ensemble, comparison, ablations
+tail -f outputs/r8/logs/run_r8.log         # orchestrator; per-step logs in outputs/r8/logs/<step>.log
+tail -f outputs/r8/logs/epoch_watch.log    # one line per epoch: score, QWK, F1, ref AUC, per-grade recall, vs R7
+```
+
+Per seed, in order: `p7_train_seed<N>` (48 epochs: 5 / 12 / 14 / 14 / 3, 8,000 images per epoch) →
+`p9_eval_{val,test,messidor2,idrid,fdr26}_seed<N>` (6-view TTA) → `p8_decode_seed<N>` (validation-fitted
+decoding) → `p10_xai_seed<N>` (XAI vs expert masks). After seed 101: `p11_baselines_v2`. After all seeds:
+`p12_ensemble`, `p12_decode_ensemble`, `p14_*` (old seeds decoded identically, final comparison); with `--p13`,
+the four ablation runs and `p13_final_comparison`.
+
+| what | where |
+|---|---|
+| recipe (read by every seed) | `outputs/r8/sens/final_settings.json` |
+| step status / timings | `outputs/r8/steps.csv` |
+| per-seed run | `outputs/r8/seed<N>/` (`history.csv`, `best.pt`, `predictions_*_tta*.npz`, `decode/`, `xai/`) |
+| final comparison (seed 101 only) | `outputs/r8/final_comparison_seed101/final_comparison.{md,json}` |
+| R8 report | `outputs/r8/report/R8_report.pdf` (+ `.txt`, `tables/*.csv`), built by `r8/scripts/r8_18_report.py` |
+| archived attempts | `outputs/r8/seed101_v1_rmlnlc_aug/` (v1, stopped), `outputs/r8/seed101_s4run1_lr1e-4_archive/` (stage-4 run 1), `outputs/r8/seed101_s3end_snapshot/` |
+
+**Resuming:** re-run the same `run_r8.py` command. Finished steps are skipped (each step checks its output),
+training resumes from its mid-epoch checkpoint. Chain scripts used on the GPU machine are in
+`outputs/r8/logs/*.sh` (currently `seed101_report_chain.sh`: waits for seed-101 training, runs the command
+above with `--until p11_baselines_v2`, then the final comparison, the R8 report and the repo-level reports).
+
+**Gotchas:** `03_train --stage-epochs` is zipped with the stage list, so a short list silently drops later
+stages; the ensemble / final-comparison steps are skipped if their output exists, so a single-seed comparison
+is written to `final_comparison_seed101/` to keep `ensemble/` and `final_comparison/` free for the 3-seed run.
+
+**Repo-level reports** (refresh any time): `python generate_epoch_ledger_pdf.py`,
+`python generate_objectives_report.py`, `python generate_session_report.py` → `outputs/*.pdf`.

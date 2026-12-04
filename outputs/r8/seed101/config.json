@@ -156,7 +156,7 @@
       0.0,
       0.0,
       0.02,
-      0.05,
+      0.02,
       0.0
     ],
     "ramp_within_stage": true,
@@ -252,7 +252,7 @@
         "unfreeze_frac": 1.0,
         "head_lr": 2e-05,
         "lora_lr": 2e-05,
-        "backbone_lr": 0.0001,
+        "backbone_lr": 5e-05,
         "train_alpp": true,
         "sampling_power": null,
         "corrections": false,

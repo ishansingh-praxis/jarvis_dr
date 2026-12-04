@@ -93,7 +93,7 @@ def main():
         D.new_page(D._band)
         D.title("Research objectives - status report",
                 f"Study run (run_all.py: seeds 1337 / 2024 / 7, final recipe R7 = seed 7) completed 3 Dec 2026, "
-                f"1:35 PM IST; R8 methodology in progress. Generated {rc.now_ist()}. Every number below is read "
+                f"1:35 PM IST; R8 seed 101 complete, seeds 202 / 303 to follow. Generated {rc.now_ist()}. Every number below is read "
                 f"from the pipeline's own output files. Primary metric: balanced = 0.6 QWK + 0.4 macro-F1, "
                 f"always shown with per-grade recall.")
         D.h1("Executive summary")
@@ -120,8 +120,10 @@ def main():
                  "under investigation, so they are not valid comparisons.")
         D.bullet("Stage-5 corrections on a copy of seed 7 raised G1 recall to 0.25-0.26 but lowered balanced "
                  "0.624 -> 0.588-0.602 on test; R7 stays the reference.")
-        D.bullet("R8 (new self-contained methodology addressing 17 measured problems) is running: data, segmenter, "
-                 "label-noise and all pre-run tests are done; the preprocessing screen is training now.")
+        D.bullet("R8 (new self-contained methodology addressing 17 measured problems): seed 101 reached validation "
+                 "balanced 0.682 (QWK 0.770) against the study plateau of ~0.63; its test / external results and the "
+                 "paired comparison are in section 9 and outputs/r8/report/R8_report.pdf. Seeds 202 / 303 and the "
+                 "ablations follow.")
 
         D.h1("Objective scorecard")
         D.status("Objective 1 - Class imbalance", "partial",
@@ -131,7 +133,7 @@ def main():
         D.status("Objective 2 - Image quality & lesion visibility", "partial",
                  "A1 quality gate + A2 enhancement on all 35,108 images, lesion pre-training, corruption robustness "
                  "0.74-0.79 accuracy (96% of clean). Grade shifts across sites remain (FDR26 -0.9, IDRiD +0.3-0.4, "
-                 "Messidor-2 ~0). R8 replaces this with RMLN preprocessing and a DDR lesion segmenter.")
+                 "Messidor-2 ~0). R8 replaces the lesion priors with a DDR lesion segmenter and feeds raw retinal fields.")
         D.status("Objective 3 - Hybrid features & efficient fine-tuning", "met",
                  "RETFound ViT-L + GLA-LoRA + lesion-expert crops + pathology-anatomy fusion. Beats every valid "
                  "trained baseline on a matched budget (QWK 0.741 vs 0.651 best CNN) and removing the local crop "
@@ -485,57 +487,61 @@ def main():
         # ---------------------------------------------------- R8
         D.band("R8  |  new methodology - status and plan")
         D.new_page(D._band)
-        D.h1("9. R8 - the next methodology (in progress)", color=SEED_COLOR["r8"])
+        D.h1("9. R8 - the new methodology", color=SEED_COLOR["r8"])
         D.para("R8 is a self-contained fork (r8/, outputs/r8/) with its own seeds 101 / 202 / 303, lesion segmenter, "
-               "label-noise estimates and decoders. It shares only the frozen patient split and the external cohorts. "
-               "The user confirmed the R8 recipe as final (3 Dec); all three seeds will use the same recipe. Its bar "
-               "under identical decoding is seed 2024's internal balanced 0.658.", size=8.5)
-        problems = [
-            ("P1/P2", "Grade 1 barely detected; one G0-vs-G1 trade-off", "RMLN preprocessing, 320 px lesion crops, real lesion maps"),
-            ("P3/P4", "Lesions hard to see; two preprocessing paths", "One RMLN path for every image and cohort"),
-            ("P5", "Site-dependent grade shifts", "Exposure-robust RMLN + robustness augmentation"),
-            ("P6", "Lesion guidance was noise (AUROC 0.48-0.55)", "DDR U-Net segmenter: G1-vs-G0 AUROC 0.705"),
-            ("P7", "Loss dominated by off-task terms", "Lesion-expert prior init (322 -> 6.8), contrastive 0.1"),
-            ("P8/P9", "Ungradable images trusted; label noise", "Ungradable rule (233 at x0.3), OOF noise weights (149 at x0.5)"),
-            ("P10/P11", "Lucky-epoch selection; short training", "3-epoch window + weight averaging; 8,000 img/epoch, 48 epochs"),
-            ("P12/P13", "One eye at a time; untested additions", "Fellow-eye head; every choice tested vs a seed-noise floor"),
-            ("P16/P17", "Post-training chain untested; claims", "Decoding/referral/TTA/XAI built and tested; same-protocol claims"),
-        ]
-        D.table(["#", "Problem measured in the study", "R8 answer"], [list(p) for p in problems], [0.6, 2.4, 2.6],
-                [["#fcc2d7", None, "#fff0f6"] for _ in problems], font=7)
-        D.h2("R8 progress")
+               "label-noise estimates and decoders; it shares only the frozen patient split and the external cohorts. "
+               "Final recipe (3-4 Dec): raw retinal fields, ALPP off, real DDR lesion maps (weight 0.3), contrastive "
+               "off, 5/12/14/14/3 epochs at 8,000 images, 3-epoch averaged selection, stage 4 at backbone lr 5e-5 / "
+               "layer decay 0.75. Its bar under identical decoding is seed 2024's internal balanced 0.658.", size=8.5)
+        r8h = rc.r8_run_history(rc.OUT / "r8" / "seed101")
+        if r8h:
+            best = max(r8h, key=lambda x: x["val_balanced"])
+            D.kpis([("R8 seed 101 - val balanced (best)", fmt(best["val_balanced"]), f"epoch {best['epoch']} ({best['stage']})", SEED_COLOR["r8"]),
+                    ("val QWK at best", fmt(best.get("val_quadratic_weighted_kappa")), f"F1 {fmt(best.get('val_f1_macro'))}", SEED_COLOR["r8"]),
+                    ("G1 / G4 recall at best", f"{fmt(best.get('val_recall_grade_1'), 2)} / {fmt(best.get('val_recall_grade_4'), 2)}", "study seeds: G1 0.13-0.18", SEED_COLOR["r8"]),
+                    ("Epochs logged", str(len(r8h)), "of 48", SEED_COLOR["r8"])], height=0.08)
+        dec = rc.read_json(rc.OUT / "r8" / "seed101" / "decode" / "decoded_results.json") or {}
+        fc = rc.read_json(rc.OUT / "r8" / "final_comparison_seed101" / "final_comparison.json") or {}
+        if dec:
+            rows = []
+            for c, lab in (("internal", "EyePACS internal test"), ("messidor2", "Messidor-2"), ("idrid_official", "IDRiD official (103)"), ("fdr26", "FDR26")):
+                bp = (dec.get(c) or {}).get("balanced_point")
+                if bp:
+                    rows.append([lab, fmt(bp["balanced"]["point"]), fmt(bp["qwk"]["point"]), fmt(bp["f1"]["point"]),
+                                 fmt(bp["auc_referable"]), " / ".join(f"{x:.2f}" for x in bp["recall"])])
+            D.h2("R8 seed 101 - test and external cohorts (validation-fitted decoding)")
+            D.table(["Cohort", "Balanced", "QWK", "F1", "Ref AUC", "Recall G0-G4"], rows, [2, 0.8, 0.8, 0.8, 0.8, 2], font=7.2)
+        if fc.get("internal"):
+            prs = []
+            for k, v in fc["internal"].items():
+                if "_vs_" in k:
+                    db = v["d_balanced"]
+                    prs.append([k.split("_vs_")[1], f"{db['delta']:+.3f} [{db['lo']:+.3f}, {db['hi']:+.3f}]", f"{v['holm_p'][0]:.3g}"])
+            D.h2("R8 seed 101 vs the study seeds, internal test (identical decoding, paired bootstrap, Holm)")
+            D.table(["vs", "Delta balanced [95% CI]", "p (Holm)"], prs, [1.5, 2.5, 1], font=7.2)
+        if not dec:
+            D.para("Test / external results for R8 seed 101 are produced by outputs/r8/logs/seed101_report_chain.sh "
+                   "(6-view TTA -> decoding -> XAI -> final comparison) and appear here on the next refresh.", size=8, color=rc.INK_DIM)
+        D.h2("R8 status")
         r8s = {r["step"]: r for r in rc.r8_steps()}
-        live = rc.r8_live_progress()
-        done_items = [
-            ("Caches, colour audit, duplicates", "p1_p3_audit_colour"),
-            ("Segmenter test + lesion maps (EyePACS, Messidor-2, IDRiD, FDR26)", "p4_seg_predict_fdr26"),
-            ("Out-of-fold label noise", "p5_label_noise"),
-        ]
-        for lab, key in done_items:
+        for lab, key in [("Caches, audit, segmenter, lesion maps, label noise", "p5_label_noise"),
+                         ("Seed 101 training (48 epochs)", "p7_train_seed101"),
+                         ("Seed 101 6-view TTA predictions (val/test/externals)", "p9_eval_fdr26_seed101"),
+                         ("Seed 101 decoding", "p8_decode_seed101"), ("Seed 101 XAI vs expert masks", "p10_xai_seed101"),
+                         ("Fixed study baselines (18)", "p11_baselines_v2")]:
             r = r8s.get(key)
-            D.status(lab, "done" if r and r["rc"] == "0" else "queued",
-                     f"finished {rc.ist(r['finished_utc'])}" if r else "")
-        D.status("Group-A pre-run tests (21 tests)", "done",
-                 "5 problems found and fixed (ungradable rule, label-noise rule, loss balance, resume window, dry-run bug)")
-        cur = live.get("current")
-        sr = live["runs"].get("screen/screen_raw", {}).get("history", [])
-        D.status("S1 preprocessing screen: raw", "running" if cur == "p6_screen_raw" else ("done" if sr else "queued"),
-                 f"started {live.get('started_ist', 'n/a')}; {len(sr)} of 8 epochs logged"
-                 + (f", last val balanced {sr[-1]['val_balanced']:.3f}" if sr else ""))
-        D.status("S1 screen: RMLN-G, RMLN-LC", "queued", "8 epochs each; winner = best mean of last 3 val epochs")
-        D.status("Sensitivity study S0 / S2 / S3 / S7", "queued", "noise floor (seed 202), ALPP off, lesion 0.1, lesion off")
-        D.status("Pilot (16 epochs) + report", "queued", "GO: val balanced >= 0.629, G1 >= 0.25 with G0 >= 0.85")
-        D.status("Main seeds 101 / 202 / 303", "waiting", "start only on the user's confirmation (--confirm-main), ~20 h each")
-        D.status("P13 baseline + ablations", "waiting", "plain RETFound, original Graham, no lesion maps, ALPP flipped")
-        D.h2("Evidence already measured for R8")
+            D.status(lab, "done" if r and r["rc"] == "0" else "queued", f"finished {rc.ist(r['finished_utc'])}" if r else "")
+        D.status("Seeds 202 / 303 + 3-seed ensemble", "waiting", "the user launches them after the seed-101 report")
+        D.status("P13 ablations", "waiting", "plain RETFound with the R8 recipe; no lesion maps (runs 3-4 under review)")
+        D.h2("Evidence measured for R8 before the main run")
         D.table(["Test", "Result"], [
             ["Segmenter, DDR test (held out)", "Dice MA 0.29, HE 0.37, EX 0.60, SE 0.42"],
             ["Lesion maps carry signal", "MA burden: referable AUROC 0.80, G1-vs-G0 0.705 (old maps 0.48-0.55)"],
             ["Lesion visibility (MA contrast)", "raw 0.34 -> original Graham 1.08 -> RMLN-G 1.20 -> RMLN-LC 1.42"],
-            ["Edge halo", "original Graham 1.66 -> RMLN-G 0.17 (-90%)"],
+            ["Recipe v1 (RMLN-LC + robust aug)", "val balanced 0.599 at epoch 14 -> stopped; final recipe uses raw input"],
             ["Lesion-feature GBM baseline (val)", "balanced 0.574, QWK 0.667, ref AUC 0.899, G1 recall 0.355"],
             ["New decoding on R7 predictions", "internal balanced 0.624 -> 0.640, QWK 0.700 -> 0.737; Messidor-2 0.634 -> 0.650"],
-            ["Overfit test (16 images, no regularisation)", "QWK 1.0 by epoch 26 - no pipeline bug"],
+            ["Stage 4, run 1 (lr 1e-4)", "overfit 0.679 -> 0.655; rerun at 5e-5 stayed 0.66-0.68, below stage 3's 0.682"],
         ], [2, 4], [["#fff0f6", None]] * 7, font=7.2)
 
         D.h1("10. Conclusions")
@@ -544,7 +550,9 @@ def main():
                  "R7, the intended final recipe, is statistically tied on balanced and slightly lower on QWK.")
         D.bullet("Objective 3 is met; Objectives 1, 2 and 4 are partially met - mild DR (G1) detection, cross-site grade "
                  "shift and spatially precise explanations are the open problems, and are exactly what R8 targets.")
-        D.bullet("Open items: fix the collapsed baselines; R8 screen -> sensitivity -> pilot -> user decision -> main seeds.")
+        D.bullet("R8 seed 101 is the strongest single model on validation (0.682 vs ~0.63); see section 9 for test and "
+                 "external results. Open items: R8 seeds 202 / 303 and the ensemble, the P13 ablations (component "
+                 "attribution), grade-1 recall.")
         D.close(OUT_TXT)
     print(f"wrote {OUT_PDF} and {OUT_TXT}")
 

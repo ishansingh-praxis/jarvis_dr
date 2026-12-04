@@ -1,0 +1,24 @@
+Model,Family,Trainable,QWK,F1,Balanced,Ref AUC,Train min
+abl_no_crop_moe,Proposed,13.6M,0.775,0.540,0.681,0.920,70
+complete,Proposed,13.6M,0.741,0.515,0.650,0.916,135
+abl_no_fusion,Proposed,13.6M,0.731,0.477,0.630,0.913,134
+abl_no_local,Proposed,13.6M,0.643,0.478,0.577,0.868,18
+_budget,,0.0M,n/a,n/a,n/a,n/a,n/a
+convnext_tiny,CNN,27.8M,0.692,0.517,0.622,0.898,11
+swin_tiny,Transformer,27.5M,0.655,0.484,0.587,0.901,11
+retfound_full,Foundation,303.3M,0.627,0.484,0.569,0.851,56
+vit_small_lora,Adaptation,0.2M,0.604,0.471,0.551,0.857,11
+vit_base,Transformer,85.8M,0.581,0.488,0.544,0.835,18
+vit_small,Transformer,21.7M,0.597,0.463,0.543,0.839,10
+regnety_016,CNN,10.3M,0.585,0.453,0.532,0.850,11
+deit_small,Transformer,21.7M,0.572,0.462,0.528,0.824,10
+efficientnet_b0,CNN,4.0M,0.559,0.460,0.519,0.844,10
+densenet121,CNN,7.0M,0.567,0.447,0.519,0.837,11
+resnext50,CNN,23.0M,0.562,0.439,0.513,0.835,10
+dinov2_small,Transformer,21.6M,0.538,0.459,0.506,0.827,11
+mobilenetv3_large,CNN,4.2M,0.522,0.444,0.491,0.820,10
+vit_tiny,Transformer,5.5M,0.529,0.422,0.486,0.812,10
+resnet50,CNN,23.5M,0.537,0.398,0.481,0.826,10
+resnet18,CNN,11.2M,0.523,0.405,0.476,0.818,10
+vit_small_linear,Adaptation,0.0M,0.514,0.407,0.471,0.807,11
+retfound_linear,Foundation,0.0M,0.235,0.252,0.242,0.684,19

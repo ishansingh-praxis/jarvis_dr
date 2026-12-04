@@ -94,7 +94,7 @@
     "--loss-w",
     "contrastive=0.0,pa=0,lesion=0.3",
     "--xai-weight",
-    "0,0,0.02,0.05,0",
+    "0,0,0.02,0.02,0",
     "--lesion-thresholds",
     "0.15,0.8,0.8,0.45",
     "--robust-from-stage",
@@ -102,6 +102,6 @@
     "--crop-size",
     "320",
     "--stage-override",
-    "s4_full:backbone_lr=1e-4,layer_decay=0.75"
+    "s4_full:backbone_lr=5e-5,layer_decay=0.75"
   ]
 }

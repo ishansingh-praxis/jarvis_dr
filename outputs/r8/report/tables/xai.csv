@@ -1,0 +1,5 @@
+method,pointing,aupr,dice_topk
+High-res gradient x input,0.484,0.084,0.138
+Last-block token CAM,0.092,0.067,0.078
+Lesion-expert evidence,0.729,0.308,0.365
+Random baseline,0.105,0.033,0.032

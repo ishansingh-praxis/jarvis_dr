@@ -1,0 +1,8 @@
+[06:41:19 UTC] waiting for seed-101 training to finish
+[08:22:20 UTC] seed-101 training finished - stopping the 3-seed orchestrator
+[08:22:43 UTC] run_r8: seed 101 post-training + fixed baselines (until p11_baselines_v2)
+[08:22:43 UTC] p7_train_seed101: done (skipped)
+[08:22:48 UTC] p9_eval_val_seed101: start (6-view TTA predictions: val)
+[08:23:00 UTC] p9_eval_val_seed101: FAILED (rc 1) - see /home/retfound-laft-xai-dr/outputs/r8/logs/p9_eval_val_seed101.log; stopping
+[08:23:00 UTC] run_r8 finished rc=1
+[08:23:00 UTC] stopping: run_r8 failed

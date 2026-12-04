@@ -1,14 +1,14 @@
 ==============================================================================
 Session report - runs, methods, status
-Generated 3 Dec, 2:40 PM IST. All times are 12-hour IST (logs are UTC). Covers the study pipeline (run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs and R8.
+Generated 4 Dec, 12:20 PM IST. All times are 12-hour IST (logs are UTC). Covers the study pipeline (run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs and R8.
 ==============================================================================
 
   * Study pipeline: COMPLETE  (run_all finished 3 Dec, 1:35 PM IST)
   * Steps done: 35/35  (steps.csv)
-  * R8 now: screen_raw  (4 epochs logged)
-  * Disk: 22 GB  (free on /home)
+  * R8 now: p7_train_seed101  (6 epochs logged)
+  * Disk: 13 GB  (free on /home)
 
-GPU now: NVIDIA A100-SXM4-80GB, 99 %, 35797 MiB, 81920 MiB
+GPU now: NVIDIA A100-SXM4-80GB, 98 %, 40849 MiB, 81920 MiB
 
 
 1. TIMELINE
@@ -103,7 +103,7 @@ path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass"
       predict only grade 0 (QWK 0); under CPU investigation.
   [DONE] R8 tests found 5 problems: Ungradable rule, label-noise rule, lesion-loss balance (322 ->
       6.8), selection window lost on resume, dry-run bug - all fixed and re-tested.
-  [PARTIAL] Disk at 92%: 22 GB free of 268 GB; ~23 GB of obsolete .pt files identified for deletion
+  [PARTIAL] Disk at 92%: 13 GB free of 268 GB; ~23 GB of obsolete .pt files identified for deletion
       (needs the user to run it).
 
 5. COMPARATIVE RESULTS (TEST SET, EYEPACS, 5,266 IMAGES)
@@ -128,10 +128,9 @@ outputs/objectives_fulfillment_report.pdf; per-epoch detail: outputs/epoch_ledge
 
 6. R8 - CURRENT STATUS
 ----------------------
-Orchestrator: r8/run_r8.py (log outputs/r8/logs/run_r8.log). Running now: p6_screen_raw -
-preprocessing screen (short fine-tune), started 3 Dec, 1:37 PM IST. Last progress line: s2e3 step
-250/375 loss=3.1630 (ord 0.397 hier 0.732 bnd 0.889 con 9.022 les 2.687 pa 2.115 xai 0.000@0.000)
-9.41 img/s
+Orchestrator: r8/run_r8.py (log outputs/r8/logs/run_r8.log). Running now: p7_train_seed101 - main
+training, started 4 Dec, 8:09 AM IST. Last progress line: s4e12 step 325/500 loss=1.3096 (ord 0.252
+hier 0.359 bnd 0.431 con 8.847 les 1.461 pa 1.943 xai 2.080@0.020) 7.86 img/s
 
 
 ## Finished R8 steps (outputs/r8/steps.csv)
@@ -146,7 +145,7 @@ preprocessing screen (short fine-tune), started 3 Dec, 1:37 PM IST. Last progres
 
 
 ## Queue from here (validation-only decisions)
-  [RUNNING] S1 screen raw: 4 of 8 epochs logged; ~2.5 h per screen
+  [QUEUED] S1 screen raw: 6 of 8 epochs logged; ~2.5 h per screen
   [QUEUED] S1 screen RMLN-G, RMLN-LC: then p6_choose: best mean of last 3 val epochs, ties to the
       simpler
   [QUEUED] S0 seed 202 / S2 ALPP off / S3 lesion 0.1 / S7 lesion off: r8_08_decide.py adopts changes
@@ -185,8 +184,8 @@ preprocessing screen (short fine-tune), started 3 Dec, 1:37 PM IST. Last progres
 8. ENVIRONMENT
 --------------
   | Item | Value |
-  | GPU | NVIDIA A100-SXM4-80GB, 100 %, 35797 MiB, 81920 MiB |
-  | Disk | 22 GB free of 268 GB |
+  | GPU | NVIDIA A100-SXM4-80GB, 100 %, 40849 MiB, 81920 MiB |
+  | Disk | 13 GB free of 268 GB |
   | Python | Python 3.10.22 |
   | Branch | study-run-fixes |
   | Previous reports | outputs/archive_2026-11-30/ |

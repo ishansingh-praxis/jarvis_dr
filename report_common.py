@@ -256,6 +256,10 @@ def r8_live_progress() -> dict:
                 t -= timedelta(days=1)
             info["started_ist"] = ist(t)
             break
+    # main seeds first (seed101, seed202, seed303) plus archived attempts, then the side studies
+    for run in sorted(R8.glob("seed[0-9]*")) if R8.exists() else []:
+        if run.is_dir() and (run / "history.csv").exists() and "snapshot" not in run.name:
+            info["runs"][run.name] = {"history": r8_run_history(run), "has_best": (run / "best.pt").exists()}
     for sub in ("screen", "sens", "pilot", "p13"):
         d = R8 / sub
         if not d.exists():

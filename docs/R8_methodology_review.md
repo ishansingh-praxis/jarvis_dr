@@ -56,7 +56,7 @@ sensitivity test (Part D) on **validation only**, against a measured seed-noise 
 | Label-noise weights | 0.6% of images, fellow-eye backed | Weak OOF model | A13 | Keep (tightened) |
 | Augmentation (rot/scale/colour/JPEG/noise/blur) | Robustness to camera/site | Slows learning | A15 vs A15b | Keep (needed for external shifts) |
 | Selection (3-epoch window, averaged weights) | Removes lucky-epoch bias | — | A16, A17 | Keep |
-| Stage plan 5/12/14/14/3 | Protects pretrained features | Stage 4 gave ≤ +0.004 for ~30% of compute | Part A | Keep for the main run (cannot be judged in a short run); revisit after seed 101 |
+| Stage plan 5/12/14/14/3 | Protects pretrained features | Stage 4 gave ≤ +0.004 for ~30% of compute | Part A | Kept for the main run. 4 Dec: seed 101's stage 4 at backbone lr 1e-4 declined (0.679 → 0.655); rerun at 5e-5 with lambda_XAI held at 0.02 (R8_methodology_plan.md section 5) |
 | Calibration / decoding / referral (P8) | Cut-offs, fellow-eye, uncertainty referral | **Not built yet** | — | **Build + test on the pilot model before the main run** |
 | Evaluation + TTA + externals (P9) | 6-view TTA, 4 cohorts, CIs | **Not built yet for R8** | — | **Build + test on the pilot model** |
 | XAI (P10) | Crop-level attribution, expert masks, faithfulness | **Not built yet** | — | **Build + test on the pilot model** |

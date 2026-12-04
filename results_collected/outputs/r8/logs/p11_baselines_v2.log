@@ -1,0 +1,57 @@
+===== 2026-12-04T10:02:01 bash -c bash /home/retfound-laft-xai-dr/outputs/study/tools/rerun_baselines_v2.sh; echo rc=$? > /home/retfound-laft-xai-dr/outputs/study/comparison_v2/ATTEMPTED
+==============================================================================
+MODEL COMPARISON - identical budget for every entry
+  {'epochs': 6, 'max_train': 0, 'max_test': None, 'batch_size': 32, 'lr': 0.0003, 'seed': 7, 'baseline_backbone_lr': 3e-05, 'baseline_warmup_epochs': 1.0, 'baseline_input_norm': 'per-model mean/std', 'sampler': 'sqrt-inverse-frequency', 'cb_beta': 0.0, 'device': 'cuda', 'n_test': 5266}
+==============================================================================
+
+[run] resnet18 (baseline)
+      acc=0.6962 QWK=0.5232 refAUC=0.8178 trainable=11,179,077 (10.0 min)
+
+[run] resnet50 (baseline)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+      acc=0.7226 QWK=0.5365 refAUC=0.8260 trainable=23,518,277 (10.34 min)
+
+[run] resnext50 (baseline)
+      acc=0.7262 QWK=0.5624 refAUC=0.8349 trainable=22,990,149 (10.43 min)
+
+[run] efficientnet_b0 (baseline)
+      acc=0.6941 QWK=0.5592 refAUC=0.8444 trainable=4,013,953 (10.39 min)
+
+[run] mobilenetv3_large (baseline)
+      acc=0.6926 QWK=0.5218 refAUC=0.8200 trainable=4,208,437 (10.43 min)
+
+[run] regnety_016 (baseline)
+      acc=0.7471 QWK=0.5852 refAUC=0.8500 trainable=10,317,875 (10.68 min)
+
+[run] convnext_tiny (baseline)
+      acc=0.7945 QWK=0.6919 refAUC=0.8983 trainable=27,823,973 (10.96 min)
+
+[run] densenet121 (baseline)
+      acc=0.7284 QWK=0.5675 refAUC=0.8367 trainable=6,958,981 (10.63 min)
+
+[run] vit_tiny (baseline)
+      acc=0.6889 QWK=0.5288 refAUC=0.8119 trainable=5,525,381 (10.39 min)
+
+[run] vit_small (baseline)
+      acc=0.7526 QWK=0.5967 refAUC=0.8390 trainable=21,667,589 (10.47 min)
+
+[run] vit_base (baseline)
+      acc=0.7058 QWK=0.5810 refAUC=0.8351 trainable=85,802,501 (18.2 min)
+
+[run] deit_small (baseline)
+      acc=0.7526 QWK=0.5724 refAUC=0.8239 trainable=21,667,589 (10.41 min)
+
+[run] swin_tiny (baseline)
+      acc=0.7567 QWK=0.6548 refAUC=0.9011 trainable=27,523,199 (10.75 min)
+
+[run] dinov2_small (baseline)
+      acc=0.7410 QWK=0.5378 refAUC=0.8273 trainable=21,630,725 (10.78 min)
+
+[run] vit_small_linear (baseline)
+      acc=0.7366 QWK=0.5136 refAUC=0.8075 trainable=1,925 (10.51 min)
+
+[run] vit_small_lora (baseline)
+      acc=0.7226 QWK=0.6044 refAUC=0.8575 trainable=223,109 (10.52 min)
+
+[run] retfound_full (baseline)
+      RETFound coverage 100.0% (294 tensors)

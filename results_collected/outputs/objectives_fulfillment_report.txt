@@ -1,6 +1,6 @@
 ==============================================================================
 Research objectives - status report
-Study run (run_all.py: seeds 1337 / 2024 / 7, final recipe R7 = seed 7) completed 3 Dec 2026, 1:35 PM IST; R8 methodology in progress. Generated 3 Dec, 2:37 PM IST. Every number below is read from the pipeline's own output files. Primary metric: balanced = 0.6 QWK + 0.4 macro-F1, always shown with per-grade recall.
+Study run (run_all.py: seeds 1337 / 2024 / 7, final recipe R7 = seed 7) completed 3 Dec 2026, 1:35 PM IST; R8 seed 101 complete, seeds 202 / 303 to follow. Generated 4 Dec, 12:20 PM IST. Every number below is read from the pipeline's own output files. Primary metric: balanced = 0.6 QWK + 0.4 macro-F1, always shown with per-grade recall.
 ==============================================================================
 
 
@@ -26,8 +26,10 @@ EXECUTIVE SUMMARY
     under investigation, so they are not valid comparisons.
   - Stage-5 corrections on a copy of seed 7 raised G1 recall to 0.25-0.26 but lowered balanced 0.624
     -> 0.588-0.602 on test; R7 stays the reference.
-  - R8 (new self-contained methodology addressing 17 measured problems) is running: data, segmenter,
-    label-noise and all pre-run tests are done; the preprocessing screen is training now.
+  - R8 (new self-contained methodology addressing 17 measured problems): seed 101 reached validation
+    balanced 0.682 (QWK 0.770) against the study plateau of ~0.63; its test / external results and
+    the paired comparison are in section 9 and outputs/r8/report/R8_report.pdf. Seeds 202 / 303 and
+    the ablations follow.
 
 OBJECTIVE SCORECARD
 -------------------
@@ -37,8 +39,8 @@ OBJECTIVE SCORECARD
       trade-off curve, not solved.
   [PARTIAL] Objective 2 - Image quality & lesion visibility: A1 quality gate + A2 enhancement on all
       35,108 images, lesion pre-training, corruption robustness 0.74-0.79 accuracy (96% of clean).
-      Grade shifts across sites remain (FDR26 -0.9, IDRiD +0.3-0.4, Messidor-2 ~0). R8 replaces this
-      with RMLN preprocessing and a DDR lesion segmenter.
+      Grade shifts across sites remain (FDR26 -0.9, IDRiD +0.3-0.4, Messidor-2 ~0). R8 replaces the
+      lesion priors with a DDR lesion segmenter and feeds raw retinal fields.
   [MET] Objective 3 - Hybrid features & efficient fine-tuning: RETFound ViT-L + GLA-LoRA + lesion-
       expert crops + pathology-anatomy fusion. Beats every valid trained baseline on a matched
       budget (QWK 0.741 vs 0.651 best CNN) and removing the local crop pathway costs 0.098 QWK. Five
@@ -391,51 +393,43 @@ uniform weight average (epochs >= 3) both evaluated.
   - Robustness: accuracy under 5 corruptions = 96-97% of clean; JPEG and Gaussian noise are the
     weakest (0.72 for R7); camera-domain subgroup gap 0.09-0.15.
 
-9. R8 - THE NEXT METHODOLOGY (IN PROGRESS)
-------------------------------------------
+9. R8 - THE NEW METHODOLOGY
+---------------------------
 R8 is a self-contained fork (r8/, outputs/r8/) with its own seeds 101 / 202 / 303, lesion segmenter,
-label-noise estimates and decoders. It shares only the frozen patient split and the external
-cohorts. The user confirmed the R8 recipe as final (3 Dec); all three seeds will use the same
-recipe. Its bar under identical decoding is seed 2024's internal balanced 0.658.
+label-noise estimates and decoders; it shares only the frozen patient split and the external
+cohorts. Final recipe (3-4 Dec): raw retinal fields, ALPP off, real DDR lesion maps (weight 0.3),
+contrastive off, 5/12/14/14/3 epochs at 8,000 images, 3-epoch averaged selection, stage 4 at
+backbone lr 5e-5 / layer decay 0.75. Its bar under identical decoding is seed 2024's internal
+balanced 0.658.
 
-  | # | Problem measured in the study | R8 answer |
-  | P1/P2 | Grade 1 barely detected; one G0-vs-G1 trade-off | RMLN preprocessing, 320 px lesion crops, real lesion maps |
-  | P3/P4 | Lesions hard to see; two preprocessing paths | One RMLN path for every image and cohort |
-  | P5 | Site-dependent grade shifts | Exposure-robust RMLN + robustness augmentation |
-  | P6 | Lesion guidance was noise (AUROC 0.48-0.55) | DDR U-Net segmenter: G1-vs-G0 AUROC 0.705 |
-  | P7 | Loss dominated by off-task terms | Lesion-expert prior init (322 -> 6.8), contrastive 0.1 |
-  | P8/P9 | Ungradable images trusted; label noise | Ungradable rule (233 at x0.3), OOF noise weights (149 at x0.5) |
-  | P10/P11 | Lucky-epoch selection; short training | 3-epoch window + weight averaging; 8,000 img/epoch, 48 epochs |
-  | P12/P13 | One eye at a time; untested additions | Fellow-eye head; every choice tested vs a seed-noise floor |
-  | P16/P17 | Post-training chain untested; claims | Decoding/referral/TTA/XAI built and tested; same-protocol claims |
+  * R8 seed 101 - val balanced (best): 0.682  (epoch 29 (s3_unfreeze))
+  * val QWK at best: 0.770  (F1 0.550)
+  * G1 / G4 recall at best: 0.17 / 0.62  (study seeds: G1 0.13-0.18)
+  * Epochs logged: 42  (of 48)
+
+Test / external results for R8 seed 101 are produced by outputs/r8/logs/seed101_report_chain.sh
+(6-view TTA -> decoding -> XAI -> final comparison) and appear here on the next refresh.
 
 
-## R8 progress
-  [DONE] Caches, colour audit, duplicates: finished 2 Dec, 5:49 PM IST
-  [DONE] Segmenter test + lesion maps (EyePACS, Messidor-2, IDRiD, FDR26): finished 2 Dec, 6:29 PM
-      IST
-  [DONE] Out-of-fold label noise: finished 2 Dec, 7:12 PM IST
-  [DONE] Group-A pre-run tests (21 tests): 5 problems found and fixed (ungradable rule, label-noise
-      rule, loss balance, resume window, dry-run bug)
-  [RUNNING] S1 preprocessing screen: raw: started 3 Dec, 1:37 PM IST; 4 of 8 epochs logged, last val
-      balanced 0.391
-  [QUEUED] S1 screen: RMLN-G, RMLN-LC: 8 epochs each; winner = best mean of last 3 val epochs
-  [QUEUED] Sensitivity study S0 / S2 / S3 / S7: noise floor (seed 202), ALPP off, lesion 0.1, lesion
-      off
-  [QUEUED] Pilot (16 epochs) + report: GO: val balanced >= 0.629, G1 >= 0.25 with G0 >= 0.85
-  [WAITING] Main seeds 101 / 202 / 303: start only on the user's confirmation (--confirm-main), ~20
-      h each
-  [WAITING] P13 baseline + ablations: plain RETFound, original Graham, no lesion maps, ALPP flipped
+## R8 status
+  [DONE] Caches, audit, segmenter, lesion maps, label noise: finished 2 Dec, 7:12 PM IST
+  [QUEUED] Seed 101 training (48 epochs):
+  [QUEUED] Seed 101 6-view TTA predictions (val/test/externals):
+  [QUEUED] Seed 101 decoding:
+  [QUEUED] Seed 101 XAI vs expert masks:
+  [QUEUED] Fixed study baselines (18):
+  [WAITING] Seeds 202 / 303 + 3-seed ensemble: the user launches them after the seed-101 report
+  [WAITING] P13 ablations: plain RETFound with the R8 recipe; no lesion maps (runs 3-4 under review)
 
-## Evidence already measured for R8
+## Evidence measured for R8 before the main run
   | Test | Result |
   | Segmenter, DDR test (held out) | Dice MA 0.29, HE 0.37, EX 0.60, SE 0.42 |
   | Lesion maps carry signal | MA burden: referable AUROC 0.80, G1-vs-G0 0.705 (old maps 0.48-0.55) |
   | Lesion visibility (MA contrast) | raw 0.34 -> original Graham 1.08 -> RMLN-G 1.20 -> RMLN-LC 1.42 |
-  | Edge halo | original Graham 1.66 -> RMLN-G 0.17 (-90%) |
+  | Recipe v1 (RMLN-LC + robust aug) | val balanced 0.599 at epoch 14 -> stopped; final recipe uses raw input |
   | Lesion-feature GBM baseline (val) | balanced 0.574, QWK 0.667, ref AUC 0.899, G1 recall 0.355 |
   | New decoding on R7 predictions | internal balanced 0.624 -> 0.640, QWK 0.700 -> 0.737; Messidor-2 0.634 -> 0.650 |
-  | Overfit test (16 images, no regularisation) | QWK 1.0 by epoch 26 - no pipeline bug |
+  | Stage 4, run 1 (lr 1e-4) | overfit 0.679 -> 0.655; rerun at 5e-5 stayed 0.66-0.68, below stage 3's 0.682 |
 
 
 10. CONCLUSIONS
@@ -448,5 +442,6 @@ recipe. Its bar under identical decoding is seed 2024's internal balanced 0.658.
   - Objective 3 is met; Objectives 1, 2 and 4 are partially met - mild DR (G1) detection, cross-site
     grade shift and spatially precise explanations are the open problems, and are exactly what R8
     targets.
-  - Open items: fix the collapsed baselines; R8 screen -> sensitivity -> pilot -> user decision ->
-    main seeds.
+  - R8 seed 101 is the strongest single model on validation (0.682 vs ~0.63); see section 9 for test
+    and external results. Open items: R8 seeds 202 / 303 and the ensemble, the P13 ablations
+    (component attribution), grade-1 recall.

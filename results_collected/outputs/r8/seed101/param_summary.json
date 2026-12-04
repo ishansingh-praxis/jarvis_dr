@@ -54,5 +54,35 @@
       "lora": 5e-05,
       "backbone": 2e-05
     }
+  },
+  "s4_full": {
+    "epochs": 14,
+    "trainable_params": 318492955,
+    "total_params": 319543579,
+    "trainable_pct": 99.671,
+    "unfrozen_blocks": 24,
+    "total_blocks": 24,
+    "lora_trainable": true,
+    "lr": {
+      "head": 2e-05,
+      "ladder": 0.0002,
+      "lora": 2e-05,
+      "backbone": 5e-05
+    }
+  },
+  "s5_crt": {
+    "epochs": 3,
+    "trainable_params": 14220571,
+    "total_params": 319543579,
+    "trainable_pct": 4.45,
+    "unfrozen_blocks": 0,
+    "total_blocks": 24,
+    "lora_trainable": false,
+    "lr": {
+      "head": 3e-05,
+      "ladder": 0.00030000000000000003,
+      "lora": 0.0,
+      "backbone": 0.0
+    }
   }
 }

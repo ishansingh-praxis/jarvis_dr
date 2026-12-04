@@ -6,8 +6,9 @@
  "robust_from_stage": 0,
  "contrastive_weight": 0.0,
  "crop_size": 320,
- "source": "FINAL R8 recipe, decided 3 Dec 2026 ~8:15 PM IST (user: 'use your intelligence to decide the final one'). Changes vs v1 (final_settings_v1_3dec.json, stopped at the epoch-16 check): raw instead of RMLN-LC, robustness augmentation only in the stage-5 corrections (as R7), contrastive loss off. Everything else unchanged. | 3 Dec ~9 PM IST (user: 'fix it now'): stage 4 made a real full fine-tune (backbone lr 1e-4, layer decay 0.75) - with the global 0.65 its newly unfrozen blocks trained at <=2% of the LR and stage 4 plateaued in every run.",
+ "source": "FINAL R8 recipe, decided 3 Dec 2026 ~8:15 PM IST (user: 'use your intelligence to decide the final one'). Changes vs v1 (final_settings_v1_3dec.json, stopped at the epoch-16 check): raw instead of RMLN-LC, robustness augmentation only in the stage-5 corrections (as R7), contrastive loss off. Everything else unchanged. | 3 Dec ~9 PM IST (user: 'fix it now'): stage 4 made a real full fine-tune (backbone lr 1e-4, layer decay 0.75) - with the global 0.65 its newly unfrozen blocks trained at <=2% of the LR and stage 4 plateaued in every run. | 4 Dec ~8:10 AM IST (user: 'update stage 4 with the corrections, and rerun stage4'): stage-4 run 1 (backbone lr 1e-4) overfit - s4 score fell 0.679 (e34) -> 0.655 (e38) while train loss fell; stall rule met. Corrections: s4 backbone lr 5e-5 (layer decay 0.75 kept) and lambda_XAI held at 0.02 through s4 instead of ramping to 0.05. Seed101 rerun from the stage-3-end snapshot (epoch 31); run 1 archived in seed101_s4run1_lr1e-4_archive.",
  "stage_overrides": [
-  "s4_full:backbone_lr=1e-4,layer_decay=0.75"
- ]
+  "s4_full:backbone_lr=5e-5,layer_decay=0.75"
+ ],
+ "xai_weight": "0,0,0.02,0.02,0"
 }

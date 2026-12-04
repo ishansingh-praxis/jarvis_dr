@@ -1,14 +1,14 @@
 ==============================================================================
 Session report - runs, methods, status
-Generated 3 Dec, 2:40 PM IST. All times are 12-hour IST (logs are UTC). Covers the study pipeline (run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs and R8.
+Generated 4 Dec, 7:56 PM IST. All times are 12-hour IST (logs are UTC). Covers the study pipeline (run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs and R8.
 ==============================================================================
 
   * Study pipeline: COMPLETE  (run_all finished 3 Dec, 1:35 PM IST)
   * Steps done: 35/35  (steps.csv)
-  * R8 now: screen_raw  (4 epochs logged)
-  * Disk: 22 GB  (free on /home)
+  * R8 now: p11_baselines_v2  (6 epochs logged)
+  * Disk: 146 GB  (free on /home)
 
-GPU now: NVIDIA A100-SXM4-80GB, 99 %, 35797 MiB, 81920 MiB
+GPU now: NVIDIA A100-SXM4-80GB, 0 %, 0 MiB, 81920 MiB
 
 
 1. TIMELINE
@@ -103,7 +103,7 @@ path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass"
       predict only grade 0 (QWK 0); under CPU investigation.
   [DONE] R8 tests found 5 problems: Ungradable rule, label-noise rule, lesion-loss balance (322 ->
       6.8), selection window lost on resume, dry-run bug - all fixed and re-tested.
-  [PARTIAL] Disk at 92%: 22 GB free of 268 GB; ~23 GB of obsolete .pt files identified for deletion
+  [PARTIAL] Disk at 92%: 146 GB free of 376 GB; ~23 GB of obsolete .pt files identified for deletion
       (needs the user to run it).
 
 5. COMPARATIVE RESULTS (TEST SET, EYEPACS, 5,266 IMAGES)
@@ -128,10 +128,8 @@ outputs/objectives_fulfillment_report.pdf; per-epoch detail: outputs/epoch_ledge
 
 6. R8 - CURRENT STATUS
 ----------------------
-Orchestrator: r8/run_r8.py (log outputs/r8/logs/run_r8.log). Running now: p6_screen_raw -
-preprocessing screen (short fine-tune), started 3 Dec, 1:37 PM IST. Last progress line: s2e3 step
-250/375 loss=3.1630 (ord 0.397 hier 0.732 bnd 0.889 con 9.022 les 2.687 pa 2.115 xai 0.000@0.000)
-9.41 img/s
+Orchestrator: r8/run_r8.py (log outputs/r8/logs/run_r8.log). Running now: p11_baselines_v2 - fixed
+study baselines rerun (comparison_v2), started 4 Dec, 3:32 PM IST.
 
 
 ## Finished R8 steps (outputs/r8/steps.csv)
@@ -143,10 +141,21 @@ preprocessing screen (short fine-tune), started 3 Dec, 1:37 PM IST. Last progres
   | p4_seg_predict_idrid | done | 0.6 min | 2 Dec, 6:26 PM IST |
   | p4_seg_predict_fdr26 | done | 3.3 min | 2 Dec, 6:29 PM IST |
   | p5_label_noise | done | 49.8 min | 2 Dec, 7:12 PM IST |
+  | p7_train_seed101 | done | 342.8 min | 4 Dec, 1:52 PM IST |
+  | p9_eval_val_seed101 | rc 1 | 0.2 min | 4 Dec, 1:52 PM IST |
+  | p9_eval_val_seed101 | rc 1 | 0.2 min | 4 Dec, 1:53 PM IST |
+  | p9_eval_val_seed101 | done | 16.1 min | 4 Dec, 2:48 PM IST |
+  | p9_eval_test_seed101 | done | 16.2 min | 4 Dec, 3:04 PM IST |
+  | p9_eval_messidor2_seed101 | done | 5.5 min | 4 Dec, 3:09 PM IST |
+  | p9_eval_idrid_seed101 | done | 1.8 min | 4 Dec, 3:11 PM IST |
+  | p9_eval_fdr26_seed101 | done | 11.5 min | 4 Dec, 3:23 PM IST |
+  | p8_decode_seed101 | done | 1.0 min | 4 Dec, 3:24 PM IST |
+  | p10_xai_seed101 | done | 7.4 min | 4 Dec, 3:31 PM IST |
+  | p11_baselines_v2 | done | 262.7 min | 4 Dec, 7:54 PM IST |
 
 
 ## Queue from here (validation-only decisions)
-  [RUNNING] S1 screen raw: 4 of 8 epochs logged; ~2.5 h per screen
+  [QUEUED] S1 screen raw: 6 of 8 epochs logged; ~2.5 h per screen
   [QUEUED] S1 screen RMLN-G, RMLN-LC: then p6_choose: best mean of last 3 val epochs, ties to the
       simpler
   [QUEUED] S0 seed 202 / S2 ALPP off / S3 lesion 0.1 / S7 lesion off: r8_08_decide.py adopts changes
@@ -185,8 +194,8 @@ preprocessing screen (short fine-tune), started 3 Dec, 1:37 PM IST. Last progres
 8. ENVIRONMENT
 --------------
   | Item | Value |
-  | GPU | NVIDIA A100-SXM4-80GB, 100 %, 35797 MiB, 81920 MiB |
-  | Disk | 22 GB free of 268 GB |
+  | GPU | NVIDIA A100-SXM4-80GB, 0 %, 0 MiB, 81920 MiB |
+  | Disk | 146 GB free of 376 GB |
   | Python | Python 3.10.22 |
   | Branch | study-run-fixes |
   | Previous reports | outputs/archive_2026-11-30/ |

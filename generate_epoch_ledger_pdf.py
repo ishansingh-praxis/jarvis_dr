@@ -211,7 +211,7 @@ def main():
 
         # ------------------------------------------------ R8
         live = rc.r8_live_progress()
-        D.band("R8  |  epochs of the R8 runs started so far (in progress)")
+        D.band("R8  |  epochs of every R8 run")
         D.new_page(D._band)
         D.h2("R8 runs - status at generation time", color=SEED_COLOR["r8"])
         cur = live.get("current")
@@ -241,9 +241,11 @@ def main():
                 x.setdefault("stage_epoch", 0)
             hdr, rows, cols = ledger_rows(h, None)
             D.table(hdr, rows, [0.55, 0.9, 0.45, 0.75] + [0.7] * 10 + [0.75], cols, font=7)
-        D.para("R8 decision rule for the preprocessing screen: best mean of the last 3 validation epochs; a tie "
-               "(<= 0.003) goes to the simpler method. Pilot GO needs val balanced >= 0.629 within 16 epochs and "
-               "G1 recall >= 0.25 with G0 >= 0.85. Main seeds 101/202/303 start only on the user's confirmation.",
+        D.para("R8 main runs: seed101 = final recipe (raw input, ALPP off, lesion weight 0.3, contrastive off); "
+               "seed101_s4run1_lr1e-4_archive = the first stage-4 attempt (backbone lr 1e-4, overfit), replaced by "
+               "the rerun at 5e-5 from the stage-3-end snapshot; seed101_v1_rmlnlc_aug = recipe v1 (RMLN-LC + "
+               "robustness augmentation), stopped at epoch 14. Seeds 202 / 303 and the P13 ablations start only "
+               "when the user launches them. The screen / pilot / sensitivity steps were skipped on 3 Dec.",
                size=8, color=rc.INK_DIM)
         D.close()
     print(f"wrote {OUT_PDF}")

@@ -2,3 +2,9 @@
 [14:36:37 UTC] p7_train_seed101: start (main training)
 [15:22:59 UTC] FINAL R8 main chain (re)start
 [15:23:05 UTC] p7_train_seed101: start (main training)
+[02:39:07 UTC] FINAL R8 main chain (re)start
+[02:39:12 UTC] p7_train_seed101: start (main training)
+[08:22:03 UTC] p7_train_seed101: ok (342.8 min)
+[08:22:08 UTC] p9_eval_val_seed101: start (6-view TTA predictions: val)
+[08:22:19 UTC] p9_eval_val_seed101: FAILED (rc 1) - see /home/retfound-laft-xai-dr/outputs/r8/logs/p9_eval_val_seed101.log; stopping
+[08:22:19 UTC] FINAL R8 chain finished (rc 1)

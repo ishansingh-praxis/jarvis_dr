@@ -22,6 +22,10 @@ def render_detailed_methodology(D) -> None:
           "particular design was chosen over the obvious simpler alternative. "
           "Where real training data already shows the mechanism working, that "
           "evidence is given immediately alongside the explanation.", size=9.5)
+    D.para("Update 4 Dec 2026: sections A-E describe the study pipeline (seeds 1337 / 2024 / 7) as designed in "
+           "November. Where the real runs changed a design, the change is in section F, which also explains the "
+           "R8 methodology. Recipe-specific values (sampler power, selection weights) differ between seeds - "
+           "see section F.1.", size=8.8, color="#555555")
 
     # =====================================================================
     D.h1("A. Framing: Why DR Grading Is Not Ordinary Classification")
@@ -480,6 +484,58 @@ def render_detailed_methodology(D) -> None:
           "size and latency number this produces is measured ON THIS "
           "machine, not quoted from a paper, specifically so the deployment "
           "claim is checkable against real hardware.", size=8.8)
+
+
+    # =====================================================================
+    D.h1("F. What the Real Runs Changed, and the R8 Methodology (4 Dec 2026)")
+    D.h2("F.1 Three study recipes, one plateau")
+    D.para("The study trained three seeds with three recipes: seed 1337 (selection 0.5*QWK + 0.3*F1 + 0.2*min "
+           "recall, sampler n^-0.5, class weights, a cRT head stage), seed 2024 (selection 0.6*QWK + 0.4*F1, "
+           "sampler n^-0.25, no class weights, label-noise weights) and seed 7 = R7 (2024's recipe plus grade-1-soft "
+           "noise weights, drop-path 0.2 on trained blocks, layer decay 0.65, top backbone LR 2e-5, mass XAI loss). "
+           "All three plateaued at a validation balanced score (0.6*QWK + 0.4*macro-F1) of about 0.63 and did not "
+           "differ significantly on the test set. That plateau is the evidence that motivated R8: the limit was "
+           "not the sampler or the selection rule.", size=8.8)
+    D.h2("F.2 Why stage 4 never helped, and what R8 changed")
+    D.para("In every study run stage 4 (full fine-tune) stayed within +/-0.005 of stage 3. The arithmetic "
+           "explains it: with layer decay 0.65 the blocks that stage 4 newly unfreezes train at 2 % of the top "
+           "learning rate or less, so stage 4 was effectively a second cosine cycle of stage 3. R8 overrides stage 4 "
+           "(layer decay 0.75 and a real backbone learning rate). The first attempt at 1e-4 overfit "
+           "(0.679 -> 0.655 within four epochs while training loss kept falling); the rerun at 5e-5 with the XAI "
+           "weight held at 0.02 stayed between 0.66 and 0.68 but did not beat stage 3. For this data and model the "
+           "useful adaptation happens in stages 2-3.", size=8.8)
+    D.h2("F.3 Real lesion evidence instead of morphological priors")
+    D.para("The study's lesion experts and XAI loss were supervised by morphological priors on EyePACS, which "
+           "track DR grade only weakly; about 60 % of the loss sat in terms that stayed flat. R8 trains its own "
+           "lesion segmenter on DDR (DDR-test Dice MA 0.29, HE 0.37, EX 0.60, SE 0.42) and feeds its binarised "
+           "maps for every image. A lesion-feature-only gradient-boosting model built on those maps already reaches "
+           "a referable AUC of 0.90 on validation, which shows the maps carry grade information. The lesion experts "
+           "are initialised with a lesion prior (bias -4.6), which cut the initial lesion loss from 322 to 6.8, so "
+           "the lesion term no longer dominates the early gradient.", size=8.8)
+    D.h2("F.4 Preprocessing: tested, then simplified")
+    D.para("R8 introduced retina-masked normalisations (RMLN-G: Graham without the bright rim halo; RMLN-LC: "
+           "masked local mean-std). RMLN-G has the better lesion contrast-to-noise for all four lesion types, but "
+           "the RMLN-LC run with robustness augmentation fell short at the epoch-16 check, so the final recipe feeds "
+           "raw retinal fields with ALPP off and leaves enhancement to the network. Contrastive loss was also "
+           "switched off: it stayed flat in every run.", size=8.8)
+    D.h2("F.5 Labels, selection and budget")
+    D.para("Label noise: R8 computes out-of-fold disagreement weights and down-weights only images that are both "
+           "confidently contradicted and supported by the fellow eye (149 images at 0.5; 233 ungradable images at "
+           "0.3), so rare grades are not discarded as 'noise'. Selection: the best checkpoint is chosen on a "
+           "3-epoch average of the balanced score, which removes single-epoch luck. Budget: 8,000 images per "
+           "epoch (study 6,000) and 20 data workers, which doubled throughput (10 -> 21.6 img/s).", size=8.8)
+    D.h2("F.6 Decoding and referral: fitted once, on validation")
+    D.para("Every model, R8 and the study seeds alike, is decoded by the same procedure fitted on validation only: "
+           "vector temperature scaling, a fellow-eye blend (the other eye of the same patient carries real "
+           "information about this eye's grade), cut-offs on the expected grade chosen for the balanced score, and "
+           "a referral rule (ungradable, high entropy, or high disagreement across the six TTA views) that hands "
+           "uncertain images to a grader. Because the decoder is identical, a difference between two models in the "
+           "final comparison comes from the model, not from the decoder.", size=8.8)
+    D.h2("F.7 What is still unproven")
+    D.para("R8 changed several things at once and has one finished seed. Seeds 202 / 303 are needed before "
+           "small differences can be claimed, and the P13 ablations (plain RETFound with the R8 recipe; R8 without "
+           "lesion maps) are needed before the gain can be attributed to the lesion pathway rather than to the "
+           "training recipe. Grade 1 (mild DR) recall remains low in every run.", size=8.8)
 
     D.spacer(0.02)
     D.para("Everything in this section is either a mechanism already "

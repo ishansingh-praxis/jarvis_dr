@@ -1,0 +1,76 @@
+===== 2026-12-04T09:54:29 /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r8/scripts/r8_12_xai_eval.py --ckpt /home/retfound-laft-xai-dr/outputs/r8/seed101/best.pt --caches /home/retfound-laft-xai-dr/data/cache_r8/xai_idrid_seg /home/retfound-laft-xai-dr/data/cache_r8/xai_ddr_test --out /home/retfound-laft-xai-dr/outputs/r8/seed101/xai
+/home/retfound-laft-xai-dr/r8/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+  20 images (29s)
+  40 images (57s)
+  60 images (85s)
+  80 images (114s)
+  100 images (141s)
+  120 images (169s)
+  140 images (196s)
+  160 images (224s)
+  180 images (251s)
+  200 images (278s)
+  220 images (305s)
+  240 images (333s)
+  260 images (360s)
+  280 images (387s)
+  300 images (413s)
+/home/retfound-laft-xai-dr/r8/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+/home/retfound-laft-xai-dr/r8/scripts/r8_12_xai_eval.py:213: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  summ[coh][f"{d}_auc"] = float(np.trapz(c, FRACS) / max(c[0], 1e-6) / FRACS[-1])
+[sanity] randomised 90,064,155 parameters (last 6 ViT blocks, lesion experts, fusion, heads)
+{
+ "n_images": 306,
+ "p_referable": 0.8283776022323401,
+ "hires_gxi_pointing": 0.48366013071895425,
+ "hires_gxi_aupr": 0.0837736588507563,
+ "hires_gxi_dice_topk": 0.13751949772906488,
+ "hires_gxi_base_rate": 0.032155253991223175,
+ "hires_gxi_aupr_MA": 0.016644942457473038,
+ "hires_gxi_aupr_HE": 0.05842988934237546,
+ "hires_gxi_aupr_EX": 0.042824440157600834,
+ "hires_gxi_aupr_SE": 0.0380040152955848,
+ "token_cam_pointing": 0.0915032679738562,
+ "token_cam_aupr": 0.06668650712711786,
+ "token_cam_dice_topk": 0.07835878912647391,
+ "token_cam_base_rate": 0.032155253991223175,
+ "token_cam_aupr_MA": 0.004797533705349629,
+ "token_cam_aupr_HE": 0.05335437846674971,
+ "token_cam_aupr_EX": 0.02529179649813213,
+ "token_cam_aupr_SE": 0.020681128547476585,
+ "lesion_ev_pointing": 0.7287581699346405,
+ "lesion_ev_aupr": 0.30837063065333625,
+ "lesion_ev_dice_topk": 0.36517849426291576,
+ "lesion_ev_base_rate": 0.032155253991223175,
+ "lesion_ev_aupr_MA": 0.04720054235920501,
+ "lesion_ev_aupr_HE": 0.15018786722295693,
+ "lesion_ev_aupr_EX": 0.22014825782061662,
+ "lesion_ev_aupr_SE": 0.03808489024939747,
+ "random_pointing": 0.10457516339869281,
+ "random_aupr": 0.03270270454871221,
+ "random_dice_topk": 0.031955419479681266,
+ "random_base_rate": 0.032155253991223175,
+ "random_aupr_MA": 0.0031996959505440274,
+ "random_aupr_HE": 0.01767089437206723,
+ "random_aupr_EX": 0.017143051252458897,
+ "random_aupr_SE": 0.005473028094455559,
+ "del_hires_gxi_curve": [
+  0.8284,
+  0.7,
+  0.6918,
+  0.7004,
+  0.6867
+ ],
+ "del_hires_gxi_auc": 0.8469514284641217,
+ "del_random_curve": [
+  0.8284,
+  0.8313,
+  0.8375,
+  0.846,
+  0.8542
+ ],
+ "del_random_auc": 1.0184300522764305
+}
+sanity rank corr: {'hires_gxi': 0.856265962310664, 'token_cam': 0.4254696920283939, 'lesion_ev': 0.6043952416091878}

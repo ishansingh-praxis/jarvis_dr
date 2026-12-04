@@ -93,6 +93,7 @@ GEOM = {"rot10": (10.0, 1.0), "rotm10": (-10.0, 1.0), "scale09": (0.0, 0.9), "sc
 TTA_STD: list = []          # per-image std of the expected grade across views (R8 referral input)
 
 
+@torch.no_grad()            # 4 Dec 2026: this decorator had been displaced onto _affine -> TTA kept gradients -> OOM
 def tta_infer(model, loader, device, views=("orig", "hflip")):
     """Test-time augmentation: average class_probs across a few cheap,
     label-preserving views. No retraining, no extra data, no extra GPU

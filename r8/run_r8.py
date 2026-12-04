@@ -83,12 +83,13 @@ def gate_passed() -> bool:
     return f.exists() and json.loads(f.read_text()).get("gate_passed", False)
 
 
-def lesion_flags(weight: float = 0.3, on: bool = True, contrastive: float = 0.1) -> list[str]:
+def lesion_flags(weight: float = 0.3, on: bool = True, contrastive: float = 0.1,
+                 xai_weight: str = "0,0,0.02,0.05,0") -> list[str]:
     """Real lesion maps only if the segmenter met its DDR-test targets; otherwise (or on=False) lesion/XAI off."""
     if gate_passed() and on:
         thr = json.loads((OUT / "lesion" / "segmenter_test.json").read_text())["classes"]
         t = ",".join(str(thr[k]["threshold"]) for k in ("MA", "HE", "EX", "SE"))
-        return ["--loss-w", f"contrastive={contrastive},pa=0,lesion={weight}", "--xai-weight", "0,0,0.02,0.05,0",
+        return ["--loss-w", f"contrastive={contrastive},pa=0,lesion={weight}", "--xai-weight", xai_weight,
                 "--lesion-thresholds", t]
     return ["--loss-w", f"contrastive={contrastive},pa=0,lesion=0", "--xai-weight", "0"]
 
@@ -104,6 +105,7 @@ def final_settings() -> dict:
             "robust_from_stage": int(d.get("robust_from_stage", 2)),
             "contrastive_weight": float(d.get("contrastive_weight", 0.1)),
             "crop_size": int(d.get("crop_size", 320)),
+            "xai_weight": str(d.get("xai_weight", "0,0,0.02,0.05,0")),
             "stage_overrides": list(d.get("stage_overrides", []))}
 
 
@@ -117,7 +119,8 @@ def final_flags() -> list[str]:
     f = final_settings()
     return ["--r8-preproc", f["r8_preproc"] or chosen_preproc(), *(["--no-alpp"] if f["no_alpp"] else []),
             "--noise-weights", str(OUT / "label_noise" / "noise_weights_r8.csv"),
-            *lesion_flags(f["lesion_weight"], f["lesion_on"], f["contrastive_weight"]), *recipe_overrides(f)]
+            *lesion_flags(f["lesion_weight"], f["lesion_on"], f["contrastive_weight"], f["xai_weight"]),
+            *recipe_overrides(f)]
 
 
 def chosen_preproc() -> str:
