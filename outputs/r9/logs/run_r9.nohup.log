@@ -35,3 +35,32 @@
 [04 Dec 08:35 PM IST] p1_train: start (attempt 1) - R9 fresh 48-epoch run (must beat R8 every epoch)
 [05 Dec 12:18 PM IST] p1_train: ok (943.6 min)
 [05 Dec 12:18 PM IST] p2_eval_best_val: start (attempt 1) - 6-view TTA best: val
+[05 Dec 01:01 PM IST] t0_teacher: already done - skipped
+[05 Dec 01:01 PM IST] t0_r8_heldout_decode: already done - skipped
+[05 Dec 01:01 PM IST] t1_smoke_train: already done - skipped
+[05 Dec 01:01 PM IST] t2_smoke_eval: already done - skipped
+[05 Dec 01:01 PM IST] p1_train: already done - skipped
+[05 Dec 01:01 PM IST] p2_eval_best_val: start (attempt 1) - 6-view TTA best: val
+[05 Dec 01:01 PM IST] p2_eval_best_val: FAILED rc=1 (0.0 min)
+[05 Dec 01:01 PM IST] p2_eval_best_val: start (attempt 2) - 6-view TTA best: val
+[05 Dec 01:01 PM IST] p2_eval_best_val: FAILED rc=1 (0.0 min)
+[05 Dec 01:03 PM IST] t0_teacher: already done - skipped
+[05 Dec 01:03 PM IST] t0_r8_heldout_decode: already done - skipped
+[05 Dec 01:03 PM IST] t1_smoke_train: already done - skipped
+[05 Dec 01:03 PM IST] t2_smoke_eval: already done - skipped
+[05 Dec 01:03 PM IST] p1_train: already done - skipped
+[05 Dec 01:03 PM IST] p2_eval_best_val: start (attempt 1) - 6-view TTA best: val
+[05 Dec 01:21 PM IST] p2_eval_best_val: ok (18.1 min)
+[05 Dec 01:21 PM IST] p2_eval_best_test: start (attempt 1) - 6-view TTA best: test
+[05 Dec 01:38 PM IST] p2_eval_best_test: ok (17.0 min)
+[05 Dec 01:38 PM IST] p2_eval_best_messidor2: start (attempt 1) - 6-view TTA best: messidor2
+[05 Dec 01:43 PM IST] p2_eval_best_messidor2: ok (5.8 min)
+[05 Dec 01:43 PM IST] p2_eval_best_idrid: start (attempt 1) - 6-view TTA best: idrid
+[05 Dec 01:45 PM IST] p2_eval_best_idrid: ok (1.8 min)
+[05 Dec 01:45 PM IST] p2_eval_best_fdr26: start (attempt 1) - 6-view TTA best: fdr26
+[05 Dec 01:55 PM IST] p2_eval_best_fdr26: ok (9.4 min)
+[05 Dec 01:55 PM IST] p2_eval_s4best_val: start (attempt 1) - 6-view TTA s4best: val
+[05 Dec 01:55 PM IST] p2_eval_s4best_val: FAILED rc=1 (0.2 min)
+[05 Dec 01:55 PM IST] p2_eval_s4best_val: start (attempt 2) - 6-view TTA s4best: val
+[05 Dec 01:55 PM IST] p2_eval_s4best_val: FAILED rc=1 (0.1 min)
+[05 Dec 01:56 PM IST] p2_eval_s4best_val: FAILED after 2 attempts - stopping; see /home/retfound-laft-xai-dr/outputs/r9/logs/p2_eval_s4best_val.log

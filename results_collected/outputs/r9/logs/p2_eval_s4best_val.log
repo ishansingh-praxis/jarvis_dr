@@ -1,0 +1,26 @@
+===== 05 Dec 01:55 PM IST /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r9/scripts/04_evaluate.py --ckpt /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4best/best.pt --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --split val --predictions-only --tta --tta-views orig,hflip,rot10,rotm10,scale09,scale11 --out /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4best/evaluation_val.json --device auto
+[amp] inference autocast bf16
+/home/retfound-laft-xai-dr/r9/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+Traceback (most recent call last):
+  File "/home/retfound-laft-xai-dr/r9/scripts/04_evaluate.py", line 583, in <module>
+    main()
+  File "/home/retfound-laft-xai-dr/r9/scripts/04_evaluate.py", line 286, in main
+    model.load_state_dict(ck["model"])
+  File "/root/miniconda3/envs/py3.10/lib/python3.10/site-packages/torch/nn/modules/module.py", line 2639, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for RETFoundPlusLAFTXAI:
+	size mismatch for backbone.vit.pos_embed: copying a param with shape torch.Size([1, 1025, 1024]) from checkpoint, the shape in current model is torch.Size([1, 1601, 1024]).
+===== 05 Dec 01:55 PM IST /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r9/scripts/04_evaluate.py --ckpt /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4best/best.pt --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --split val --predictions-only --tta --tta-views orig,hflip,rot10,rotm10,scale09,scale11 --out /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4best/evaluation_val.json --device auto
+[amp] inference autocast bf16
+/home/retfound-laft-xai-dr/r9/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+Traceback (most recent call last):
+  File "/home/retfound-laft-xai-dr/r9/scripts/04_evaluate.py", line 583, in <module>
+    main()
+  File "/home/retfound-laft-xai-dr/r9/scripts/04_evaluate.py", line 286, in main
+    model.load_state_dict(ck["model"])
+  File "/root/miniconda3/envs/py3.10/lib/python3.10/site-packages/torch/nn/modules/module.py", line 2639, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for RETFoundPlusLAFTXAI:
+	size mismatch for backbone.vit.pos_embed: copying a param with shape torch.Size([1, 1025, 1024]) from checkpoint, the shape in current model is torch.Size([1, 1601, 1024]).
