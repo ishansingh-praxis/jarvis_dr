@@ -55,3 +55,6 @@ Thumbs.db
 /outputs/study/
 *.npz
 run_all.nohup.log
+
+# Core model weights for backup, stored with Git LFS (see weights/README.md)
+!/weights/**/*.pt
