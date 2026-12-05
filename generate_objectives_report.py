@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """generate_objectives_report.py - research-objectives report for the 'study'
-run (run_all.py, seeds 1337 / 2024 / 7) and the R8 methodology in progress.
+run (run_all.py, seeds 1337 / 2024 / 7), the R8 methodology (seed 101) and the
+R9 run (5 Dec 2026).
 
 For each of the four project objectives it shows what was built, how it was run
 (run_all.py), what was measured (val, test, three external cohorts, paired
 seed comparisons, baselines, calibration, screening, XAI) and what is still
-open, with R8 status at the end. Every number is read from an output file;
+open, with R8 and R9 at the end. Every number is read from an output file;
 missing values print as n/a.
 
 Output: outputs/objectives_fulfillment_report.pdf (+ .txt)
-        previous version archived in outputs/archive_2026-11-30/
+        previous versions archived in outputs/archive_2026-11-30/ and outputs/archive_2026-12-05/
 Re-run any time:  python generate_objectives_report.py
 """
 from __future__ import annotations
@@ -93,7 +94,8 @@ def main():
         D.new_page(D._band)
         D.title("Research objectives - status report",
                 f"Study run (run_all.py: seeds 1337 / 2024 / 7, final recipe R7 = seed 7) completed 3 Dec 2026, "
-                f"1:35 PM IST; R8 seed 101 complete, seeds 202 / 303 to follow. Generated {rc.now_ist()}. Every number below is read "
+                f"1:35 PM IST; R8 seed 101 complete 4 Dec; R9 (one fresh run that had to beat R8 at every epoch) complete "
+                f"5 Dec, 5:29 PM IST. Generated {rc.now_ist()}. Every number below is read "
                 f"from the pipeline's own output files. Primary metric: balanced = 0.6 QWK + 0.4 macro-F1, "
                 f"always shown with per-grade recall.")
         D.h1("Executive summary")
@@ -123,17 +125,24 @@ def main():
         D.bullet("R8 (new self-contained methodology addressing 17 measured problems): seed 101 reached validation "
                  "balanced 0.682 (QWK 0.770) against the study plateau of ~0.63; its test / external results and the "
                  "paired comparison are in section 9 and outputs/r8/report/R8_report.pdf. Seeds 202 / 303 and the "
-                 "ablations follow.")
+                 "ablations are not run yet.")
+        D.bullet("R9 (R8 + lesion/quality features, both eyes per batch, self-distillation from R8, S4 weight average, "
+                 "frozen-backbone S5) beat R8 at every gated epoch (48/48). Its 3-snapshot ensemble reaches internal test "
+                 "balanced 0.725 / QWK 0.826 / referable AUC 0.949 vs R8 0.684 / 0.783 / 0.919 (+0.041, Holm p = 0.004). "
+                 "On the external cohorts R9 is tied with R8 (Messidor-2 0.727 vs 0.733, IDRiD 0.708 vs 0.694, FDR26 "
+                 "0.493 vs 0.500; none significant). Stacking R9 + R8 added nothing reliable. Section 10.")
 
         D.h1("Objective scorecard")
         D.status("Objective 1 - Class imbalance", "partial",
                  "Ordinal CORAL head + class-balanced focal + hierarchical + boundary losses, sampling power and "
                  "label-noise weights. Severe/PDR recall 0.49-0.60 and QWK 0.69-0.71 on test, but grade 1 (mild) "
-                 "recall stays 0.11-0.24 in every recipe; G0-G1 is a trade-off curve, not solved.")
+                 "recall stays 0.11-0.24 in every study recipe; G0-G1 is a trade-off curve, not solved. R9 lifts internal "
+                 "test QWK to 0.826 with G1 recall 0.25 at G0 0.94 (R8: 0.18 at 0.92); still the weakest grade.")
         D.status("Objective 2 - Image quality & lesion visibility", "partial",
                  "A1 quality gate + A2 enhancement on all 35,108 images, lesion pre-training, corruption robustness "
                  "0.74-0.79 accuracy (96% of clean). Grade shifts across sites remain (FDR26 -0.9, IDRiD +0.3-0.4, "
-                 "Messidor-2 ~0). R8 replaces the lesion priors with a DDR lesion segmenter and feeds raw retinal fields.")
+                 "Messidor-2 ~0). R8 replaces the lesion priors with a DDR lesion segmenter and feeds raw retinal fields; "
+                 "R9 adds 23 lesion/quality features, but its internal gain does not carry over to the external cohorts.")
         D.status("Objective 3 - Hybrid features & efficient fine-tuning", "met",
                  "RETFound ViT-L + GLA-LoRA + lesion-expert crops + pathology-anatomy fusion. Beats every valid "
                  "trained baseline on a matched budget (QWK 0.741 vs 0.651 best CNN) and removing the local crop "
@@ -141,8 +150,8 @@ def main():
         D.status("Objective 4 - Explainability, trust, deployment", "partial",
                  "Calibrated (ECE 0.024-0.053), decision gate (6-8% to human review), STDR screening NPV 0.99 at "
                  "93% cleared, 178 ms/image. Lesion attribution vs expert masks is weak (Dice 0.02-0.03, pointing "
-                 "0.02-0.05; attribution AUROC 0.77 for R7). R8 adds high-resolution crop attribution and expert-mask "
-                 "validation.")
+                 "0.02-0.05; attribution AUROC 0.77 for R7). R8/R9 lesion-evidence maps reach pointing 0.71-0.73 and "
+                 "Dice@k 0.37-0.38 against IDRiD + DDR expert masks (random 0.11 / 0.03).")
 
         # ---------------------------------------------------- how it was run
         D.band("HOW IT WAS RUN  |  run_all.py study pipeline")
@@ -544,7 +553,110 @@ def main():
             ["Stage 4, run 1 (lr 1e-4)", "overfit 0.679 -> 0.655; rerun at 5e-5 stayed 0.66-0.68, below stage 3's 0.682"],
         ], [2, 4], [["#fff0f6", None]] * 7, font=7.2)
 
-        D.h1("10. Conclusions")
+
+        # ---------------------------------------------------- R9
+        D.band("R9  |  one fresh run that had to beat R8 at every epoch")
+        D.new_page(D._band)
+        D.h1("10. R9 - results (5 Dec 2026)", color=SEED_COLOR["r9"])
+        D.para("R9 is a fork of R8 (r9/, outputs/r9/): one fresh 48-epoch run, seed 101, same split, same 5/12/14/14/3 "
+               "schedule at 8,000 images per epoch. Five changes from R8: (1) 23 lesion/quality features fed to the "
+               "heads (dropout 0.3); (2) both eyes of a patient per batch with zero-init cross-eye fusion; (3) "
+               "self-distillation from R8 seed 101 on train images only; (4) S4 at 640 px, backbone lr 2e-5, weight "
+               "average of the S4 epochs; (5) S5 with the backbone frozen. Every epoch had to beat R8 seed 101 at the "
+               "same epoch on validation (48/48 did; 0 rollbacks). best.pt = weight average of S5 epochs 47-49. The "
+               "'3-snapshot ensemble' = best.pt + S4 best + S4 average, where the S4 best IS the S4 average, so it is "
+               "effectively 1/3 best.pt + 2/3 S4 average. All models below use the same validation-fitted decoder "
+               "(calibration, fellow-eye blend, cut-offs); Messidor-2, IDRiD and FDR26 were never trained on.", size=8.3)
+        fc9 = rc.r9_final_comparison()
+        ie = (fc9.get("internal") or {})
+        if ie:
+            e, r8x = ie.get("R9_ensemble", {}), ie.get("R8_seed101", {})
+            dv = ie.get("R9_ensemble_vs_R8_seed101", {})
+            D.kpis([("R9 ensemble - test balanced", fmt(e.get("balanced")),
+                     f"R8 {fmt(r8x.get('balanced'))} | +{dv.get('d_balanced', {}).get('delta', np.nan):.3f}, "
+                     f"p {dv.get('holm_p', [np.nan])[0]:.3f}", SEED_COLOR["r9"]),
+                    ("QWK", fmt(e.get("qwk")), f"R8 {fmt(r8x.get('qwk'))}", SEED_COLOR["r9"]),
+                    ("Referable AUC", fmt(e.get("auc_referable")), f"R8 {fmt(r8x.get('auc_referable'))}, DeLong p < 1e-14",
+                     SEED_COLOR["r9"]),
+                    ("STDR AUC", fmt(e.get("auc_stdr")), f"R8 {fmt(r8x.get('auc_stdr'))}", SEED_COLOR["r9"])], height=0.08)
+        dr = rc.r9_decoded_rows()
+        if dr:
+            D.h2("Decoded results, every cohort (same decoder recipe for R8 and R9)")
+            rows, cols = [], []
+            for r in dr:
+                rows.append([r["Cohort"], r["Model"], r["Balanced"], r["QWK"], r["F1"], r["Ref AUC"] or "-",
+                             r["Recall G0/G1/G2/G3/G4"]])
+                c = SEED_COLOR["r8"] if r["Model"].startswith("R8") else SEED_COLOR["r9"]
+                cols.append([None, rc.rgb_hex(c) + "22", None, None, None, None, None])
+            D.table(["Cohort", "Model", "Balanced", "QWK", "F1", "Ref AUC", "Recall G0 / G1 / G2 / G3 / G4"], rows,
+                    [1.9, 1.7, 0.7, 0.6, 0.6, 0.7, 2.2], cols, font=6.6, row_h=0.0165)
+        if fc9:
+            D.h2("Paired tests, R9 ensemble vs R8 seed 101 (patient bootstrap, Holm)")
+            rows, cols = [], []
+            for c, lab in rc.R9_COHORTS:
+                v = (fc9.get(c) or {}).get("R9_ensemble_vs_R8_seed101")
+                if not v:
+                    continue
+                db, dq = v["d_balanced"], v["d_qwk"]
+                rows.append([lab, f"{db['delta']:+.3f} [{db['lo']:+.3f}, {db['hi']:+.3f}]", f"{v['holm_p'][0]:.3g}",
+                             f"{dq['delta']:+.3f} [{dq['lo']:+.3f}, {dq['hi']:+.3f}]", f"{v['holm_p'][1]:.3g}",
+                             f"{v['delong']['auc_a'] - v['delong']['auc_b']:+.3f}", f"{v['holm_p'][2]:.3g}"])
+                cols.append([None, rc.diff_colour(db["delta"], db["lo"], db["hi"]), None,
+                             rc.diff_colour(dq["delta"], dq["lo"], dq["hi"]), None, None, None])
+            D.table(["Cohort", "Delta balanced [95% CI]", "p", "Delta QWK [95% CI]", "p", "Delta ref AUC", "DeLong p"],
+                    rows, [1.8, 1.7, 0.5, 1.7, 0.5, 0.8, 0.7], cols, font=6.8)
+        D.bullet("Internal test: R9 is clearly better than R8 (+0.041 balanced, +0.043 QWK, +0.030 referable AUC, all "
+                 "significant) and also better than its own best.pt (+0.012 balanced). Missed referable cases among "
+                 "automatic decisions fall from 206 to 127 at the same 84 % coverage.", size=8.3)
+        D.bullet("External cohorts: no significant balanced difference anywhere. Messidor-2 QWK is 0.022 lower than R8 "
+                 "(CI excludes 0, Holm p 0.12) and R9 over-grades it (bias +0.10 vs R8 -0.03; G0 recall 0.77 vs 0.89); "
+                 "IDRiD QWK +0.018 (Holm p 0.024). FDR26 stays at ~0.50 for every model (bias -0.87).", size=8.3)
+        st9 = rc.r9_stack()
+        if st9:
+            D.h2("Stacking R9 + R8 (selected on held-out validation, 5 folds by patient)")
+            sel = st9.get("selected_on_validation", {})
+            rows = [[o, v["variant"], fmt(v["heldout_val"]), f"{v['gain_vs_baseline']:+.4f}"] for o, v in sel.items()]
+            D.table(["Objective", "Selected variant", "Held-out val", "Gain vs R9 decode"], rows, [0.9, 2, 1, 1.2],
+                    None, font=7)
+            rows = []
+            for c, lab in rc.R9_COHORTS:
+                v = (st9.get("cohorts") or {}).get(c)
+                if not v:
+                    continue
+                for m in ("decode_R9@bal", "avg_R9+R8@bal", "stack_gbm_R9+R8@bal"):
+                    x = v.get(m)
+                    if x:
+                        dl = x.get("delta_vs_decode_R9@bal", {})
+                        rows.append([lab, m, fmt(x["balanced"]), fmt(x["qwk"]), fmt(x["acc"]),
+                                     " / ".join(f"{r:.2f}" for r in x["recall"]),
+                                     f"{dl['delta']:+.3f} (p {dl['p']:.3f})" if dl else "-"])
+            D.table(["Cohort", "Variant", "Balanced", "QWK", "Acc", "Recall G0-G4", "Delta vs R9"], rows,
+                    [1.5, 1.6, 0.6, 0.6, 0.6, 1.8, 1.1], None, font=6.5, row_h=0.0165)
+            D.bullet("Selected variants gain only +0.004-0.005 on held-out validation and do not hold on test: the "
+                     "plain R9 ensemble decode stays the reference. Accuracy-optimised decoding reaches 0.84 internal "
+                     "accuracy but G1 recall collapses to ~0.02, so it is not recommended.", size=8.3)
+        x9 = rc.r9_xai()
+        if x9:
+            D.h2("Explanations vs expert lesion masks (IDRiD + DDR test, pooled)")
+            rows = []
+            for m in ("lesion_ev", "hires_gxi", "token_cam", "random"):
+                a, b = x9.get("R9", {}).get(m), x9.get("R8", {}).get(m)
+                rows.append([m] + [f"{a[i]:.3f} / {b[i]:.3f}" if a and b else "n/a" for i in range(3)])
+            D.table(["Method", "Pointing R9 / R8", "AUPR R9 / R8", "Dice@k R9 / R8"], rows, [1.2, 1.4, 1.4, 1.4],
+                    None, font=7)
+        D.h2("R9 status")
+        stp = {r["step"]: r for r in rc.r9_steps() if str(r.get("ok")) == "True"}
+        for lab, key in [("Teacher probabilities (R8 on train)", "t0_teacher"), ("Smoke test", "t2_smoke_eval"),
+                         ("Training, 48 epochs + S4 average", "p1_train"), ("6-view TTA, 3 snapshots x 5 cohorts", "p2_eval_s4swa_fdr26"),
+                         ("Decoding + snapshot ensemble", "p3_decode_ensemble"), ("XAI vs expert masks", "p4_xai"),
+                         ("R9 vs R8 paired comparison", "p5_compare"), ("R9 report PDF", "p6_report")]:
+            r = stp.get(key)
+            D.status(lab, "done" if r else "queued", f"finished {r['time_ist']}" if r else "")
+        D.status("Stacking R9 + R8 (r9_03_stack.py)", "done", "5 Dec, 5:46 PM IST; results pushed")
+        D.status("R9 extra seeds / ablations", "waiting", "not planned yet (user decision); S4 cyclic LR and the TTA view "
+                 "check from the plan were not implemented")
+
+        D.h1("11. Conclusions")
         D.bullet("The study pipeline is complete and fully reproducible from run_all.py; all results above come from it.")
         D.bullet("Best single recipe overall: seed 2024 (test balanced 0.632, QWK 0.712; best on Messidor-2 and IDRiD). "
                  "R7, the intended final recipe, is statistically tied on balanced and slightly lower on QWK.")
@@ -553,6 +665,10 @@ def main():
         D.bullet("R8 seed 101 is the strongest single model on validation (0.682 vs ~0.63); see section 9 for test and "
                  "external results. Open items: R8 seeds 202 / 303 and the ensemble, the P13 ablations (component "
                  "attribution), grade-1 recall.")
+        D.bullet("R9 is the best model on the internal test (ensemble balanced 0.725, QWK 0.826, referable AUC 0.949; "
+                 "+0.041 balanced over R8, significant), but it is tied with R8 on Messidor-2, IDRiD and FDR26, so the "
+                 "gain is in-domain. Open: external generalisation (camera / grading shift), G1 recall (0.25), extra "
+                 "R9 seeds and ablations to attribute the gain to its five changes.")
         D.close(OUT_TXT)
     print(f"wrote {OUT_PDF} and {OUT_TXT}")
 

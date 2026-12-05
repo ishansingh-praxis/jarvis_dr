@@ -1,0 +1,202 @@
+==============================================================================
+Session report - runs, methods, status
+Generated 5 Dec, 12:31 PM IST. All times are 12-hour IST (logs are UTC). Covers the study pipeline (run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs and R8.
+==============================================================================
+
+  * Study pipeline: COMPLETE  (run_all finished 3 Dec, 1:35 PM IST)
+  * Steps done: 35/35  (steps.csv)
+  * R8 now: p11_baselines_v2  (6 epochs logged)
+  * Disk: 133 GB  (free on /home)
+
+GPU now: Failed to initialize NVML: Unknown Error
+
+
+1. TIMELINE
+-----------
+  | When (IST) | What happened | Kind |
+  | 30 Nov, 3:52 PM | run_all.py launched for the study run; self-tests pass | run |
+  | 30 Nov, 5:29-7:24 PM | EyePACS / RETFound / lesion / FDR26 downloads; preprocessing of 35,108 images (40 min) and externals; lesion pre-training (11 min) | run |
+  | 30 Nov - 1 Dec | Seed 1337 trained with the old recipe; two earlier attempts aborted (balanced-only and QWK-only selection) | run |
+  | 1 Dec | Commits: XAI attribution/Grad-CAM fixes, training-recipe flags, fellow-eye decoder, seed diagnostics | fix |
+  | 1 Dec, 9:16 AM | Seed 2024 started with the new recipe (balanced selection, sampler -0.25, label-noise weights); first attempt abandoned | run |
+  | 1 Dec, ~3:30 PM | User approved R7 = final recipe for seed 7 (g1-soft noise weights, drop-path 0.2, layer decay 0.65, mass XAI loss) | decision |
+  | 1 Dec, 10:41 PM | seed7_switch.sh relaunched run_all: seed 7 training with R7 | run |
+  | 2 Dec, 8:57 AM | Seed 7 evaluated on val / test / FDR26; screening and XAI expert-mask steps | run |
+  | 2 Dec, 10:46 AM | Seed 7 resumed for its remaining S4 epochs 9-14 (user: never shorten epochs or early stopping) | decision |
+  | 2 Dec, 12:28 PM | Seed 7 complete (45 epochs, best epoch 30 unchanged); copied to seed7_s5 for stage 5 | run |
+  | 2 Dec, ~2:20 PM | IDRiD grading (516 images) evaluated on all seeds as an external test | run |
+  | 2 Dec, ~3:30 PM | Messidor-2 images added; 1,744 gradable images, 874 exams evaluated on all seeds | run |
+  | 2 Dec, 4:25 PM | Stage 5 corrections finished (14 epochs + weight average) | run |
+  | 2 Dec, 5:04 PM | Seed 2024 epochs 44-45 finished; selected epoch 35 unchanged, evaluations stay valid | run |
+  | 2 Dec, 5:49-7:12 PM | R8 data steps: caches + colour audit, DDR segmenter test, lesion maps for 4 cohorts, out-of-fold label noise | r8 |
+  | 2 Dec, ~7:40 PM | R8 group-A tests: 21 tests, 5 problems found and fixed; RMLN preprocessing named | r8 |
+  | 2 Dec, 7:50 PM | Seed comparison incl. design-A ensemble written (final_chain.sh) | run |
+  | 2 Dec, ~9:45 PM | R8 post-training chain built and tested on CPU (decoding, referral, 6-view TTA, XAI, final comparison) | r8 |
+  | 3 Dec, ~12:45 AM | User: R8 is final; seeds 101/202/303 use the same recipe; pilot gate kept | decision |
+  | 3 Dec, ~12:58 PM | Container restart killed all jobs (comparison v3 mid-run) | incident |
+  | 3 Dec, ~1:25 PM | Option 3: 10 unfinished R7 ablations dropped; run_all + R8 orchestrator relaunched | decision |
+  | 3 Dec, 1:35 PM | run_all.py complete: comparison, ensembles, final stats, matched stats, report | run |
+  | 3 Dec, 1:37 PM | R8 preprocessing screen (raw) started on the GPU | r8 |
+
+
+2. HOW THE STUDY PIPELINE WORKS - RUN_ALL.PY
+--------------------------------------------
+  - One command runs the whole study in a fixed order: self-test -> downloads -> preprocessing ->
+    lesion pre-training -> for each seed: train -> evaluate val / test / external -> screening ->
+    XAI vs expert masks -> baselines comparison -> ensembles -> final statistics -> tables,
+    parameter registry, report.
+  - State is kept in outputs/study/steps.csv and run_state.json; finished steps are skipped on
+    relaunch, so a crash or container restart resumes where it stopped. Training saves a checkpoint
+    every 25 steps (mid-epoch resumable).
+  - Every step writes its own log in outputs/study/logs/; resources.csv samples CPU, RAM, GPU and
+    disk every minute.
+  - Training per seed: 4 stages - S1 frozen backbone (5 epochs), S2 LoRA (12), S3 top third unfrozen
+    (14), S4 full fine-tune (14) - 6,000 class-rebalanced images per epoch, full-validation
+    selection every epoch, best.pt = best selection score, then a temperature calibrator.
+  - Evaluation: test-time augmentation on test, patient-level bootstrap CIs, 38-parameter report per
+    seed (evaluation.json), external cohorts with the EyePACS decoder and calibrator unchanged.
+  - --force paper_tables,parameters,report rebuilds the write-up on every launch; --train-extra
+    carries the R7 recipe flags to 03_train.py.
+Final command (outputs/study/tools/run_all_cmdline.txt):
+
+python run_all.py --seeds 7,2024,1337 --limit 35108 --grad-checkpoint --stage-epochs 5,12,14,14,0
+--force paper_tables,parameters,report --train-extra "--sampling-power -0.25 --class-weight-power 0
+--select-weights qwk=0.6,macro_f1=0.4 --noise-weights outputs/study/noise_weights_g1soft.csv --drop-
+path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass"
+
+
+## Time spent per phase
+
+## Machine load over the run (resources.csv)
+
+3. JOBS QUEUED AROUND RUN_ALL (OUTPUTS/STUDY/TOOLS/)
+----------------------------------------------------
+  [DONE] seed7_switch.sh: Waited for seed 2024's evaluation, stopped run_all and relaunched it so
+      seed 7 trains with R7.
+  [DONE] seed7_ext914.sh: Stopped downstream jobs and resumed seed 7 from its S4 epoch-8 checkpoint
+      for epochs 9-14.
+  [DONE] seeds_finish_epochs.sh: Seed 7 e9-14 -> copy to seed7_s5 -> stage 5 (14 epochs) -> seed
+      2024 e44-45 -> re-evaluate only if the selected epoch changed (it did not).
+  [DONE] final_chain.sh: Error analysis, design-A embeddings and ensemble, seed comparison
+      (scripts/35) after seeds 2024 and 7.
+  [PARTIAL] comparison_parallel.sh (v2/v3): Baselines in parallel, proposed variants alone (~72 GB
+      each). v3 died in the 3 Dec restart; 10 R7 ablations dropped by decision.
+  [RUNNING] sync_results_collected.sh: Copies logs, tables and reports into results_collected/ every
+      3 hours.
+
+4. INCIDENTS, FIXES AND DECISIONS
+---------------------------------
+  [DONE] Seed 1337 attempts aborted: Balanced-only and QWK-only selection runs stopped; final 1337
+      uses 0.5 QWK + 0.3 F1 + 0.2 min recall. QWK-only tuning had raised QWK 0.054 but cut G2 recall
+      0.51 -> 0.28, so the balanced objective was adopted.
+  [DONE] XAI attribution / Grad-CAM bugs: Fixed (commit cd91df5); seed 1337's XAI metrics re-
+      measured after the fix; lesion-evidence maps scored against expert masks.
+  [DONE] Seed 2024 first run: Abandoned after 7 epochs (seed2024_run1_abandoned); rerun with the
+      full new recipe.
+  [DONE] Seed 7 S4 ended at epoch 8 of 14: Resumed for S4 epochs 9-14 so every seed has the planned
+      epochs; best epoch stayed 30.
+  [DROPPED] abl_no_moe out of memory: OOM even at batch 16; dropped with the other unfinished R7
+      ablations.
+  [FAILED] Container restart (3 Dec ~12:58 PM): All nohup jobs died; nothing lost thanks to
+      resumable checkpoints; run_all and R8 relaunched ~1:25 PM.
+  [PARTIAL] Collapsed baselines: vit_base, convnext_tiny, deit_small, swin_tiny, dinov2_small
+      predict only grade 0 (QWK 0); under CPU investigation.
+  [DONE] R8 tests found 5 problems: Ungradable rule, label-noise rule, lesion-loss balance (322 ->
+      6.8), selection window lost on resume, dry-run bug - all fixed and re-tested.
+  [PARTIAL] Disk at 92%: 133 GB free of 376 GB; ~23 GB of obsolete .pt files identified for deletion
+      (needs the user to run it).
+
+5. COMPARATIVE RESULTS (TEST SET, EYEPACS, 5,266 IMAGES)
+--------------------------------------------------------
+  | Seed | Balanced | QWK | Macro-F1 | Acc | Ref AUC | G0 rec | G1 rec | G2 rec | G3 rec | G4 rec |
+  | 1337 old (epoch 41) | 0.619 | 0.691 | 0.509 | 0.706 | 0.893 | 0.801 | 0.239 | 0.505 | 0.488 | 0.602 |
+  | 2024 new (epoch 35) | 0.632 | 0.712 | 0.513 | 0.770 | 0.899 | 0.914 | 0.111 | 0.439 | 0.528 | 0.549 |
+  | 7 (R7) (epoch 30) | 0.624 | 0.700 | 0.510 | 0.759 | 0.894 | 0.904 | 0.130 | 0.395 | 0.576 | 0.549 |
+
+  - Seed 2024 is best on the internal test, Messidor-2 and IDRiD; R7 (seed 7) is best on FDR26 and
+    grade-3 recall; 1337 has the highest G1/G2 recall but the lowest G0 recall and worst
+    calibration.
+  - R7 vs 2024 on test: QWK -0.012 (significant), balanced -0.008 (n.s.), G2 recall -0.043
+    (significant), G3 recall +0.048 (n.s.).
+  - Stage 5 on seed 7: balanced 0.602 (best) / 0.588 (avg) vs R7 0.624; G1 recall 0.25 / 0.26 vs
+    0.13.
+  - Matched-budget baselines: proposed 'complete' QWK 0.741 vs best valid CNN 0.650 (regnety_016); 5
+    transformer baselines collapsed (invalid).
+Full detail with CIs, paired tests, confusion matrices, calibration, screening and XAI:
+outputs/objectives_fulfillment_report.pdf; per-epoch detail: outputs/epoch_ledger.pdf.
+
+
+6. R8 - CURRENT STATUS
+----------------------
+Orchestrator: r8/run_r8.py (log outputs/r8/logs/run_r8.log). Running now: p11_baselines_v2 - fixed
+study baselines rerun (comparison_v2), started 4 Dec, 3:32 PM IST.
+
+
+## Finished R8 steps (outputs/r8/steps.csv)
+  | Step | Result | Time | Finished |
+  | p1_p3_audit_colour | done | 2.4 min | 2 Dec, 5:49 PM IST |
+  | p4_seg_test | done | 2.9 min | 2 Dec, 5:49 PM IST |
+  | p4_seg_predict_eyepacs | done | 29.8 min | 2 Dec, 6:21 PM IST |
+  | p4_seg_predict_messidor2 | done | 1.8 min | 2 Dec, 6:26 PM IST |
+  | p4_seg_predict_idrid | done | 0.6 min | 2 Dec, 6:26 PM IST |
+  | p4_seg_predict_fdr26 | done | 3.3 min | 2 Dec, 6:29 PM IST |
+  | p5_label_noise | done | 49.8 min | 2 Dec, 7:12 PM IST |
+  | p7_train_seed101 | done | 342.8 min | 4 Dec, 1:52 PM IST |
+  | p9_eval_val_seed101 | rc 1 | 0.2 min | 4 Dec, 1:52 PM IST |
+  | p9_eval_val_seed101 | rc 1 | 0.2 min | 4 Dec, 1:53 PM IST |
+  | p9_eval_val_seed101 | done | 16.1 min | 4 Dec, 2:48 PM IST |
+  | p9_eval_test_seed101 | done | 16.2 min | 4 Dec, 3:04 PM IST |
+  | p9_eval_messidor2_seed101 | done | 5.5 min | 4 Dec, 3:09 PM IST |
+  | p9_eval_idrid_seed101 | done | 1.8 min | 4 Dec, 3:11 PM IST |
+  | p9_eval_fdr26_seed101 | done | 11.5 min | 4 Dec, 3:23 PM IST |
+  | p8_decode_seed101 | done | 1.0 min | 4 Dec, 3:24 PM IST |
+  | p10_xai_seed101 | done | 7.4 min | 4 Dec, 3:31 PM IST |
+  | p11_baselines_v2 | done | 262.7 min | 4 Dec, 7:54 PM IST |
+
+
+## Queue from here (validation-only decisions)
+  [QUEUED] S1 screen raw: 6 of 8 epochs logged; ~2.5 h per screen
+  [QUEUED] S1 screen RMLN-G, RMLN-LC: then p6_choose: best mean of last 3 val epochs, ties to the
+      simpler
+  [QUEUED] S0 seed 202 / S2 ALPP off / S3 lesion 0.1 / S7 lesion off: r8_08_decide.py adopts changes
+      only beyond the seed-noise floor
+  [QUEUED] Pilot, 16 epochs, + report: GO if val balanced >= 0.629, G1 >= 0.25 with G0 >= 0.85,
+      lesion loss falling
+  [QUEUED] Pilot val eval, decoding, XAI: validation + expert-mask sets only; test and externals
+      kept for final models
+  [WAITING] User decision: main run starts only with run_r8.py --confirm-main
+  [WAITING] Main seeds 101, 202, 303: same recipe for all three, ~20 h per seed; P13
+      baselines/ablations gated by --p13
+
+## R8 screen (raw) - validation so far
+
+7. WHERE EVERY LOG IS
+---------------------
+  | Path | Contents |
+  | outputs/study/logs/run_all.log | master log of the study pipeline |
+  | outputs/study/logs/train_seed{1337,2024,7}.log | training, one per seed; train_seed7_s5.log = stage 5 |
+  | outputs/study/logs/train_seed1337.aborted_appended.log | aborted earlier seed-1337 attempts |
+  | outputs/study/logs/eval_{val,test,external,idrid,messidor2}_seed<N>.log | evaluation per split / cohort / seed |
+  | outputs/study/logs/eval_*_seed7_s5_{best,avg}.log | stage-5 variant evaluations |
+  | outputs/study/logs/{screening,xai_expert_masks,comparison,ensemble_*,final_*,matched_stats}.log | downstream steps |
+  | outputs/study/logs/resources.csv | CPU / RAM / GPU / disk sampled every minute |
+  | outputs/study/seed<N>/history.csv|json | per-epoch metrics (seed1337, seed2024, seed7, seed7_s5) |
+  | outputs/study/seed<N>/error_analysis.log | error analysis per seed |
+  | outputs/study/tools/*.log | queue scripts: seed7_switch, seed7_ext914, seeds_finish_epochs, final_chain, comparison_parallel |
+  | outputs/study/steps.csv, run_state.json | step status, durations, start times |
+  | outputs/r8/logs/run_r8.log (+ .nohup.log) | R8 orchestrator |
+  | outputs/r8/logs/p*.log | R8 steps: audit, caches, segmenter, label noise, screens |
+  | outputs/r8/steps.csv | R8 finished steps with minutes and finish time |
+  | run_all.nohup*.log (repo root) | console output of each run_all launch |
+  | results_collected/ | copies of all of the above, refreshed every 3 h (sync.log) |
+
+
+8. ENVIRONMENT
+--------------
+  | Item | Value |
+  | GPU | Failed to initialize NVML: Unknown Error |
+  | Disk | 133 GB free of 376 GB |
+  | Python | Python 3.10.22 |
+  | Branch | study-run-fixes |
+  | Previous reports | outputs/archive_2026-11-30/ |
+

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """generate_epoch_ledger_pdf.py - colour-coded, epoch-by-epoch ledger of every
 training run of the 'study' pipeline (run_all.py: seeds 1337, 2024, 7 and the
-seed-7 stage-5 copy) plus the R8 runs that have started so far.
+seed-7 stage-5 copy), every R8 run and the R9 run (with its per-epoch
+must-beat-R8 gate).
 
 Reads: outputs/study/seed*/history.csv, outputs/study/tools/seeds_finish_epochs.log,
-       outputs/r8/{screen,sens,pilot,p13}/*/history.csv
+       outputs/r8/{seed*,screen,sens,pilot,p13}/*/history.csv,
+       outputs/r9/run/history.csv, outputs/r9/report/tables/epochs_r9_vs_r8.csv
 Output: outputs/epoch_ledger.pdf   (previous version archived in outputs/archive_2026-11-30/)
 
 Re-run any time:  python generate_epoch_ledger_pdf.py
@@ -49,11 +51,11 @@ def main():
 
     with PdfPages(OUT_PDF) as pdf:
         D = Doc(pdf, f"Epoch ledger - generated {rc.now_ist()}", landscape=True)
-        D.band("EPOCH LEDGER  |  study run (run_all.py) + R8 in progress")
+        D.band("EPOCH LEDGER  |  study run (run_all.py) + R8 + R9")
         D.new_page(D._band)
         D.title("Epoch Ledger - every training epoch, every run",
-                f"Study pipeline (run_all.py, seeds 1337 / 2024 / 7, plus the seed-7 stage-5 copy) and the R8 "
-                f"runs started so far. Generated {rc.now_ist()}. Validation metrics are on the full validation "
+                f"Study pipeline (run_all.py, seeds 1337 / 2024 / 7, plus the seed-7 stage-5 copy), every R8 "
+                f"run and the R9 run (last section). Generated {rc.now_ist()}. Validation metrics are on the full validation "
                 f"split (5,267 images, 2,634 patients). Balanced = 0.6 QWK + 0.4 macro-F1. ★ = the epoch "
                 f"saved as best.pt and used for every test/external result.")
         # KPI tiles: selected epoch per seed
@@ -247,6 +249,67 @@ def main():
                "robustness augmentation), stopped at epoch 14. Seeds 202 / 303 and the P13 ablations start only "
                "when the user launches them. The screen / pilot / sensitivity steps were skipped on 3 Dec.",
                size=8, color=rc.INK_DIM)
+        # ------------------------------------------------ R9
+        h9 = rc.r9_history()
+        if h9:
+            vs = {int(rc.fnum(r["epoch"], 0)): r for r in rc.r9_epochs_vs_r8()}
+            gated = [r for r in vs.values() if r.get("r9_gate")]
+            beat = [r for r in gated if rc.fnum(r.get("delta"), -1) > 0]
+            rej = rc.read_csv(rc.R9 / "run" / "rejected_epochs.csv")
+            best9 = max(h9, key=lambda x: x["val_balanced"] if not np.isnan(x["val_balanced"]) else -1)
+            D.band(f"R9  |  {len(h9)} epoch rows, per-epoch must-beat-R8 gate")
+            D.new_page(D._band)
+            D.h2("R9 - one fresh 48-epoch run (seed 101), outputs/r9/run", color=SEED_COLOR["r9"])
+            D.kpis([("best.pt", "0.7181", "avg of S5 epochs 47-49 (mean score)", SEED_COLOR["r9"]),
+                    ("Best single epoch, val balanced", fmt(best9["val_balanced"]),
+                     f"epoch {best9['epoch']} ({best9['stage']})", SEED_COLOR["r9"]),
+                    ("Beat R8 at the same epoch", f"{len(beat)}/{len(gated)}", "selection score, raw model output",
+                     rc.GOOD),
+                    ("Rejected attempts", str(len(rej)), "rolled-back epochs (rejected_epochs.csv)", rc.ACCENT)],
+                   height=0.085)
+            D.para("Recipe: R8 final recipe plus five changes - 23 lesion/quality features fed to the heads (feature "
+                   "dropout 0.3); both eyes of a patient per batch with zero-init cross-eye fusion (fellow hidden 30 %); "
+                   "self-distillation from R8 seed 101 on TRAIN images (w 0.5, T 2; 0.3 in S5); S4 = 640 px global view, "
+                   "backbone lr 2e-5, layer decay 0.75, weight average (SWA) of the S4 epochs; S5 = backbone frozen, "
+                   "fusion/heads only, sampling power -0.5. 5/12/14/14/3 epochs at 8,000 images per epoch.",
+                   size=7.8, color=rc.INK_DIM)
+            ax = D.axes(0.3)
+            rc.shade_stages(ax, [x for x in h9 if x["stage"] != "s4_full_avg"])
+            ep = [int(rc.fnum(r["epoch"], 0)) for r in vs.values()]
+            ax.plot(ep, [rc.fnum(r["R9"]) for r in vs.values()], "-o", ms=2.5, lw=1.5, color=SEED_COLOR["r9"],
+                    label="R9 selection score")
+            ax.plot(ep, [rc.fnum(r["R8"]) for r in vs.values()], "-s", ms=2.2, lw=1.2, color=SEED_COLOR["r8"],
+                    label="R8 seed 101, same epoch (gate target)")
+            ax.plot(ep, [rc.fnum(r["val_recall_grade_1"]) for r in vs.values()], ":", lw=1.2,
+                    color=rc.GRADE_COLORS[1], label="R9 G1 recall")
+            rc.style_axes(ax, "R9 vs R8 per epoch (validation, 0.6 QWK + 0.4 F1)", "epoch", "")
+            ax.legend(fontsize=7, loc="lower right")
+            D.spacer(0.04)
+            D.para("Gate as implemented: an epoch is kept only if its selection score beats R8 seed 101 at the same "
+                   "epoch (up to 3 retries). The plan's recall rules (no grade recall drop > 0.10, G0 >= 0.85 from S2) "
+                   "are NOT enforced by the code; they were flagged per epoch for the user instead (e.g. epoch 7: "
+                   "G0 0.845, G4 0.308 - user chose to let the run continue). Epoch 46 is the S4 weight average "
+                   "(no R8 counterpart). The S4 weight average was also the best S4 result, so best_s4_full.pt = SWA "
+                   "weights and the '3-snapshot ensemble' is effectively 1/3 best.pt + 2/3 S4 average.",
+                   size=7.8, color=rc.INK_DIM)
+            D.band("LEDGER  |  R9 - every epoch, with R8 seed 101 at the same epoch")
+            D.new_page(D._band)
+            hdr, rows, cols = ledger_rows(h9, None)
+            hdr = hdr + ["R8 same ep", "Delta"]
+            for i, h in enumerate(h9):
+                r = vs.get(h["epoch"]) or {}
+                d = rc.fnum(r.get("delta"))
+                rows[i] += [fmt(rc.fnum(r.get("R8")), 4), f"{d:+.4f}" if not np.isnan(d) else "-"]
+                cols[i] += [None, None if np.isnan(d) else ("#d3f9d8" if d > 0 else "#ffc9c9")]
+                if h["stage"] == "s4_full_avg":
+                    rows[i][1] = "S4 avg"
+                if h["epoch"] in (47, 48, 49):
+                    rows[i][0] += " ★"
+                    cols[i][0] = "#ffe066"
+            D.table(hdr, rows, [0.55, 0.9, 0.45, 0.75] + [0.66] * 10 + [0.72, 0.72, 0.66], cols, font=6.3)
+            D.para("★ = the three S5 epochs whose weight average is best.pt (mean score 0.7181). Decoded test and "
+                   "external results: outputs/r9/report/R9_report.pdf and the objectives report.",
+                   size=8, color=rc.INK_DIM)
         D.close()
     print(f"wrote {OUT_PDF}")
 

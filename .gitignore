@@ -58,3 +58,6 @@ run_all.nohup.log
 
 # Core model weights for backup, stored with Git LFS (see weights/README.md)
 !/weights/**/*.pt
+
+# Per-image decoded predictions are evaluation evidence (small): track them
+!decoded_*.npz

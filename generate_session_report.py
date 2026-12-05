@@ -2,12 +2,13 @@
 """generate_session_report.py - session / implementation record of the work on
 this machine: how the study pipeline (run_all.py) was run, the job queue and
 extensions around it, incidents and fixes, where every log is, a compact
-comparison of the results, and the live status of R8.
+comparison of the results, R8 and the R9 run (30 Nov - 5 Dec 2026).
 
 Reads outputs/study (steps.csv, logs/resources.csv, tools/*.log, comparison
-files) and outputs/r8 (steps.csv, logs/run_r8.log, run histories).
+files), outputs/r8 (steps.csv, logs/run_r8.log, run histories) and outputs/r9
+(steps.csv, logs/run_r9.nohup.log, final_comparison, stack).
 Output: outputs/session_report.pdf (+ .txt); previous version archived in
-outputs/archive_2026-11-30/.   Re-run any time:  python generate_session_report.py
+outputs/archive_2026-11-30/ and outputs/archive_2026-12-05/.   Re-run any time:  python generate_session_report.py
 """
 from __future__ import annotations
 
@@ -49,8 +50,25 @@ TIMELINE = [
     ("3 Dec, ~1:25 PM", "Option 3: 10 unfinished R7 ablations dropped; run_all + R8 orchestrator relaunched", "decision"),
     ("3 Dec, 1:35 PM", "run_all.py complete: comparison, ensembles, final stats, matched stats, report", "run"),
     ("3 Dec, 1:37 PM", "R8 preprocessing screen (raw) started on the GPU", "r8"),
+    ("3 Dec, 8:06 PM", "R8 final recipe (raw input, robust aug in S5 only, contrastive off): seed 101 main run started; screens / pilot skipped", "r8"),
+    ("4 Dec, 8:09 AM", "R8 S4 run 1 (lr 1e-4) overfit; rerun from the S3-end snapshot at lr 5e-5, lambda-XAI 0.02 (one rerun, used)", "decision"),
+    ("4 Dec, 1:52 PM", "R8 seed 101 training complete (342.8 min); 6-view TTA, decoding and XAI done by 3:31 PM", "r8"),
+    ("4 Dec, ~6:00 PM", "User approved R9 (5 changes + must-beat-R8 gate); r9/ fork built and its watchdog launched", "decision"),
+    ("4 Dec, 7:54 PM", "R8 fixed study baselines (p11_baselines_v2, 262.7 min) complete; R8 chain finished", "r8"),
+    ("4 Dec, 8:28-8:35 PM", "R9 teacher probabilities (R8 on train), R8 held-out decode, smoke train + eval", "r9"),
+    ("4 Dec, ~8:35 PM", "R9 48-epoch training started (seed 101)", "r9"),
+    ("4 Dec, 9:10 PM", "Gate gap found: code enforces only score > R8; recall / G0 rules flagged by the watcher (user option B)", "decision"),
+    ("5 Dec, 11:56 AM", "Post-hoc stacking R9 + R8 approved (decision points only, no retraining) and queued", "decision"),
+    ("5 Dec, 12:18 PM", "R9 training done (943.6 min; best.pt = avg of S5 epochs 47-49, 0.7181); GPU lost right after", "incident"),
+    ("5 Dec, ~12:59 PM", "Container restart: GPU back, pip packages wiped; requirements reinstalled, evaluations relaunched 1:03 PM", "incident"),
+    ("5 Dec, 1:55 PM", "S4 snapshot eval failed (640 px pos_embed vs 512 model); eval fixed with approval, rerun 3:27 PM", "fix"),
+    ("5 Dec, 5:29 PM", "R9 pipeline complete: 15 TTA evals, decoding, ensemble, XAI, R9 vs R8 comparison, R9 report", "r9"),
+    ("5 Dec, 5:46 PM", "Stacking R9 + R8 done; results collected, committed and pushed (f17d1f5)", "r9"),
+    ("5 Dec, 9:18 PM", "Container restart (nothing running); pip packages wiped again", "incident"),
+    ("5 Dec, 9:39 PM", "Core weights (R9, R8 seed 101, lesion segmenter, 3.7 GB) pushed via Git LFS (96237e1)", "run"),
 ]
-KIND_COL = {"run": "#2a7fd4", "fix": "#7b5cc4", "decision": "#f59f00", "incident": "#d73027", "r8": "#c2255c"}
+KIND_COL = {"run": "#2a7fd4", "fix": "#7b5cc4", "decision": "#f59f00", "incident": "#d73027", "r8": "#c2255c",
+            "r9": "#0b7285"}
 
 LOGS = [
     ("outputs/study/logs/run_all.log", "master log of the study pipeline"),
@@ -67,6 +85,10 @@ LOGS = [
     ("outputs/r8/logs/run_r8.log (+ .nohup.log)", "R8 orchestrator"),
     ("outputs/r8/logs/p*.log", "R8 steps: audit, caches, segmenter, label noise, screens"),
     ("outputs/r8/steps.csv", "R8 finished steps with minutes and finish time"),
+    ("outputs/r9/logs/run_r9.nohup.log", "R9 orchestrator (r9/run_r9.py); r9_watchdog.log, r9_post_stack.log"),
+    ("outputs/r9/logs/{t*,p*}.log", "R9 steps: teacher, smoke, p1_train, p2_eval_<snapshot>_<cohort>, p3-p7"),
+    ("outputs/r9/steps.csv; run/history.csv", "R9 step status / minutes (IST); per-epoch metrics with gate result"),
+    ("outputs/r9/{report,final_comparison,stack}/", "R9 report PDF, R9 vs R8 paired tests, stacking results"),
     ("run_all.nohup*.log (repo root)", "console output of each run_all launch"),
     ("results_collected/", "copies of all of the above, refreshed every 3 h (sync.log)"),
 ]
@@ -81,16 +103,17 @@ def main():
 
     with PdfPages(OUT_PDF) as pdf:
         D = Doc(pdf, f"Session report - generated {rc.now_ist()}")
-        D.band("SESSION REPORT  |  study run + R8, 30 Nov - 3 Dec 2026")
+        D.band("SESSION REPORT  |  study run + R8 + R9, 30 Nov - 5 Dec 2026")
         D.new_page(D._band)
         D.title("Session report - runs, methods, status",
                 f"Generated {rc.now_ist()}. All times are 12-hour IST (logs are UTC). Covers the study pipeline "
-                f"(run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs and R8.")
+                f"(run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs, R8 and R9.")
         cur = live.get("current")
         sr = live["runs"].get("screen/screen_raw", {}).get("history", [])
+        r9s = rc.r9_pipeline_status()
         D.kpis([("Study pipeline", "COMPLETE", "run_all finished 3 Dec, 1:35 PM IST", rc.GOOD),
-                ("Steps done", f"{sum(r['status'] == 'done' for r in st)}/{len(st)}", "steps.csv", rc.ACCENT),
-                ("R8 now", (cur or "idle").replace("p6_", ""), f"{len(sr)} epochs logged", SEED_COLOR["r8"]),
+                ("R8 seed 101", "COMPLETE", "4 Dec, 7:54 PM IST (incl. baselines)", SEED_COLOR["r8"]),
+                ("R9", "COMPLETE" if r9s["complete"] else "RUNNING", "5 Dec, 5:29 PM IST; stack 5:46 PM", SEED_COLOR["r9"]),
                 ("Disk", rc.disk_free().split(" free")[0], "free on /home", rc.MID)], height=0.08)
         D.para(f"GPU now: {rc.gpu_now()}", size=8, color=rc.INK_DIM)
 
@@ -177,7 +200,9 @@ def main():
             ("seeds_finish_epochs.sh", "done", "Seed 7 e9-14 -> copy to seed7_s5 -> stage 5 (14 epochs) -> seed 2024 e44-45 -> re-evaluate only if the selected epoch changed (it did not)."),
             ("final_chain.sh", "done", "Error analysis, design-A embeddings and ensemble, seed comparison (scripts/35) after seeds 2024 and 7."),
             ("comparison_parallel.sh (v2/v3)", "partial", "Baselines in parallel, proposed variants alone (~72 GB each). v3 died in the 3 Dec restart; 10 R7 ablations dropped by decision."),
-            ("sync_results_collected.sh", "running", "Copies logs, tables and reports into results_collected/ every 3 hours."),
+            ("sync_results_collected.sh", "done", "Copied logs, tables and reports into results_collected/ every 3 hours (stopped by the 9:18 PM restart)."),
+            ("outputs/r9/logs/r9_watchdog.sh", "done", "Relaunched run_r9.py after each failure / restart; skips finished steps."),
+            ("outputs/r9/logs/r9_post_stack.sh", "done", "Waited for the R9 ensemble decode, ran r9_03_stack.py, collected results, committed and pushed."),
         ]
         for name, s, txt in jobs:
             D.status(name, s, txt, size=8.3)
@@ -193,6 +218,9 @@ def main():
             ("Container restart (3 Dec ~12:58 PM)", "failed", "All nohup jobs died; nothing lost thanks to resumable checkpoints; run_all and R8 relaunched ~1:25 PM."),
             ("Collapsed baselines", "partial", "vit_base, convnext_tiny, deit_small, swin_tiny, dinov2_small predict only grade 0 (QWK 0); under CPU investigation."),
             ("R8 tests found 5 problems", "fix", "Ungradable rule, label-noise rule, lesion-loss balance (322 -> 6.8), selection window lost on resume, dry-run bug - all fixed and re-tested."),
+            ("R9 GPU loss + 2 restarts (5 Dec)", "done", "NVML error at 12:18 PM right after training; restarts 12:59 PM and 9:18 PM wiped pip packages - reinstall requirements.txt before any GPU job. No results lost."),
+            ("R9 S4 snapshot pos_embed mismatch", "fix", "S4 trains at 640 px on a 512-built model; 04_evaluate.py now builds the model at the size implied by pos_embed (never evaluate s4best at 512)."),
+            ("R9 gate gap", "partial", "Per-epoch gate checks only score > R8; recall-drop / G0 >= 0.85 rules were flagged, not enforced (epoch 7: G0 0.845, G4 0.308; user let it run)."),
             ("Disk at 92%", "partial", f"{rc.disk_free()}; ~23 GB of obsolete .pt files identified for deletion (needs the user to run it)."),
         ]
         for lab, s, txt in inc:
@@ -242,9 +270,9 @@ def main():
                "outputs/objectives_fulfillment_report.pdf; per-epoch detail: outputs/epoch_ledger.pdf.",
                size=8, color=rc.INK_DIM)
 
-        D.band("R8  |  live status")
+        D.band("R8  |  status")
         D.new_page(D._band)
-        D.h1("6. R8 - current status", color=SEED_COLOR["r8"])
+        D.h1("6. R8 - final status", color=SEED_COLOR["r8"])
         D.para(f"Orchestrator: r8/run_r8.py (log outputs/r8/logs/run_r8.log). Running now: {cur or 'nothing'}"
                + (f" - {live.get('what')}, started {live.get('started_ist')}." if cur else ".")
                + (f"\nLast progress line: {live['last_line']}" if live.get("last_line") else ""), size=8.3)
@@ -255,18 +283,14 @@ def main():
             cols.append([None, "#d3f9d8" if r["rc"] == "0" else "#ffc9c9", None, None])
         D.h2("Finished R8 steps (outputs/r8/steps.csv)")
         D.table(["Step", "Result", "Time", "Finished"], rows, [2, 0.8, 0.8, 1.4], cols, font=7.4)
-        D.h2("Queue from here (validation-only decisions)")
-        queue = [
-            ("S1 screen raw", "running" if cur == "p6_screen_raw" else "queued", f"{len(sr)} of 8 epochs logged; ~2.5 h per screen"),
-            ("S1 screen RMLN-G, RMLN-LC", "queued", "then p6_choose: best mean of last 3 val epochs, ties to the simpler"),
-            ("S0 seed 202 / S2 ALPP off / S3 lesion 0.1 / S7 lesion off", "queued", "r8_08_decide.py adopts changes only beyond the seed-noise floor"),
-            ("Pilot, 16 epochs, + report", "queued", "GO if val balanced >= 0.629, G1 >= 0.25 with G0 >= 0.85, lesion loss falling"),
-            ("Pilot val eval, decoding, XAI", "queued", "validation + expert-mask sets only; test and externals kept for final models"),
-            ("User decision", "waiting", "main run starts only with run_r8.py --confirm-main"),
-            ("Main seeds 101, 202, 303", "waiting", "same recipe for all three, ~20 h per seed; P13 baselines/ablations gated by --p13"),
-        ]
-        for a, s, t in queue:
-            D.status(a, s, t, size=8.3)
+        D.h2("What happened to the R8 plan")
+        for a_, s_, t_ in [
+            ("Screens / pilot / sensitivity", "dropped", "skipped on 3 Dec; the final recipe went straight to the main run"),
+            ("Main seed 101", "done", "trained 3-4 Dec, evaluated, decoded, XAI, fixed baselines; R8_report.pdf"),
+            ("Seeds 202 / 303 + P13 ablations", "waiting", "not launched (user decision)"),
+            ("R9", "done", "built on R8 seed 101; see section 7"),
+        ]:
+            D.status(a_, s_, t_, size=8.3)
         if sr:
             D.h2("R8 screen (raw) - validation so far")
             ax = D.axes(0.16)
@@ -279,18 +303,56 @@ def main():
             rc.style_axes(ax, "", "screen epoch")
             ax.legend(fontsize=6.5)
 
+        # ---------------------------------------------------------------- R9
+        D.band("R9  |  run, pipeline and results")
+        D.new_page(D._band)
+        D.h1("7. R9 - status and results", color=SEED_COLOR["r9"])
+        D.para("Orchestrator: r9/run_r9.py, relaunched by outputs/r9/logs/r9_watchdog.sh. One fresh 48-epoch run "
+               "(seed 101) in outputs/r9/run; every epoch had to beat R8 seed 101 at the same epoch on validation. "
+               f"Last log line: {r9s['last']}", size=8.3)
+        rows, cols = [], []
+        for r in rc.r9_steps():
+            ok = str(r.get("ok")) == "True"
+            rows.append([r["step"], str(r["attempt"]), "ok" if ok else f"rc {r['rc']}", f"{rc.fnum(r['minutes']):.1f} min",
+                         r["time_ist"]])
+            cols.append([None, None, "#d3f9d8" if ok else "#ffc9c9", None, None])
+        D.h2("R9 steps (outputs/r9/steps.csv; failed attempts kept)")
+        D.table(["Step", "Attempt", "Result", "Time", "Finished"], rows, [2.2, 0.6, 0.6, 0.8, 1.5], cols, font=6.6,
+                row_h=0.0165)
+        fc9 = rc.r9_final_comparison()
+        if fc9:
+            D.h2("R9 vs R8 seed 101 (same decoder; balanced = 0.6 QWK + 0.4 F1)")
+            rows, cols = [], []
+            for c, lab in rc.R9_COHORTS:
+                v = fc9.get(c) or {}
+                if not v:
+                    continue
+                d = (v.get("R9_ensemble_vs_R8_seed101") or {}).get("d_balanced", {})
+                rows.append([lab] + [fmt((v.get(m) or {}).get("balanced")) for m, _ in rc.R9_MODELS] +
+                            [f"{d.get('delta', np.nan):+.3f} [{d.get('lo', np.nan):+.3f}, {d.get('hi', np.nan):+.3f}]"])
+                cols.append([None] + rc.col_scale([(v.get(m) or {}).get("balanced", np.nan) for m, _ in rc.R9_MODELS]) +
+                            [rc.diff_colour(d.get("delta", 0), d.get("lo", 0), d.get("hi", 0))])
+            D.table(["Cohort"] + [l for _, l in rc.R9_MODELS] + ["R9 ens - R8 [95% CI]"], rows,
+                    [1.9, 1, 1, 1, 1.7], cols, font=7.2)
+        D.bullet("R9 beat R8 at 48/48 gated epochs on validation and is clearly better on the internal test "
+                 "(+0.041 balanced, significant), but tied with R8 on Messidor-2, IDRiD and FDR26.", size=8.3)
+        D.bullet("Stacking R9 + R8 gained only +0.005 on held-out validation and did not hold on test; the R9 "
+                 "ensemble decode stays the reference. Detail: objectives report section 10, outputs/r9/report/R9_report.pdf.",
+                 size=8.3)
+        D.bullet("Not run: extra R9 seeds, R9 ablations, S4 cyclic LR and the TTA view check from the plan.", size=8.3)
+
         D.band("REFERENCE  |  logs and environment")
         D.new_page(D._band)
-        D.h1("7. Where every log is")
+        D.h1("8. Where every log is")
         D.table(["Path", "Contents"], [list(x) for x in LOGS], [3.2, 3.2],
                 [["#e7f5ff", None] for _ in LOGS], font=6.8, row_h=0.02)
-        D.h1("8. Environment")
+        D.h1("9. Environment")
         try:
             py = subprocess.run(["python", "--version"], capture_output=True, text=True).stdout.strip()
         except Exception:
             py = "n/a"
         D.table(["Item", "Value"], [["GPU", rc.gpu_now()], ["Disk", rc.disk_free()], ["Python", py],
-                                    ["Branch", "study-run-fixes"], ["Previous reports", "outputs/archive_2026-11-30/"]],
+                                    ["Branch", "study-run-fixes"], ["Previous reports", "outputs/archive_2026-11-30/, outputs/archive_2026-12-05/"]],
                 [1, 4], None, font=7.4)
         D.close(OUT_TXT)
     print(f"wrote {OUT_PDF} and {OUT_TXT}")

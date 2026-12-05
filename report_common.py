@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
 STUDY = OUT / "study"
 R8 = OUT / "r8"
+R9 = OUT / "r9"
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -48,7 +49,8 @@ GRADE_NAMES = ["G0 No DR", "G1 Mild", "G2 Moderate", "G3 Severe", "G4 PDR"]
 
 SEEDS = ["1337", "2024", "7"]
 SEED_COLOR = {"1337": "#7b5cc4", "2024": "#2a7fd4", "7": "#e8590c",
-              "7_s5": "#2f9e44", "ensemble": "#495057", "r8": "#c2255c"}
+              "7_s5": "#2f9e44", "ensemble": "#495057", "r8": "#c2255c",
+              "r9": "#0b7285"}
 SEED_LABEL = {"1337": "Seed 1337 (old recipe)",
               "2024": "Seed 2024 (new recipe)",
               "7": "Seed 7 = R7 (final recipe, primary)",
@@ -57,11 +59,12 @@ SEED_LABEL = {"1337": "Seed 1337 (old recipe)",
 SHORT = {"1337": "1337 old", "2024": "2024 new", "7": "7 (R7)", "7_s5": "7 + S5"}
 STAGE_COLOR = {"s1_frozen": "#e7f5ff", "s2_lora": "#fff4e6", "s3_unfreeze": "#ebfbee",
                "s4_full": "#f8f0fc", "s5_crt": "#fff9db", "s5_correct": "#e6fcf5",
-               "s5_correct_avg": "#c3fae8"}
+               "s5_correct_avg": "#c3fae8", "s4_full_avg": "#eebefa"}
 STAGE_NAME = {"s1_frozen": "S1 frozen backbone", "s2_lora": "S2 LoRA",
               "s3_unfreeze": "S3 top third unfrozen", "s4_full": "S4 full fine-tune",
               "s5_crt": "S5 cRT head re-balance", "s5_correct": "S5 corrections",
-              "s5_correct_avg": "S5 weight average"}
+              "s5_correct_avg": "S5 weight average",
+              "s4_full_avg": "S4 weight average (SWA)"}
 
 RYG = LinearSegmentedColormap.from_list("ryg", ["#f4a6a0", "#fde9a8", "#a8e0b4"])
 GYR = LinearSegmentedColormap.from_list("gyr", ["#a8e0b4", "#fde9a8", "#f4a6a0"])
@@ -275,6 +278,61 @@ def r8_live_progress() -> dict:
             lines = [l for l in lp.read_text(errors="ignore").splitlines() if " step " in l]
             info["last_line"] = lines[-1].strip() if lines else None
     return info
+
+
+# ------------------------------------------------------------------- R9 ---
+R9_COHORTS = [("internal", "EyePACS internal test"), ("messidor2", "Messidor-2"),
+              ("idrid", "IDRiD (all 516)"), ("idrid_official", "IDRiD official test (103)"), ("fdr26", "FDR26")]
+R9_MODELS = [("R9_ensemble", "R9 ensemble"), ("R9_best", "R9 best.pt"), ("R8_seed101", "R8 seed 101")]
+
+
+def r9_history() -> list[dict]:
+    """R9 per-epoch rows (outputs/r9/run/history.csv) with val balanced."""
+    return r8_run_history(R9 / "run")
+
+
+def r9_steps() -> list[dict]:
+    return read_csv(R9 / "steps.csv")
+
+
+def r9_epochs_vs_r8() -> list[dict]:
+    return read_csv(R9 / "report" / "tables" / "epochs_r9_vs_r8.csv")
+
+
+def r9_decoded_rows() -> list[dict]:
+    return read_csv(R9 / "report" / "tables" / "decoded_results.csv")
+
+
+def r9_final_comparison() -> dict:
+    return read_json(R9 / "final_comparison" / "final_comparison.json") or {}
+
+
+def r9_stack() -> dict:
+    return read_json(R9 / "stack" / "stack_results.json") or {}
+
+
+def r9_xai() -> dict:
+    """Pooled IDRiD + DDR-test XAI metrics for R9 best.pt and R8 seed 101 (from final_comparison.md)."""
+    out = {}
+    for tag, p in (("R9", R9 / "final_comparison" / "final_comparison.md"),
+                   ("R8", R8 / "final_comparison_seed101" / "final_comparison.md")):
+        if not p.exists():
+            continue
+        txt = p.read_text(errors="ignore").split("## XAI vs expert masks", 1)
+        if len(txt) < 2:
+            continue
+        for line in txt[1].splitlines():
+            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            if len(c) == 4 and c[0] not in ("method", "") and not c[0].startswith("-"):
+                out.setdefault(tag, {})[c[0]] = tuple(fnum(v) for v in c[1:])
+    return out
+
+
+def r9_pipeline_status() -> dict:
+    """Last line of the R9 orchestrator log and whether the pipeline finished."""
+    p = R9 / "logs" / "run_r9.nohup.log"
+    lines = p.read_text(errors="ignore").splitlines() if p.exists() else []
+    return {"last": lines[-1] if lines else "", "complete": any("R9 pipeline complete" in l for l in lines)}
 
 
 def gpu_now() -> str:

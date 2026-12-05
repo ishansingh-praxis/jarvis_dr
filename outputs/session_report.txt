@@ -1,14 +1,14 @@
 ==============================================================================
 Session report - runs, methods, status
-Generated 5 Dec, 12:31 PM IST. All times are 12-hour IST (logs are UTC). Covers the study pipeline (run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs and R8.
+Generated 5 Dec, 9:46 PM IST. All times are 12-hour IST (logs are UTC). Covers the study pipeline (run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs, R8 and R9.
 ==============================================================================
 
   * Study pipeline: COMPLETE  (run_all finished 3 Dec, 1:35 PM IST)
-  * Steps done: 35/35  (steps.csv)
-  * R8 now: p11_baselines_v2  (6 epochs logged)
-  * Disk: 133 GB  (free on /home)
+  * R8 seed 101: COMPLETE  (4 Dec, 7:54 PM IST (incl. baselines))
+  * R9: COMPLETE  (5 Dec, 5:29 PM IST; stack 5:46 PM)
+  * Disk: 130 GB  (free on /home)
 
-GPU now: Failed to initialize NVML: Unknown Error
+GPU now: NVIDIA A100-SXM4-80GB, 0 %, 0 MiB, 81920 MiB
 
 
 1. TIMELINE
@@ -37,6 +37,22 @@ GPU now: Failed to initialize NVML: Unknown Error
   | 3 Dec, ~1:25 PM | Option 3: 10 unfinished R7 ablations dropped; run_all + R8 orchestrator relaunched | decision |
   | 3 Dec, 1:35 PM | run_all.py complete: comparison, ensembles, final stats, matched stats, report | run |
   | 3 Dec, 1:37 PM | R8 preprocessing screen (raw) started on the GPU | r8 |
+  | 3 Dec, 8:06 PM | R8 final recipe (raw input, robust aug in S5 only, contrastive off): seed 101 main run started; screens / pilot skipped | r8 |
+  | 4 Dec, 8:09 AM | R8 S4 run 1 (lr 1e-4) overfit; rerun from the S3-end snapshot at lr 5e-5, lambda-XAI 0.02 (one rerun, used) | decision |
+  | 4 Dec, 1:52 PM | R8 seed 101 training complete (342.8 min); 6-view TTA, decoding and XAI done by 3:31 PM | r8 |
+  | 4 Dec, ~6:00 PM | User approved R9 (5 changes + must-beat-R8 gate); r9/ fork built and its watchdog launched | decision |
+  | 4 Dec, 7:54 PM | R8 fixed study baselines (p11_baselines_v2, 262.7 min) complete; R8 chain finished | r8 |
+  | 4 Dec, 8:28-8:35 PM | R9 teacher probabilities (R8 on train), R8 held-out decode, smoke train + eval | r9 |
+  | 4 Dec, ~8:35 PM | R9 48-epoch training started (seed 101) | r9 |
+  | 4 Dec, 9:10 PM | Gate gap found: code enforces only score > R8; recall / G0 rules flagged by the watcher (user option B) | decision |
+  | 5 Dec, 11:56 AM | Post-hoc stacking R9 + R8 approved (decision points only, no retraining) and queued | decision |
+  | 5 Dec, 12:18 PM | R9 training done (943.6 min; best.pt = avg of S5 epochs 47-49, 0.7181); GPU lost right after | incident |
+  | 5 Dec, ~12:59 PM | Container restart: GPU back, pip packages wiped; requirements reinstalled, evaluations relaunched 1:03 PM | incident |
+  | 5 Dec, 1:55 PM | S4 snapshot eval failed (640 px pos_embed vs 512 model); eval fixed with approval, rerun 3:27 PM | fix |
+  | 5 Dec, 5:29 PM | R9 pipeline complete: 15 TTA evals, decoding, ensemble, XAI, R9 vs R8 comparison, R9 report | r9 |
+  | 5 Dec, 5:46 PM | Stacking R9 + R8 done; results collected, committed and pushed (f17d1f5) | r9 |
+  | 5 Dec, 9:18 PM | Container restart (nothing running); pip packages wiped again | incident |
+  | 5 Dec, 9:39 PM | Core weights (R9, R8 seed 101, lesion segmenter, 3.7 GB) pushed via Git LFS (96237e1) | run |
 
 
 2. HOW THE STUDY PIPELINE WORKS - RUN_ALL.PY
@@ -81,8 +97,12 @@ path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass"
       (scripts/35) after seeds 2024 and 7.
   [PARTIAL] comparison_parallel.sh (v2/v3): Baselines in parallel, proposed variants alone (~72 GB
       each). v3 died in the 3 Dec restart; 10 R7 ablations dropped by decision.
-  [RUNNING] sync_results_collected.sh: Copies logs, tables and reports into results_collected/ every
-      3 hours.
+  [DONE] sync_results_collected.sh: Copied logs, tables and reports into results_collected/ every 3
+      hours (stopped by the 9:18 PM restart).
+  [DONE] outputs/r9/logs/r9_watchdog.sh: Relaunched run_r9.py after each failure / restart; skips
+      finished steps.
+  [DONE] outputs/r9/logs/r9_post_stack.sh: Waited for the R9 ensemble decode, ran r9_03_stack.py,
+      collected results, committed and pushed.
 
 4. INCIDENTS, FIXES AND DECISIONS
 ---------------------------------
@@ -103,7 +123,14 @@ path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass"
       predict only grade 0 (QWK 0); under CPU investigation.
   [DONE] R8 tests found 5 problems: Ungradable rule, label-noise rule, lesion-loss balance (322 ->
       6.8), selection window lost on resume, dry-run bug - all fixed and re-tested.
-  [PARTIAL] Disk at 92%: 133 GB free of 376 GB; ~23 GB of obsolete .pt files identified for deletion
+  [DONE] R9 GPU loss + 2 restarts (5 Dec): NVML error at 12:18 PM right after training; restarts
+      12:59 PM and 9:18 PM wiped pip packages - reinstall requirements.txt before any GPU job. No
+      results lost.
+  [DONE] R9 S4 snapshot pos_embed mismatch: S4 trains at 640 px on a 512-built model; 04_evaluate.py
+      now builds the model at the size implied by pos_embed (never evaluate s4best at 512).
+  [PARTIAL] R9 gate gap: Per-epoch gate checks only score > R8; recall-drop / G0 >= 0.85 rules were
+      flagged, not enforced (epoch 7: G0 0.845, G4 0.308; user let it run).
+  [PARTIAL] Disk at 92%: 130 GB free of 376 GB; ~23 GB of obsolete .pt files identified for deletion
       (needs the user to run it).
 
 5. COMPARATIVE RESULTS (TEST SET, EYEPACS, 5,266 IMAGES)
@@ -126,10 +153,10 @@ Full detail with CIs, paired tests, confusion matrices, calibration, screening a
 outputs/objectives_fulfillment_report.pdf; per-epoch detail: outputs/epoch_ledger.pdf.
 
 
-6. R8 - CURRENT STATUS
-----------------------
+6. R8 - FINAL STATUS
+--------------------
 Orchestrator: r8/run_r8.py (log outputs/r8/logs/run_r8.log). Running now: p11_baselines_v2 - fixed
-study baselines rerun (comparison_v2), started 4 Dec, 3:32 PM IST.
+study baselines rerun (comparison_v2), started 5 Dec, 3:32 PM IST.
 
 
 ## Finished R8 steps (outputs/r8/steps.csv)
@@ -154,23 +181,72 @@ study baselines rerun (comparison_v2), started 4 Dec, 3:32 PM IST.
   | p11_baselines_v2 | done | 262.7 min | 4 Dec, 7:54 PM IST |
 
 
-## Queue from here (validation-only decisions)
-  [QUEUED] S1 screen raw: 6 of 8 epochs logged; ~2.5 h per screen
-  [QUEUED] S1 screen RMLN-G, RMLN-LC: then p6_choose: best mean of last 3 val epochs, ties to the
-      simpler
-  [QUEUED] S0 seed 202 / S2 ALPP off / S3 lesion 0.1 / S7 lesion off: r8_08_decide.py adopts changes
-      only beyond the seed-noise floor
-  [QUEUED] Pilot, 16 epochs, + report: GO if val balanced >= 0.629, G1 >= 0.25 with G0 >= 0.85,
-      lesion loss falling
-  [QUEUED] Pilot val eval, decoding, XAI: validation + expert-mask sets only; test and externals
-      kept for final models
-  [WAITING] User decision: main run starts only with run_r8.py --confirm-main
-  [WAITING] Main seeds 101, 202, 303: same recipe for all three, ~20 h per seed; P13
-      baselines/ablations gated by --p13
+## What happened to the R8 plan
+  [DROPPED] Screens / pilot / sensitivity: skipped on 3 Dec; the final recipe went straight to the
+      main run
+  [DONE] Main seed 101: trained 3-4 Dec, evaluated, decoded, XAI, fixed baselines; R8_report.pdf
+  [WAITING] Seeds 202 / 303 + P13 ablations: not launched (user decision)
+  [DONE] R9: built on R8 seed 101; see section 7
 
 ## R8 screen (raw) - validation so far
 
-7. WHERE EVERY LOG IS
+7. R9 - STATUS AND RESULTS
+--------------------------
+Orchestrator: r9/run_r9.py, relaunched by outputs/r9/logs/r9_watchdog.sh. One fresh 48-epoch run
+(seed 101) in outputs/r9/run; every epoch had to beat R8 seed 101 at the same epoch on validation.
+Last log line: [05 Dec 05:29 PM IST] R9 pipeline complete
+
+
+## R9 steps (outputs/r9/steps.csv; failed attempts kept)
+  | Step | Attempt | Result | Time | Finished |
+  | t0_teacher | 1 | ok | 23.4 min | 04 Dec 08:28 PM IST |
+  | t0_r8_heldout_decode | 1 | ok | 1.4 min | 04 Dec 08:29 PM IST |
+  | t1_smoke_train | 1 | ok | 3.5 min | 04 Dec 08:33 PM IST |
+  | t2_smoke_eval | 1 | ok | 1.8 min | 04 Dec 08:35 PM IST |
+  | p1_train | 1 | ok | 943.6 min | 05 Dec 12:18 PM IST |
+  | p2_eval_best_val | 1 | rc 1 | 0.0 min | 05 Dec 01:01 PM IST |
+  | p2_eval_best_val | 2 | rc 1 | 0.0 min | 05 Dec 01:01 PM IST |
+  | p2_eval_best_val | 1 | ok | 18.1 min | 05 Dec 01:21 PM IST |
+  | p2_eval_best_test | 1 | ok | 17.0 min | 05 Dec 01:38 PM IST |
+  | p2_eval_best_messidor2 | 1 | ok | 5.8 min | 05 Dec 01:43 PM IST |
+  | p2_eval_best_idrid | 1 | ok | 1.8 min | 05 Dec 01:45 PM IST |
+  | p2_eval_best_fdr26 | 1 | ok | 9.4 min | 05 Dec 01:55 PM IST |
+  | p2_eval_s4best_val | 1 | rc 1 | 0.2 min | 05 Dec 01:55 PM IST |
+  | p2_eval_s4best_val | 2 | rc 1 | 0.1 min | 05 Dec 01:55 PM IST |
+  | p2_eval_s4best_val | 1 | ok | 18.7 min | 05 Dec 03:46 PM IST |
+  | p2_eval_s4best_test | 1 | ok | 17.9 min | 05 Dec 04:03 PM IST |
+  | p2_eval_s4best_messidor2 | 1 | ok | 6.5 min | 05 Dec 04:10 PM IST |
+  | p2_eval_s4best_idrid | 1 | ok | 1.9 min | 05 Dec 04:12 PM IST |
+  | p2_eval_s4best_fdr26 | 1 | ok | 10.7 min | 05 Dec 04:23 PM IST |
+  | p2_eval_s4swa_val | 1 | ok | 18.0 min | 05 Dec 04:41 PM IST |
+  | p2_eval_s4swa_test | 1 | ok | 18.0 min | 05 Dec 04:59 PM IST |
+  | p2_eval_s4swa_messidor2 | 1 | ok | 6.1 min | 05 Dec 05:05 PM IST |
+  | p2_eval_s4swa_idrid | 1 | ok | 2.0 min | 05 Dec 05:07 PM IST |
+  | p2_eval_s4swa_fdr26 | 1 | ok | 10.4 min | 05 Dec 05:17 PM IST |
+  | p3_decode_best | 1 | ok | 1.4 min | 05 Dec 05:18 PM IST |
+  | p3_ensemble | 1 | ok | 0.0 min | 05 Dec 05:18 PM IST |
+  | p3_decode_ensemble | 1 | ok | 1.4 min | 05 Dec 05:20 PM IST |
+  | p4_xai | 1 | ok | 7.5 min | 05 Dec 05:27 PM IST |
+  | p5_compare | 1 | ok | 1.2 min | 05 Dec 05:29 PM IST |
+  | p6_report | 1 | ok | 0.0 min | 05 Dec 05:29 PM IST |
+
+
+## R9 vs R8 seed 101 (same decoder; balanced = 0.6 QWK + 0.4 F1)
+  | Cohort | R9 ensemble | R9 best.pt | R8 seed 101 | R9 ens - R8 [95% CI] |
+  | EyePACS internal test | 0.725 | 0.714 | 0.684 | +0.041 [+0.028, +0.054] |
+  | Messidor-2 | 0.727 | 0.731 | 0.733 | -0.006 [-0.029, +0.017] |
+  | IDRiD (all 516) | 0.708 | 0.708 | 0.694 | +0.013 [-0.008, +0.034] |
+  | IDRiD official test (103) | 0.675 | 0.636 | 0.671 | +0.004 [-0.033, +0.044] |
+  | FDR26 | 0.493 | 0.493 | 0.500 | -0.007 [-0.016, +0.002] |
+
+  - R9 beat R8 at 48/48 gated epochs on validation and is clearly better on the internal test
+    (+0.041 balanced, significant), but tied with R8 on Messidor-2, IDRiD and FDR26.
+  - Stacking R9 + R8 gained only +0.005 on held-out validation and did not hold on test; the R9
+    ensemble decode stays the reference. Detail: objectives report section 10,
+    outputs/r9/report/R9_report.pdf.
+  - Not run: extra R9 seeds, R9 ablations, S4 cyclic LR and the TTA view check from the plan.
+
+8. WHERE EVERY LOG IS
 ---------------------
   | Path | Contents |
   | outputs/study/logs/run_all.log | master log of the study pipeline |
@@ -187,16 +263,20 @@ study baselines rerun (comparison_v2), started 4 Dec, 3:32 PM IST.
   | outputs/r8/logs/run_r8.log (+ .nohup.log) | R8 orchestrator |
   | outputs/r8/logs/p*.log | R8 steps: audit, caches, segmenter, label noise, screens |
   | outputs/r8/steps.csv | R8 finished steps with minutes and finish time |
+  | outputs/r9/logs/run_r9.nohup.log | R9 orchestrator (r9/run_r9.py); r9_watchdog.log, r9_post_stack.log |
+  | outputs/r9/logs/{t*,p*}.log | R9 steps: teacher, smoke, p1_train, p2_eval_<snapshot>_<cohort>, p3-p7 |
+  | outputs/r9/steps.csv; run/history.csv | R9 step status / minutes (IST); per-epoch metrics with gate result |
+  | outputs/r9/{report,final_comparison,stack}/ | R9 report PDF, R9 vs R8 paired tests, stacking results |
   | run_all.nohup*.log (repo root) | console output of each run_all launch |
   | results_collected/ | copies of all of the above, refreshed every 3 h (sync.log) |
 
 
-8. ENVIRONMENT
+9. ENVIRONMENT
 --------------
   | Item | Value |
-  | GPU | Failed to initialize NVML: Unknown Error |
-  | Disk | 133 GB free of 376 GB |
+  | GPU | NVIDIA A100-SXM4-80GB, 0 %, 0 MiB, 81920 MiB |
+  | Disk | 130 GB free of 376 GB |
   | Python | Python 3.10.22 |
   | Branch | study-run-fixes |
-  | Previous reports | outputs/archive_2026-11-30/ |
+  | Previous reports | outputs/archive_2026-11-30/, outputs/archive_2026-12-05/ |
 
