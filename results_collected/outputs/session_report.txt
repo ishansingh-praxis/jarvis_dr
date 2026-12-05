@@ -1,14 +1,14 @@
 ==============================================================================
 Session report - runs, methods, status
-Generated 4 Dec, 7:56 PM IST. All times are 12-hour IST (logs are UTC). Covers the study pipeline (run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs and R8.
+Generated 5 Dec, 12:31 PM IST. All times are 12-hour IST (logs are UTC). Covers the study pipeline (run_all.py, seeds 1337 / 2024 / 7), the jobs queued around it, incidents, logs and R8.
 ==============================================================================
 
   * Study pipeline: COMPLETE  (run_all finished 3 Dec, 1:35 PM IST)
   * Steps done: 35/35  (steps.csv)
   * R8 now: p11_baselines_v2  (6 epochs logged)
-  * Disk: 146 GB  (free on /home)
+  * Disk: 133 GB  (free on /home)
 
-GPU now: NVIDIA A100-SXM4-80GB, 0 %, 0 MiB, 81920 MiB
+GPU now: Failed to initialize NVML: Unknown Error
 
 
 1. TIMELINE
@@ -103,7 +103,7 @@ path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass"
       predict only grade 0 (QWK 0); under CPU investigation.
   [DONE] R8 tests found 5 problems: Ungradable rule, label-noise rule, lesion-loss balance (322 ->
       6.8), selection window lost on resume, dry-run bug - all fixed and re-tested.
-  [PARTIAL] Disk at 92%: 146 GB free of 376 GB; ~23 GB of obsolete .pt files identified for deletion
+  [PARTIAL] Disk at 92%: 133 GB free of 376 GB; ~23 GB of obsolete .pt files identified for deletion
       (needs the user to run it).
 
 5. COMPARATIVE RESULTS (TEST SET, EYEPACS, 5,266 IMAGES)
@@ -194,8 +194,8 @@ study baselines rerun (comparison_v2), started 4 Dec, 3:32 PM IST.
 8. ENVIRONMENT
 --------------
   | Item | Value |
-  | GPU | NVIDIA A100-SXM4-80GB, 0 %, 0 MiB, 81920 MiB |
-  | Disk | 146 GB free of 376 GB |
+  | GPU | Failed to initialize NVML: Unknown Error |
+  | Disk | 133 GB free of 376 GB |
   | Python | Python 3.10.22 |
   | Branch | study-run-fixes |
   | Previous reports | outputs/archive_2026-11-30/ |

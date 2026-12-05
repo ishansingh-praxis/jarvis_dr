@@ -69,5 +69,20 @@
       "lora": 2e-05,
       "backbone": 2e-05
     }
+  },
+  "s5_crt": {
+    "epochs": 3,
+    "trainable_params": 14867658,
+    "total_params": 319994058,
+    "trainable_pct": 4.646,
+    "unfrozen_blocks": 0,
+    "total_blocks": 24,
+    "lora_trainable": false,
+    "lr": {
+      "head": 3e-05,
+      "ladder": 0.00030000000000000003,
+      "lora": 0.0,
+      "backbone": 0.0
+    }
   }
 }

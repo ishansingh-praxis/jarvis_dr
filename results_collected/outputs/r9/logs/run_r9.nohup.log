@@ -33,3 +33,5 @@
 [04 Dec 08:35 PM IST] t2_smoke_eval: ok (1.8 min)
 [04 Dec 08:35 PM IST] smoke test passed - the fresh R9 run starts now
 [04 Dec 08:35 PM IST] p1_train: start (attempt 1) - R9 fresh 48-epoch run (must beat R8 every epoch)
+[05 Dec 12:18 PM IST] p1_train: ok (943.6 min)
+[05 Dec 12:18 PM IST] p2_eval_best_val: start (attempt 1) - 6-view TTA best: val

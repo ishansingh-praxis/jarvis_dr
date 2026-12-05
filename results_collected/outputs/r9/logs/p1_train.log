@@ -2110,3 +2110,307 @@
   s4e12 step 50/500 loss=1.3315 (ord 0.249 hier 0.377 bnd 0.423 con 8.917 les 1.434 pa 1.972 xai 2.011@0.020) 6.46 img/s
            [checkpoint] stage 4 epoch 12 step 75/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
   s4e12 step 75/500 loss=1.3391 (ord 0.251 hier 0.374 bnd 0.429 con 8.911 les 1.444 pa 1.969 xai 2.001@0.020) 6.66 img/s
+           [checkpoint] stage 4 epoch 12 step 100/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 100/500 loss=1.3408 (ord 0.254 hier 0.367 bnd 0.434 con 8.920 les 1.450 pa 1.969 xai 1.985@0.020) 6.77 img/s
+           [checkpoint] stage 4 epoch 12 step 125/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 125/500 loss=1.3285 (ord 0.252 hier 0.362 bnd 0.431 con 8.908 les 1.428 pa 1.967 xai 2.014@0.020) 6.83 img/s
+           [checkpoint] stage 4 epoch 12 step 150/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 150/500 loss=1.3286 (ord 0.253 hier 0.358 bnd 0.436 con 8.908 les 1.434 pa 1.968 xai 2.015@0.020) 6.88 img/s
+           [checkpoint] stage 4 epoch 12 step 175/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 175/500 loss=1.3330 (ord 0.254 hier 0.360 bnd 0.434 con 8.907 les 1.441 pa 1.968 xai 2.003@0.020) 6.92 img/s
+           [checkpoint] stage 4 epoch 12 step 200/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 200/500 loss=1.3274 (ord 0.252 hier 0.357 bnd 0.430 con 8.902 les 1.443 pa 1.967 xai 2.012@0.020) 6.95 img/s
+           [checkpoint] stage 4 epoch 12 step 225/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 225/500 loss=1.3360 (ord 0.253 hier 0.364 bnd 0.432 con 8.901 les 1.449 pa 1.967 xai 2.011@0.020) 6.97 img/s
+           [checkpoint] stage 4 epoch 12 step 250/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 250/500 loss=1.3342 (ord 0.253 hier 0.362 bnd 0.431 con 8.900 les 1.454 pa 1.967 xai 2.007@0.020) 6.98 img/s
+           [checkpoint] stage 4 epoch 12 step 275/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 275/500 loss=1.3377 (ord 0.253 hier 0.363 bnd 0.434 con 8.900 les 1.458 pa 1.966 xai 2.000@0.020) 7.00 img/s
+           [checkpoint] stage 4 epoch 12 step 300/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 300/500 loss=1.3332 (ord 0.252 hier 0.359 bnd 0.431 con 8.897 les 1.461 pa 1.968 xai 1.996@0.020) 7.01 img/s
+           [checkpoint] stage 4 epoch 12 step 325/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 325/500 loss=1.3276 (ord 0.251 hier 0.355 bnd 0.429 con 8.888 les 1.460 pa 1.969 xai 1.998@0.020) 7.02 img/s
+           [checkpoint] stage 4 epoch 12 step 350/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 350/500 loss=1.3330 (ord 0.252 hier 0.357 bnd 0.431 con 8.896 les 1.464 pa 1.970 xai 2.001@0.020) 7.02 img/s
+           [checkpoint] stage 4 epoch 12 step 375/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 375/500 loss=1.3355 (ord 0.253 hier 0.357 bnd 0.435 con 8.903 les 1.463 pa 1.970 xai 2.000@0.020) 7.03 img/s
+           [checkpoint] stage 4 epoch 12 step 400/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 400/500 loss=1.3393 (ord 0.254 hier 0.360 bnd 0.436 con 8.901 les 1.469 pa 1.972 xai 1.991@0.020) 7.04 img/s
+           [checkpoint] stage 4 epoch 12 step 425/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 425/500 loss=1.3372 (ord 0.253 hier 0.359 bnd 0.435 con 8.898 les 1.471 pa 1.971 xai 1.989@0.020) 7.04 img/s
+           [checkpoint] stage 4 epoch 12 step 450/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 450/500 loss=1.3365 (ord 0.253 hier 0.358 bnd 0.435 con 8.898 les 1.470 pa 1.972 xai 1.987@0.020) 7.05 img/s
+           [checkpoint] stage 4 epoch 12 step 475/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e12 step 475/500 loss=1.3414 (ord 0.254 hier 0.362 bnd 0.437 con 8.903 les 1.471 pa 1.972 xai 1.989@0.020) 7.05 img/s
+           [checkpoint] stage 4 epoch 12 step 500/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  [sampling] realised class mix this epoch [0.512, 0.145, 0.236, 0.065, 0.042] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+  [ema] using EMA weights for this epoch's selection (1.1952 >= 1.1948 raw)
+           [gate] R8 s4_full e12 = 0.6628 | R9 attempt 1 = 0.7134 -> BEATS R8
+[s4_full e12] loss=1.3429 | QWK 0.8047 F1 0.5765 minRec 0.4437 | score 0.7134 | acc 0.8170 refAUC 0.9394 (1483.5s)
+           screening: cleared  95.5% at NPV 0.9851 (target 0.985, MET) | thr 0.483 missed 75 | STDR AUC 0.9615
+           per-grade recall [0.939, 0.268, 0.563, 0.5, 0.538] | miner p90 H 1.46 boundary 0.15
+           [r8] 3-epoch mean score 0.7122
+           weight average updated (10 epochs)
+           [checkpoint] stage 4 epoch 12 saved -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 0/500 loss=1.4505 (ord 0.323 hier 0.393 bnd 0.662 con 9.341 les 1.140 pa 1.974 xai 2.687@0.020) 1.20 img/s
+           [checkpoint] stage 4 epoch 13 step 25/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 25/500 loss=1.3234 (ord 0.249 hier 0.328 bnd 0.462 con 8.858 les 1.509 pa 1.977 xai 2.034@0.020) 5.97 img/s
+           [checkpoint] stage 4 epoch 13 step 50/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 50/500 loss=1.3317 (ord 0.251 hier 0.338 bnd 0.450 con 8.850 les 1.511 pa 1.977 xai 2.012@0.020) 6.49 img/s
+           [checkpoint] stage 4 epoch 13 step 75/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 75/500 loss=1.3851 (ord 0.260 hier 0.386 bnd 0.471 con 8.874 les 1.511 pa 1.976 xai 2.003@0.020) 6.68 img/s
+           [checkpoint] stage 4 epoch 13 step 100/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 100/500 loss=1.4013 (ord 0.266 hier 0.401 bnd 0.481 con 8.910 les 1.488 pa 1.973 xai 2.010@0.020) 6.79 img/s
+           [checkpoint] stage 4 epoch 13 step 125/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 125/500 loss=1.3988 (ord 0.267 hier 0.394 bnd 0.483 con 8.930 les 1.481 pa 1.976 xai 2.039@0.020) 6.85 img/s
+           [checkpoint] stage 4 epoch 13 step 150/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 150/500 loss=1.3970 (ord 0.265 hier 0.403 bnd 0.479 con 8.936 les 1.472 pa 1.979 xai 2.054@0.020) 6.90 img/s
+           [checkpoint] stage 4 epoch 13 step 175/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 175/500 loss=1.3913 (ord 0.263 hier 0.402 bnd 0.474 con 8.933 les 1.468 pa 1.979 xai 2.051@0.020) 6.93 img/s
+           [checkpoint] stage 4 epoch 13 step 200/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 200/500 loss=1.3990 (ord 0.264 hier 0.404 bnd 0.478 con 8.939 les 1.482 pa 1.979 xai 2.034@0.020) 6.95 img/s
+           [checkpoint] stage 4 epoch 13 step 225/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 225/500 loss=1.3888 (ord 0.263 hier 0.397 bnd 0.472 con 8.939 les 1.483 pa 1.978 xai 2.032@0.020) 6.97 img/s
+           [checkpoint] stage 4 epoch 13 step 250/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 250/500 loss=1.3833 (ord 0.261 hier 0.398 bnd 0.468 con 8.932 les 1.476 pa 1.978 xai 2.035@0.020) 6.99 img/s
+           [checkpoint] stage 4 epoch 13 step 275/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 275/500 loss=1.3753 (ord 0.259 hier 0.391 bnd 0.463 con 8.924 les 1.475 pa 1.978 xai 2.029@0.020) 7.00 img/s
+           [checkpoint] stage 4 epoch 13 step 300/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 300/500 loss=1.3734 (ord 0.258 hier 0.390 bnd 0.461 con 8.922 les 1.479 pa 1.979 xai 2.018@0.020) 7.01 img/s
+           [checkpoint] stage 4 epoch 13 step 325/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 325/500 loss=1.3714 (ord 0.258 hier 0.387 bnd 0.458 con 8.916 les 1.488 pa 1.978 xai 2.010@0.020) 7.02 img/s
+           [checkpoint] stage 4 epoch 13 step 350/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 350/500 loss=1.3674 (ord 0.257 hier 0.383 bnd 0.456 con 8.914 les 1.486 pa 1.978 xai 2.014@0.020) 7.03 img/s
+           [checkpoint] stage 4 epoch 13 step 375/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 375/500 loss=1.3636 (ord 0.257 hier 0.381 bnd 0.454 con 8.917 les 1.477 pa 1.977 xai 2.025@0.020) 7.03 img/s
+           [checkpoint] stage 4 epoch 13 step 400/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 400/500 loss=1.3609 (ord 0.256 hier 0.380 bnd 0.451 con 8.914 les 1.480 pa 1.977 xai 2.024@0.020) 7.04 img/s
+           [checkpoint] stage 4 epoch 13 step 425/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 425/500 loss=1.3544 (ord 0.254 hier 0.376 bnd 0.447 con 8.908 les 1.478 pa 1.977 xai 2.028@0.020) 7.04 img/s
+           [checkpoint] stage 4 epoch 13 step 450/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 450/500 loss=1.3510 (ord 0.253 hier 0.376 bnd 0.445 con 8.903 les 1.475 pa 1.977 xai 2.029@0.020) 7.05 img/s
+           [checkpoint] stage 4 epoch 13 step 475/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e13 step 475/500 loss=1.3454 (ord 0.252 hier 0.374 bnd 0.442 con 8.896 les 1.472 pa 1.977 xai 2.033@0.020) 7.06 img/s
+           [checkpoint] stage 4 epoch 13 step 500/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  [sampling] realised class mix this epoch [0.532, 0.137, 0.224, 0.061, 0.047] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+           [gate] R8 s4_full e13 = 0.6673 | R9 attempt 1 = 0.7076 -> BEATS R8
+[s4_full e13] loss=1.3464 | QWK 0.8004 F1 0.5686 minRec 0.4280 | score 0.7076 | acc 0.8194 refAUC 0.9384 (1483.0s)
+           screening: cleared  95.4% at NPV 0.9853 (target 0.985, MET) | thr 0.467 missed 74 | STDR AUC 0.9604
+           per-grade recall [0.946, 0.257, 0.558, 0.469, 0.51] | miner p90 H 1.47 boundary 0.15
+           [r8] 3-epoch mean score 0.7119
+           weight average updated (11 epochs)
+           [checkpoint] stage 4 epoch 13 saved -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 0/500 loss=1.3990 (ord 0.269 hier 0.339 bnd 0.467 con 9.097 les 1.486 pa 1.931 xai 2.676@0.020) 1.07 img/s
+           [checkpoint] stage 4 epoch 14 step 25/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 25/500 loss=1.3696 (ord 0.264 hier 0.385 bnd 0.452 con 8.958 les 1.472 pa 1.969 xai 2.024@0.020) 5.90 img/s
+           [checkpoint] stage 4 epoch 14 step 50/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 50/500 loss=1.3727 (ord 0.259 hier 0.388 bnd 0.445 con 8.908 les 1.494 pa 1.976 xai 1.997@0.020) 6.52 img/s
+           [checkpoint] stage 4 epoch 14 step 75/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 75/500 loss=1.3584 (ord 0.254 hier 0.382 bnd 0.440 con 8.904 les 1.479 pa 1.980 xai 1.986@0.020) 6.75 img/s
+           [checkpoint] stage 4 epoch 14 step 100/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 100/500 loss=1.4030 (ord 0.262 hier 0.418 bnd 0.455 con 8.923 les 1.495 pa 1.984 xai 1.976@0.020) 6.89 img/s
+           [checkpoint] stage 4 epoch 14 step 125/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 125/500 loss=1.3860 (ord 0.258 hier 0.404 bnd 0.450 con 8.921 les 1.495 pa 1.980 xai 1.986@0.020) 6.93 img/s
+           [checkpoint] stage 4 epoch 14 step 150/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 150/500 loss=1.3848 (ord 0.259 hier 0.406 bnd 0.449 con 8.916 les 1.485 pa 1.977 xai 1.991@0.020) 6.97 img/s
+           [checkpoint] stage 4 epoch 14 step 175/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 175/500 loss=1.3868 (ord 0.260 hier 0.405 bnd 0.450 con 8.922 les 1.479 pa 1.975 xai 1.993@0.020) 6.99 img/s
+           [checkpoint] stage 4 epoch 14 step 200/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 200/500 loss=1.3745 (ord 0.257 hier 0.395 bnd 0.442 con 8.908 les 1.482 pa 1.975 xai 1.988@0.020) 7.01 img/s
+           [checkpoint] stage 4 epoch 14 step 225/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 225/500 loss=1.3631 (ord 0.255 hier 0.387 bnd 0.438 con 8.904 les 1.472 pa 1.974 xai 2.005@0.020) 7.02 img/s
+           [checkpoint] stage 4 epoch 14 step 250/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 250/500 loss=1.3563 (ord 0.255 hier 0.382 bnd 0.438 con 8.905 les 1.461 pa 1.973 xai 2.021@0.020) 7.03 img/s
+           [checkpoint] stage 4 epoch 14 step 275/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 275/500 loss=1.3670 (ord 0.257 hier 0.391 bnd 0.444 con 8.905 les 1.462 pa 1.973 xai 2.025@0.020) 7.04 img/s
+           [checkpoint] stage 4 epoch 14 step 300/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 300/500 loss=1.3718 (ord 0.258 hier 0.395 bnd 0.445 con 8.905 les 1.462 pa 1.974 xai 2.026@0.020) 7.05 img/s
+           [checkpoint] stage 4 epoch 14 step 325/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 325/500 loss=1.3638 (ord 0.256 hier 0.389 bnd 0.440 con 8.901 les 1.461 pa 1.974 xai 2.022@0.020) 7.06 img/s
+           [checkpoint] stage 4 epoch 14 step 350/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 350/500 loss=1.3625 (ord 0.256 hier 0.385 bnd 0.439 con 8.900 les 1.468 pa 1.974 xai 2.028@0.020) 7.07 img/s
+           [checkpoint] stage 4 epoch 14 step 375/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 375/500 loss=1.3574 (ord 0.255 hier 0.383 bnd 0.436 con 8.895 les 1.465 pa 1.974 xai 2.023@0.020) 7.07 img/s
+           [checkpoint] stage 4 epoch 14 step 400/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 400/500 loss=1.3542 (ord 0.254 hier 0.381 bnd 0.435 con 8.893 les 1.466 pa 1.975 xai 2.019@0.020) 7.07 img/s
+           [checkpoint] stage 4 epoch 14 step 425/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 425/500 loss=1.3544 (ord 0.254 hier 0.381 bnd 0.435 con 8.892 les 1.467 pa 1.976 xai 2.019@0.020) 7.08 img/s
+           [checkpoint] stage 4 epoch 14 step 450/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 450/500 loss=1.3548 (ord 0.254 hier 0.382 bnd 0.437 con 8.892 les 1.462 pa 1.975 xai 2.023@0.020) 7.08 img/s
+           [checkpoint] stage 4 epoch 14 step 475/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s4e14 step 475/500 loss=1.3528 (ord 0.254 hier 0.380 bnd 0.437 con 8.892 les 1.461 pa 1.976 xai 2.021@0.020) 7.08 img/s
+           [checkpoint] stage 4 epoch 14 step 500/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  [sampling] realised class mix this epoch [0.525, 0.142, 0.23, 0.062, 0.042] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+           [gate] R8 s4_full e14 = 0.6691 | R9 attempt 1 = 0.7108 -> BEATS R8
+[s4_full e14] loss=1.3535 | QWK 0.8018 F1 0.5743 minRec 0.4341 | score 0.7108 | acc 0.8187 refAUC 0.9387 (1478.0s)
+           screening: cleared  95.5% at NPV 0.9851 (target 0.985, MET) | thr 0.482 missed 75 | STDR AUC 0.9607
+           per-grade recall [0.943, 0.26, 0.558, 0.484, 0.538] | miner p90 H 1.46 boundary 0.15
+           [r8] 3-epoch mean score 0.7106
+           weight average updated (12 epochs)
+           [checkpoint] stage 4 epoch 14 saved -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+[s4_full weight average of 12 epochs] QWK 0.8043 F1 0.5809 | score 0.7149 | per-grade recall [0.94, 0.271, 0.568, 0.5, 0.529] -> swa_s4_full.pt
+           the weight average is also the best of s4_full
+[stage 5] s5_crt: loaded best checkpoint (epoch 31); class-balanced sampling power -0.5
+[r9] s5_crt: global view 640 -> 512px (the resolution the loaded checkpoint was trained at)
+  drop-path active on 0/23 scheduled blocks (trained blocks only)
+
+======================================================================
+[stage 5/5] s5_crt | 3 epochs
+  A2 ALPP frozen (avoids a full-depth backward)
+  unfrozen blocks 0/24, LoRA off
+  LRs: head 3.0e-05 | ladder 3.0e-04 | lora 0.0e+00 | backbone 0.0e+00 | layer decay 0.65
+  trainable 14,867,658 / 319,994,058 (4.646%)
+======================================================================
+  [r9] distillation weight 0.0 | weight averaging off | global 512px | sampling power -0.5
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[stage 5] resetting patience counter (was 12 epochs stale from the previous stage) - this stage gets its own 14-epoch budget
+  s5e1 step 0/500 loss=1.2854 (ord 0.212 hier 0.222 bnd 0.273 con 8.439 les 2.261 pa 1.923 xai 0.000@0.000) 1.33 img/s
+           [checkpoint] stage 5 epoch 1 step 25/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 25/500 loss=1.3209 (ord 0.259 hier 0.429 bnd 0.431 con 8.854 les 1.635 pa 1.982 xai 0.000@0.000) 12.94 img/s
+           [checkpoint] stage 5 epoch 1 step 50/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 50/500 loss=1.3630 (ord 0.279 hier 0.449 bnd 0.477 con 8.909 les 1.611 pa 1.985 xai 0.000@0.000) 15.80 img/s
+           [checkpoint] stage 5 epoch 1 step 75/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 75/500 loss=1.3357 (ord 0.275 hier 0.435 bnd 0.466 con 8.921 les 1.575 pa 1.984 xai 0.000@0.000) 17.10 img/s
+           [checkpoint] stage 5 epoch 1 step 100/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 100/500 loss=1.3463 (ord 0.274 hier 0.437 bnd 0.470 con 8.904 les 1.613 pa 1.987 xai 0.000@0.000) 17.89 img/s
+           [checkpoint] stage 5 epoch 1 step 125/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 125/500 loss=1.3321 (ord 0.274 hier 0.423 bnd 0.470 con 8.917 les 1.591 pa 1.986 xai 0.000@0.000) 18.40 img/s
+           [checkpoint] stage 5 epoch 1 step 150/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 150/500 loss=1.3413 (ord 0.276 hier 0.421 bnd 0.471 con 8.923 les 1.618 pa 1.988 xai 0.000@0.000) 18.75 img/s
+           [checkpoint] stage 5 epoch 1 step 175/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 175/500 loss=1.3242 (ord 0.271 hier 0.403 bnd 0.458 con 8.913 les 1.628 pa 1.986 xai 0.000@0.000) 18.99 img/s
+           [checkpoint] stage 5 epoch 1 step 200/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 200/500 loss=1.3188 (ord 0.271 hier 0.397 bnd 0.455 con 8.913 les 1.622 pa 1.984 xai 0.000@0.000) 19.19 img/s
+           [checkpoint] stage 5 epoch 1 step 225/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 225/500 loss=1.3192 (ord 0.272 hier 0.395 bnd 0.458 con 8.917 les 1.619 pa 1.982 xai 0.000@0.000) 19.35 img/s
+           [checkpoint] stage 5 epoch 1 step 250/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 250/500 loss=1.3181 (ord 0.273 hier 0.396 bnd 0.461 con 8.918 les 1.610 pa 1.982 xai 0.000@0.000) 19.48 img/s
+           [checkpoint] stage 5 epoch 1 step 275/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 275/500 loss=1.3147 (ord 0.273 hier 0.390 bnd 0.461 con 8.922 les 1.610 pa 1.978 xai 0.000@0.000) 19.58 img/s
+           [checkpoint] stage 5 epoch 1 step 300/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 300/500 loss=1.3083 (ord 0.272 hier 0.384 bnd 0.459 con 8.913 les 1.607 pa 1.977 xai 0.000@0.000) 19.67 img/s
+           [checkpoint] stage 5 epoch 1 step 325/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 325/500 loss=1.3037 (ord 0.271 hier 0.380 bnd 0.457 con 8.907 les 1.610 pa 1.975 xai 0.000@0.000) 19.75 img/s
+           [checkpoint] stage 5 epoch 1 step 350/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 350/500 loss=1.3015 (ord 0.271 hier 0.381 bnd 0.456 con 8.905 les 1.602 pa 1.973 xai 0.000@0.000) 19.81 img/s
+           [checkpoint] stage 5 epoch 1 step 375/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 375/500 loss=1.2988 (ord 0.271 hier 0.379 bnd 0.455 con 8.903 les 1.601 pa 1.972 xai 0.000@0.000) 19.88 img/s
+           [checkpoint] stage 5 epoch 1 step 400/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 400/500 loss=1.2985 (ord 0.270 hier 0.376 bnd 0.455 con 8.900 les 1.608 pa 1.971 xai 0.000@0.000) 19.93 img/s
+           [checkpoint] stage 5 epoch 1 step 425/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 425/500 loss=1.2971 (ord 0.270 hier 0.375 bnd 0.455 con 8.897 les 1.605 pa 1.970 xai 0.000@0.000) 19.99 img/s
+           [checkpoint] stage 5 epoch 1 step 450/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 450/500 loss=1.2934 (ord 0.269 hier 0.373 bnd 0.453 con 8.891 les 1.607 pa 1.972 xai 0.000@0.000) 20.04 img/s
+           [checkpoint] stage 5 epoch 1 step 475/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e1 step 475/500 loss=1.2962 (ord 0.271 hier 0.374 bnd 0.455 con 8.896 les 1.607 pa 1.974 xai 0.000@0.000) 20.08 img/s
+           [checkpoint] stage 5 epoch 1 step 500/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  [sampling] realised class mix this epoch [0.414, 0.169, 0.25, 0.097, 0.07] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+  [ema] using EMA weights for this epoch's selection (1.1993 >= 1.1992 raw)
+           [gate] R8 s5_crt e1 = 0.6119 | R9 attempt 1 = 0.7211 -> BEATS R8
+[s5_crt e1] loss=1.2966 | QWK 0.8100 F1 0.5876 minRec 0.4571 | score 0.7211 | acc 0.8137 refAUC 0.9362 (712.9s)
+           screening: cleared  95.7% at NPV 0.9855 (target 0.985, MET) | thr 0.540 missed 73 | STDR AUC 0.9672
+           per-grade recall [0.933, 0.26, 0.557, 0.555, 0.587] | miner p90 H 1.45 boundary 0.15
+           [r8] window filling (1/3)
+           [checkpoint] stage 5 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 0/500 loss=1.1490 (ord 0.233 hier 0.217 bnd 0.336 con 8.784 les 1.756 pa 1.975 xai 0.000@0.000) 1.47 img/s
+           [checkpoint] stage 5 epoch 2 step 25/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 25/500 loss=1.2775 (ord 0.272 hier 0.332 bnd 0.455 con 8.896 les 1.637 pa 1.975 xai 0.000@0.000) 13.56 img/s
+           [checkpoint] stage 5 epoch 2 step 50/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 50/500 loss=1.2850 (ord 0.273 hier 0.336 bnd 0.457 con 8.854 les 1.654 pa 1.975 xai 0.000@0.000) 16.33 img/s
+           [checkpoint] stage 5 epoch 2 step 75/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 75/500 loss=1.2645 (ord 0.270 hier 0.329 bnd 0.449 con 8.876 les 1.610 pa 1.974 xai 0.000@0.000) 17.56 img/s
+           [checkpoint] stage 5 epoch 2 step 100/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 100/500 loss=1.2743 (ord 0.274 hier 0.333 bnd 0.460 con 8.890 les 1.608 pa 1.975 xai 0.000@0.000) 18.23 img/s
+           [checkpoint] stage 5 epoch 2 step 125/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 125/500 loss=1.2936 (ord 0.280 hier 0.348 bnd 0.474 con 8.892 les 1.602 pa 1.979 xai 0.000@0.000) 18.62 img/s
+           [checkpoint] stage 5 epoch 2 step 150/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 150/500 loss=1.2944 (ord 0.279 hier 0.347 bnd 0.474 con 8.899 les 1.611 pa 1.978 xai 0.000@0.000) 18.95 img/s
+           [checkpoint] stage 5 epoch 2 step 175/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 175/500 loss=1.2904 (ord 0.276 hier 0.343 bnd 0.467 con 8.891 les 1.623 pa 1.982 xai 0.000@0.000) 19.18 img/s
+           [checkpoint] stage 5 epoch 2 step 200/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 200/500 loss=1.2907 (ord 0.276 hier 0.347 bnd 0.465 con 8.896 les 1.619 pa 1.981 xai 0.000@0.000) 19.37 img/s
+           [checkpoint] stage 5 epoch 2 step 225/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 225/500 loss=1.2826 (ord 0.275 hier 0.343 bnd 0.461 con 8.899 les 1.609 pa 1.981 xai 0.000@0.000) 19.52 img/s
+           [checkpoint] stage 5 epoch 2 step 250/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 250/500 loss=1.2883 (ord 0.275 hier 0.349 bnd 0.461 con 8.899 les 1.619 pa 1.980 xai 0.000@0.000) 19.62 img/s
+           [checkpoint] stage 5 epoch 2 step 275/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 275/500 loss=1.2852 (ord 0.274 hier 0.346 bnd 0.458 con 8.894 les 1.625 pa 1.978 xai 0.000@0.000) 19.72 img/s
+           [checkpoint] stage 5 epoch 2 step 300/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 300/500 loss=1.2840 (ord 0.274 hier 0.344 bnd 0.457 con 8.898 les 1.625 pa 1.977 xai 0.000@0.000) 19.80 img/s
+           [checkpoint] stage 5 epoch 2 step 325/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 325/500 loss=1.2756 (ord 0.272 hier 0.339 bnd 0.453 con 8.896 les 1.618 pa 1.977 xai 0.000@0.000) 19.86 img/s
+           [checkpoint] stage 5 epoch 2 step 350/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 350/500 loss=1.2748 (ord 0.273 hier 0.340 bnd 0.456 con 8.901 les 1.610 pa 1.977 xai 0.000@0.000) 19.92 img/s
+           [checkpoint] stage 5 epoch 2 step 375/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 375/500 loss=1.2743 (ord 0.273 hier 0.341 bnd 0.456 con 8.904 les 1.603 pa 1.978 xai 0.000@0.000) 19.97 img/s
+           [checkpoint] stage 5 epoch 2 step 400/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 400/500 loss=1.2723 (ord 0.272 hier 0.339 bnd 0.455 con 8.898 les 1.607 pa 1.979 xai 0.000@0.000) 20.01 img/s
+           [checkpoint] stage 5 epoch 2 step 425/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 425/500 loss=1.2695 (ord 0.271 hier 0.338 bnd 0.453 con 8.899 les 1.606 pa 1.979 xai 0.000@0.000) 20.06 img/s
+           [checkpoint] stage 5 epoch 2 step 450/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 450/500 loss=1.2698 (ord 0.272 hier 0.338 bnd 0.454 con 8.901 les 1.604 pa 1.980 xai 0.000@0.000) 20.11 img/s
+           [checkpoint] stage 5 epoch 2 step 475/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e2 step 475/500 loss=1.2701 (ord 0.272 hier 0.338 bnd 0.454 con 8.898 les 1.606 pa 1.980 xai 0.000@0.000) 20.15 img/s
+           [checkpoint] stage 5 epoch 2 step 500/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  [sampling] realised class mix this epoch [0.396, 0.172, 0.25, 0.107, 0.076] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+           [gate] R8 s5_crt e2 = 0.6049 | R9 attempt 1 = 0.7141 -> BEATS R8
+[s5_crt e2] loss=1.2680 | QWK 0.8079 F1 0.5733 minRec 0.4339 | score 0.7141 | acc 0.8128 refAUC 0.9347 (709.9s)
+           screening: cleared  95.7% at NPV 0.9851 (target 0.985, MET) | thr 0.562 missed 75 | STDR AUC 0.9669
+           per-grade recall [0.94, 0.23, 0.532, 0.539, 0.596] | miner p90 H 1.44 boundary 0.15
+           [r8] window filling (2/3)
+           [checkpoint] stage 5 epoch 2 saved -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 0/500 loss=1.0898 (ord 0.236 hier 0.213 bnd 0.348 con 8.689 les 1.561 pa 2.002 xai 0.000@0.000) 1.35 img/s
+           [checkpoint] stage 5 epoch 3 step 25/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 25/500 loss=1.1932 (ord 0.266 hier 0.300 bnd 0.425 con 8.902 les 1.472 pa 1.972 xai 0.000@0.000) 13.15 img/s
+           [checkpoint] stage 5 epoch 3 step 50/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 50/500 loss=1.2008 (ord 0.266 hier 0.308 bnd 0.429 con 8.848 les 1.474 pa 1.993 xai 0.000@0.000) 16.01 img/s
+           [checkpoint] stage 5 epoch 3 step 75/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 75/500 loss=1.2235 (ord 0.266 hier 0.328 bnd 0.432 con 8.835 les 1.505 pa 1.993 xai 0.000@0.000) 17.28 img/s
+           [checkpoint] stage 5 epoch 3 step 100/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 100/500 loss=1.2360 (ord 0.266 hier 0.331 bnd 0.436 con 8.848 les 1.536 pa 1.991 xai 0.000@0.000) 18.02 img/s
+           [checkpoint] stage 5 epoch 3 step 125/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 125/500 loss=1.2472 (ord 0.267 hier 0.339 bnd 0.438 con 8.859 les 1.553 pa 1.993 xai 0.000@0.000) 18.50 img/s
+           [checkpoint] stage 5 epoch 3 step 150/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 150/500 loss=1.2354 (ord 0.263 hier 0.335 bnd 0.433 con 8.852 les 1.547 pa 1.991 xai 0.000@0.000) 18.84 img/s
+           [checkpoint] stage 5 epoch 3 step 175/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 175/500 loss=1.2501 (ord 0.268 hier 0.343 bnd 0.443 con 8.867 les 1.551 pa 1.992 xai 0.000@0.000) 19.09 img/s
+           [checkpoint] stage 5 epoch 3 step 200/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 200/500 loss=1.2474 (ord 0.267 hier 0.343 bnd 0.439 con 8.857 les 1.551 pa 1.994 xai 0.000@0.000) 19.30 img/s
+           [checkpoint] stage 5 epoch 3 step 225/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 225/500 loss=1.2482 (ord 0.267 hier 0.344 bnd 0.439 con 8.855 les 1.553 pa 1.993 xai 0.000@0.000) 19.44 img/s
+           [checkpoint] stage 5 epoch 3 step 250/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 250/500 loss=1.2457 (ord 0.265 hier 0.344 bnd 0.435 con 8.845 les 1.557 pa 1.993 xai 0.000@0.000) 19.57 img/s
+           [checkpoint] stage 5 epoch 3 step 275/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 275/500 loss=1.2473 (ord 0.267 hier 0.344 bnd 0.441 con 8.858 les 1.549 pa 1.992 xai 0.000@0.000) 19.68 img/s
+           [checkpoint] stage 5 epoch 3 step 300/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 300/500 loss=1.2478 (ord 0.268 hier 0.345 bnd 0.440 con 8.858 les 1.546 pa 1.992 xai 0.000@0.000) 19.76 img/s
+           [checkpoint] stage 5 epoch 3 step 325/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 325/500 loss=1.2540 (ord 0.269 hier 0.352 bnd 0.445 con 8.870 les 1.544 pa 1.993 xai 0.000@0.000) 19.84 img/s
+           [checkpoint] stage 5 epoch 3 step 350/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 350/500 loss=1.2562 (ord 0.269 hier 0.352 bnd 0.446 con 8.876 les 1.546 pa 1.994 xai 0.000@0.000) 19.91 img/s
+           [checkpoint] stage 5 epoch 3 step 375/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 375/500 loss=1.2553 (ord 0.269 hier 0.352 bnd 0.446 con 8.878 les 1.546 pa 1.995 xai 0.000@0.000) 19.96 img/s
+           [checkpoint] stage 5 epoch 3 step 400/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 400/500 loss=1.2529 (ord 0.269 hier 0.350 bnd 0.445 con 8.883 les 1.544 pa 1.995 xai 0.000@0.000) 20.02 img/s
+           [checkpoint] stage 5 epoch 3 step 425/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 425/500 loss=1.2549 (ord 0.269 hier 0.351 bnd 0.447 con 8.889 les 1.547 pa 1.996 xai 0.000@0.000) 20.07 img/s
+           [checkpoint] stage 5 epoch 3 step 450/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 450/500 loss=1.2584 (ord 0.270 hier 0.354 bnd 0.448 con 8.893 les 1.548 pa 1.997 xai 0.000@0.000) 20.11 img/s
+           [checkpoint] stage 5 epoch 3 step 475/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  s5e3 step 475/500 loss=1.2572 (ord 0.269 hier 0.351 bnd 0.446 con 8.886 les 1.557 pa 1.997 xai 0.000@0.000) 20.15 img/s
+           [checkpoint] stage 5 epoch 3 step 500/500 saved (mid-epoch, resumable at this exact step) -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+  [sampling] realised class mix this epoch [0.406, 0.178, 0.248, 0.1, 0.067] vs train split [0.734, 0.069, 0.151, 0.025, 0.02]
+           [gate] R8 s5_crt e3 = 0.6018 | R9 attempt 1 = 0.7192 -> BEATS R8
+[s5_crt e3] loss=1.2597 | QWK 0.8103 F1 0.5824 minRec 0.4594 | score 0.7192 | acc 0.8151 refAUC 0.9328 (711.3s)
+           screening: cleared  95.7% at NPV 0.9851 (target 0.985, MET) | thr 0.568 missed 75 | STDR AUC 0.9673
+           per-grade recall [0.938, 0.257, 0.543, 0.578, 0.577] | miner p90 H 1.43 boundary 0.15
+           [r8] 3-epoch mean score 0.7181
+           saved new best: average of epochs [47, 48, 49] (mean score 0.7181)
+           [checkpoint] stage 5 epoch 3 saved -> /home/retfound-laft-xai-dr/outputs/r9/run/checkpoint.pt
+
+[A9] lambda_XAI reached a peak of 0.0200 during this run - the attribution-consistency loss WAS applied.
+
+[A10] fitting calibrator on the validation split
+[A10] fitted temperature T = 0.6335
+
+[done] best selection score 0.7181 at epoch 49 | total 943.1 min | artefacts in /home/retfound-laft-xai-dr/outputs/r9/run

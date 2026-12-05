@@ -1,6 +1,6 @@
 ==============================================================================
 Research objectives - status report
-Study run (run_all.py: seeds 1337 / 2024 / 7, final recipe R7 = seed 7) completed 3 Dec 2026, 1:35 PM IST; R8 seed 101 complete, seeds 202 / 303 to follow. Generated 4 Dec, 7:56 PM IST. Every number below is read from the pipeline's own output files. Primary metric: balanced = 0.6 QWK + 0.4 macro-F1, always shown with per-grade recall.
+Study run (run_all.py: seeds 1337 / 2024 / 7, final recipe R7 = seed 7) completed 3 Dec 2026, 1:35 PM IST; R8 seed 101 complete, seeds 202 / 303 to follow. Generated 5 Dec, 12:31 PM IST. Every number below is read from the pipeline's own output files. Primary metric: balanced = 0.6 QWK + 0.4 macro-F1, always shown with per-grade recall.
 ==============================================================================
 
 
