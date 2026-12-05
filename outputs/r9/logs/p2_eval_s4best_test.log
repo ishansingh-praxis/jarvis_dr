@@ -1,0 +1,14 @@
+===== 05 Dec 03:46 PM IST /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r9/scripts/04_evaluate.py --ckpt /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4best/best.pt --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --split test --predictions-only --tta --tta-views orig,hflip,rot10,rotm10,scale09,scale11 --out /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4best/evaluation_test.json --device auto
+[amp] inference autocast bf16
+/home/retfound-laft-xai-dr/r9/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[setup] model built at 512px (weights' position table), images fed at 640px - same as training
+[setup] device=cuda  checkpoint epoch=46 stage=s4_full_avg  GLA-LoRA ranks=[13, 11, 8, 8, 9, 10, 8, 7, 7, 7, 7, 7, 6, 6, 6, 5, 5, 6, 5, 5, 4, 4, 3, 2]
+[setup] global 640px + 8 crops of 320px fed at 320px
+[r9] {'n': 5266, 'lesfeat_hits': 5266, 'teacher_hits': 0}
+[data] test split: 5266 images, 17561 patients
+[infer] TTA enabled: averaging original + horizontal-flip views
+[infer] TTA views: ('orig', 'hflip', 'rot10', 'rotm10', 'scale09', 'scale11')
+[infer] 5266 images in 1062.0s
+[saved] per-image predictions -> /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4best/predictions_test_tta.npz
+[done] predictions-only pass: QWK=0.8188 -> /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4best/evaluation_test.json

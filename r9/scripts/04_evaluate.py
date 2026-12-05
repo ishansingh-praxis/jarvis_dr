@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -279,7 +280,21 @@ def main() -> None:
     cfg.r9 = saved.get("r9") if isinstance(saved, dict) else None     # R9 head (None for R8 checkpoints)
 
     prepare_for_inference(cfg)           # weights come from the checkpoint, not from RETFound
+    # R9 stage 4 trains at a larger global view (e.g. 640 px) than the one the model
+    # was built at (512 px); the ViT stretches its position table per call. The saved
+    # global_size is the input size; the table size comes from the weights.
+    _pe = ck["model"].get("backbone.vit.pos_embed")
+    _input_gs = int(cfg.preproc.global_size)
+    _built_gs = _input_gs
+    if _pe is not None:
+        _grid = int(math.isqrt(_pe.shape[1] - 1))           # 1025 tokens -> 32x32 grid
+        _built_gs = _grid * 16                              # patch 16 -> 512 px
+    cfg.preproc.global_size = _built_gs
     model = build_model(cfg)
+    cfg.preproc.global_size = _input_gs                     # images still fed at the saved size
+    if _built_gs != _input_gs:
+        print(f"[setup] model built at {_built_gs}px (weights' position table), "
+              f"images fed at {_input_gs}px - same as training", flush=True)
     ranks = (ck.get("gla_lora") or ck.get("allora"))["ranks"]
     from dr.modules.a4_backbone_lora import inject_lora
     inject_lora(model.backbone.vit, ranks, cfg.backbone)

@@ -1,0 +1,47 @@
+{
+  "diagnostic": {
+    "accuracy": 0.32877625875291766,
+    "balanced_accuracy": 0.36035053042238574,
+    "sensitivity_macro": 0.36035053042238574,
+    "specificity_macro": 0.8359774919083673,
+    "precision_macro": 0.3466463990766792,
+    "npv_macro": 0.8511749929078893,
+    "f1_macro": 0.29263206361130123,
+    "auroc_macro_ovr": 0.7180426162503772,
+    "auprc_macro": 0.353616580385689,
+    "auc_referable_dr": 0.8830957965000902,
+    "auc_sight_threatening": 0.9051249083254359
+  },
+  "ordinal": {
+    "quadratic_weighted_kappa": 0.6008726147958668,
+    "mae_grade": 1.03134378126042,
+    "adjacent_accuracy": 0.7419139713237746
+  },
+  "calibration": {
+    "ece": 0.3672313496902729,
+    "mce": 0.9515077471733093,
+    "brier": 0.9371324675653923,
+    "nll": 1.8376314640045166
+  },
+  "calibration_uncalibrated": {
+    "ece": 0.3672313496902729,
+    "mce": 0.9515077471733093,
+    "brier": 0.9371324675653923,
+    "nll": 1.8376314640045166
+  },
+  "_meta": {
+    "split": "test",
+    "n_images": 2999,
+    "n_patients": 1918,
+    "checkpoint": "/home/retfound-laft-xai-dr/outputs/r9/run/snap_s4swa/best.pt",
+    "temperature": null,
+    "predictions_only": true,
+    "grade_distribution": {
+      "No DR": 504,
+      "Mild": 701,
+      "Moderate": 583,
+      "Severe": 632,
+      "PDR": 579
+    }
+  }
+}

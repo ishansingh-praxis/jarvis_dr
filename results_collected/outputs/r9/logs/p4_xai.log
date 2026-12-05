@@ -1,0 +1,108 @@
+===== 05 Dec 05:20 PM IST /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r9/scripts/r8_12_xai_eval.py --ckpt /home/retfound-laft-xai-dr/outputs/r9/run/best.pt --caches /home/retfound-laft-xai-dr/data/cache_r8/xai_idrid_seg /home/retfound-laft-xai-dr/data/cache_r8/xai_ddr_test --out /home/retfound-laft-xai-dr/outputs/r9/run/xai
+/home/retfound-laft-xai-dr/r9/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+  20 images (30s)
+  40 images (57s)
+  60 images (85s)
+  80 images (113s)
+[r9] {'n': 225, 'lesfeat_hits': 0, 'teacher_hits': 0}
+  100 images (140s)
+  120 images (167s)
+  140 images (195s)
+  160 images (223s)
+  180 images (250s)
+  200 images (277s)
+  220 images (304s)
+  240 images (331s)
+  260 images (359s)
+  280 images (386s)
+  300 images (414s)
+/home/retfound-laft-xai-dr/r9/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[sanity] randomised 90,588,362 parameters (last 6 ViT blocks, lesion experts, fusion, heads)
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+[r9] {'n': 81, 'lesfeat_hits': 0, 'teacher_hits': 0}
+/home/retfound-laft-xai-dr/r9/scripts/r8_12_xai_eval.py:224: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  summ[coh][f"{d}_auc"] = float(np.trapz(c, FRACS) / max(c[0], 1e-6) / FRACS[-1])
+{
+ "n_images": 306,
+ "p_referable": 0.7657569838334727,
+ "hires_gxi_pointing": 0.49673202614379086,
+ "hires_gxi_aupr": 0.09497943134024502,
+ "hires_gxi_dice_topk": 0.15406092090268383,
+ "hires_gxi_base_rate": 0.032155253991223175,
+ "hires_gxi_aupr_MA": 0.01294883573028862,
+ "hires_gxi_aupr_HE": 0.06199026590659177,
+ "hires_gxi_aupr_EX": 0.052783005457270715,
+ "hires_gxi_aupr_SE": 0.0550282220575748,
+ "token_cam_pointing": 0.27450980392156865,
+ "token_cam_aupr": 0.09046699424489325,
+ "token_cam_dice_topk": 0.1091812841673153,
+ "token_cam_base_rate": 0.032155253991223175,
+ "token_cam_aupr_MA": 0.0052988642820698244,
+ "token_cam_aupr_HE": 0.07721902938147204,
+ "token_cam_aupr_EX": 0.035348111649858446,
+ "token_cam_aupr_SE": 0.03240743250336043,
+ "lesion_ev_pointing": 0.7058823529411765,
+ "lesion_ev_aupr": 0.32305527713413257,
+ "lesion_ev_dice_topk": 0.3767096240297039,
+ "lesion_ev_base_rate": 0.032155253991223175,
+ "lesion_ev_aupr_MA": 0.042876389225132615,
+ "lesion_ev_aupr_HE": 0.14985766528113215,
+ "lesion_ev_aupr_EX": 0.24829787847805043,
+ "lesion_ev_aupr_SE": 0.0403082346740984,
+ "random_pointing": 0.10457516339869281,
+ "random_aupr": 0.03270270454871221,
+ "random_dice_topk": 0.031955419479681266,
+ "random_base_rate": 0.032155253991223175,
+ "random_aupr_MA": 0.0031996959505440274,
+ "random_aupr_HE": 0.01767089437206723,
+ "random_aupr_EX": 0.017143051252458897,
+ "random_aupr_SE": 0.005473028094455559,
+ "del_hires_gxi_curve": [
+  0.7658,
+  0.6396,
+  0.6257,
+  0.6227,
+  0.6075
+ ],
+ "del_hires_gxi_auc": 0.8211124268103542,
+ "del_random_curve": [
+  0.7658,
+  0.7672,
+  0.7696,
+  0.7745,
+  0.7839
+ ],
+ "del_random_auc": 1.011428904325883
+}
+sanity rank corr: {'hires_gxi': 0.8582935120053912, 'token_cam': 0.44436372385845974, 'lesion_ev': 0.5973921832872962}

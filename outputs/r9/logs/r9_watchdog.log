@@ -2,3 +2,6 @@ Fri Dec  4 12:30:00 UTC 2026 run_r9 not running - launch #1
 Sat Dec  5 07:31:04 UTC 2026 run_r9 not running - launch #1
 Sat Dec  5 07:33:03 UTC 2026 run_r9 not running - launch #1
 Sat Dec  5 08:33:03 UTC 2026 hard failure in run_r9 - watchdog exits, needs a look
+Sat Dec  5 09:57:23 UTC 2026 04_evaluate.py fix (s4best built 512 / fed 640) approved - relaunching watchdog; previous log archived as run_r9.nohup.before_s4fix.log
+Sat Dec  5 09:57:23 UTC 2026 run_r9 not running - launch #1
+Sat Dec  5 12:07:23 UTC 2026 pipeline complete - watchdog exits

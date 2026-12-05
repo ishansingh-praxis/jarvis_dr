@@ -3,3 +3,14 @@
 [05 Dec 01:05 PM IST] waiter started
 [05 Dec 02:05 PM IST] R9 watchdog exited: Sat Dec  5 08:33:03 UTC 2026 hard failure in run_r9 - watchdog exits, needs a look
 [05 Dec 02:05 PM IST] stack: R9 ensemble predictions missing - skipped
+[05 Dec 02:05 PM IST] results_collected refreshed rc=0
+[05 Dec 02:05 PM IST] commit d0615cf
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+To github.com:ishansingh-praxis/jarvis_dr.git
+   14df1c2..d0615cf  study-run-fixes -> study-run-fixes
+[05 Dec 02:05 PM IST] push rc=0
+[05 Dec 02:05 PM IST] waiter done
+[05 Dec 03:27 PM IST] waiter started
+[05 Dec 05:22 PM IST] stack: start (R9 ensemble + R8 seed101)
+[05 Dec 05:41 PM IST] stack: rc=0 (outputs/r9/logs/p7_stack.log)
+[05 Dec 05:46 PM IST] R9 watchdog exited: Sat Dec  5 12:07:23 UTC 2026 pipeline complete - watchdog exits

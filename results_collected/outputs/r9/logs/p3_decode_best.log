@@ -1,0 +1,8 @@
+===== 05 Dec 05:17 PM IST /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r9/scripts/r8_09_decode.py --pred-dir /home/retfound-laft-xai-dr/outputs/r9/run/snap_best --out /home/retfound-laft-xai-dr/outputs/r9/run/snap_best/decode
+[decode] held-out val (2-fold patient split): balanced 0.706
+[validation] n=5267 balanced 0.725 [0.701-0.746] QWK 0.814 | QWK-point QWK 0.819 | ECE 0.133->0.014 | pairs 5266 | auto 0.84 FN 309->150 FP 74->33
+[internal] n=5266 balanced 0.714 [0.693-0.735] QWK 0.816 | QWK-point QWK 0.818 | ECE 0.126->0.012 | pairs 5264 | auto 0.85 FN 318->135 FP 84->48
+[messidor2] n=1744 balanced 0.731 [0.700-0.755] QWK 0.795 | QWK-point QWK 0.797 | ECE 0.135->0.042 | pairs 1740 | auto 0.68 FN 77->20 FP 88->37
+[idrid] n=516 balanced 0.708 [0.675-0.735] QWK 0.840 | QWK-point QWK 0.834 | ECE 0.074->0.052 | pairs 0 | auto 0.51 FN 24->7 FP 18->5
+[fdr26] n=2999 balanced 0.493 [0.472-0.512] QWK 0.623 | QWK-point QWK 0.638 | ECE 0.359->0.497 | pairs 0 | auto 0.76 FN 718->605 FP 10->4
+[idrid_official] n=103 balanced 0.636 [0.560-0.700] QWK 0.786 | QWK-point QWK 0.789 | ECE 0.073->0.098 | pairs 0 | auto 0.45 FN 8->2 FP 6->3

@@ -1,0 +1,110 @@
+[val] n=5267 fellow pairs 5266 lesion features 100.0%
+[val held-out] decode_R9@bal                      balanced 0.7089 QWK 0.8117 F1 0.5546 acc 0.7986 recall [0.92, 0.339, 0.503, 0.508, 0.49]
+[val held-out] decode_R8@bal                      balanced 0.6878 QWK 0.7867 F1 0.5395 acc 0.7847 recall [0.91, 0.201, 0.526, 0.484, 0.5]
+[val held-out] avg_R9+R8@bal                      balanced 0.7135 QWK 0.8130 F1 0.5644 acc 0.8001 recall [0.915, 0.314, 0.551, 0.492, 0.51]
+[val held-out] stack_lr_R9@bal                    balanced 0.6911 QWK 0.7865 F1 0.5480 acc 0.7818 recall [0.896, 0.344, 0.492, 0.57, 0.529]
+[val held-out] stack_lr_R9+R8@bal                 balanced 0.6886 QWK 0.7901 F1 0.5364 acc 0.7775 recall [0.892, 0.366, 0.482, 0.586, 0.442]
+[val held-out] stack_gbm_R9@bal                   balanced 0.7041 QWK 0.8040 F1 0.5542 acc 0.7995 recall [0.914, 0.379, 0.534, 0.398, 0.519]
+[val held-out] stack_gbm_R9+R8@bal                balanced 0.7019 QWK 0.8070 F1 0.5444 acc 0.7989 recall [0.924, 0.328, 0.493, 0.484, 0.49]
+[val held-out] decode_R9@qwk                      balanced 0.7069 QWK 0.8169 F1 0.5420 acc 0.7929 recall [0.931, 0.29, 0.399, 0.656, 0.587]
+[val held-out] decode_R8@qwk                      balanced 0.6702 QWK 0.7930 F1 0.4861 acc 0.7737 recall [0.929, 0.171, 0.353, 0.555, 0.587]
+[val held-out] avg_R9+R8@qwk                      balanced 0.7084 QWK 0.8213 F1 0.5391 acc 0.7912 recall [0.929, 0.268, 0.409, 0.688, 0.538]
+[val held-out] stack_lr_R9@qwk                    balanced 0.6762 QWK 0.7918 F1 0.5028 acc 0.7625 recall [0.898, 0.379, 0.321, 0.711, 0.452]
+[val held-out] stack_lr_R9+R8@qwk                 balanced 0.6689 QWK 0.7918 F1 0.4845 acc 0.7553 recall [0.901, 0.347, 0.277, 0.734, 0.423]
+[val held-out] stack_gbm_R9@qwk                   balanced 0.6937 QWK 0.8116 F1 0.5170 acc 0.7752 recall [0.915, 0.374, 0.315, 0.68, 0.567]
+[val held-out] stack_gbm_R9+R8@qwk                balanced 0.6884 QWK 0.8096 F1 0.5067 acc 0.7801 recall [0.925, 0.317, 0.343, 0.617, 0.529]
+[val held-out] decode_R9@acc                      balanced 0.6782 QWK 0.7922 F1 0.5072 acc 0.8365 recall [0.979, 0.011, 0.648, 0.281, 0.548]
+[val held-out] decode_R8@acc                      balanced 0.6565 QWK 0.7606 F1 0.5002 acc 0.8297 recall [0.984, 0.005, 0.59, 0.273, 0.51]
+[val held-out] avg_R9+R8@acc                      balanced 0.6631 QWK 0.7768 F1 0.4926 acc 0.8350 recall [0.987, 0.011, 0.614, 0.211, 0.538]
+[val held-out] stack_lr_R9@acc                    balanced 0.6300 QWK 0.7419 F1 0.4620 acc 0.8126 recall [0.94, 0.011, 0.705, 0.141, 0.548]
+[val held-out] stack_lr_R9+R8@acc                 balanced 0.6178 QWK 0.7400 F1 0.4343 acc 0.8134 recall [0.943, 0.014, 0.715, 0.055, 0.5]
+[val held-out] stack_gbm_R9@acc                   balanced 0.6623 QWK 0.7711 F1 0.4991 acc 0.8320 recall [0.967, 0.008, 0.685, 0.234, 0.558]
+[val held-out] stack_gbm_R9+R8@acc                balanced 0.6678 QWK 0.7764 F1 0.5049 acc 0.8318 recall [0.964, 0.03, 0.693, 0.273, 0.5]
+[select @bal] avg_R9+R8@bal (held-out val balanced 0.7135, +0.0046 vs decode_R9@bal)
+[select @qwk] avg_R9+R8@qwk (held-out val qwk 0.8213, +0.0044 vs decode_R9@qwk)
+[select @acc] decode_R9@acc (held-out val acc 0.8365, +0.0000 vs decode_R9@acc)
+[internal] decode_R9@bal                      balanced 0.7254 QWK 0.8259 F1 0.5747 acc 0.8128 | balanced CI [0.704-0.746] recall [0.941, 0.247, 0.51, 0.52, 0.655]
+[internal] decode_R8@bal                      balanced 0.6843 QWK 0.7830 F1 0.5363 acc 0.7883 | balanced CI [0.662-0.706] recall [0.922, 0.182, 0.496, 0.432, 0.584] | delta -0.0411 p=0.001
+[internal] avg_R9+R8@bal                      balanced 0.7137 QWK 0.8173 F1 0.5582 acc 0.7953 | balanced CI [0.693-0.734] recall [0.92, 0.28, 0.499, 0.496, 0.584] | delta -0.0118 p=0.001
+[internal] stack_lr_R9@bal                    balanced 0.7048 QWK 0.8048 F1 0.5546 acc 0.7951 | balanced CI [0.682-0.725] recall [0.922, 0.204, 0.504, 0.584, 0.628] | delta -0.0207 p=0.001
+[internal] stack_lr_R9+R8@bal                 balanced 0.7076 QWK 0.8027 F1 0.5649 acc 0.7803 | balanced CI [0.687-0.727] recall [0.891, 0.302, 0.503, 0.632, 0.611] | delta -0.0178 p=0.006
+[internal] stack_gbm_R9@bal                   balanced 0.7236 QWK 0.8084 F1 0.5963 acc 0.7938 | balanced CI [0.702-0.744] recall [0.888, 0.435, 0.578, 0.472, 0.593] | delta -0.0018 p=0.744
+[internal] stack_gbm_R9+R8@bal                balanced 0.7304 QWK 0.8200 F1 0.5960 acc 0.8128 | balanced CI [0.708-0.750] recall [0.926, 0.334, 0.549, 0.552, 0.593] | delta +0.0050 p=0.416
+[internal] decode_R9@qwk                      balanced 0.7064 QWK 0.8224 F1 0.5325 acc 0.7845 | qwk CI [0.804-0.841] recall [0.928, 0.264, 0.359, 0.656, 0.655]
+[internal] decode_R8@qwk                      balanced 0.6681 QWK 0.7863 F1 0.4909 acc 0.7723 | qwk CI [0.763-0.810] recall [0.927, 0.19, 0.344, 0.464, 0.655] | delta -0.0361 p=0.001
+[internal] avg_R9+R8@qwk                      balanced 0.7086 QWK 0.8161 F1 0.5475 acc 0.7904 | qwk CI [0.796-0.836] recall [0.929, 0.242, 0.407, 0.64, 0.646] | delta -0.0063 p=0.056
+[internal] stack_lr_R9@qwk                    balanced 0.6982 QWK 0.8054 F1 0.5376 acc 0.7850 | qwk CI [0.783-0.826] recall [0.924, 0.231, 0.402, 0.672, 0.584] | delta -0.0170 p=0.001
+[internal] stack_lr_R9+R8@qwk                 balanced 0.6959 QWK 0.8015 F1 0.5374 acc 0.7788 | qwk CI [0.780-0.823] recall [0.918, 0.293, 0.364, 0.616, 0.628] | delta -0.0208 p=0.001
+[internal] stack_gbm_R9@qwk                   balanced 0.7059 QWK 0.8178 F1 0.5382 acc 0.7881 | qwk CI [0.798-0.837] recall [0.924, 0.37, 0.357, 0.648, 0.619] | delta -0.0046 p=0.236
+[internal] stack_gbm_R9+R8@qwk                balanced 0.7187 QWK 0.8217 F1 0.5643 acc 0.7938 | qwk CI [0.801-0.841] recall [0.926, 0.383, 0.371, 0.624, 0.699] | delta -0.0007 p=0.880
+[internal] decode_R9@acc                      balanced 0.6938 QWK 0.7984 F1 0.5370 acc 0.8373 | acc CI [0.825-0.849] recall [0.973, 0.019, 0.656, 0.36, 0.619]
+[internal] decode_R8@acc                      balanced 0.6512 QWK 0.7487 F1 0.5048 acc 0.8192 | acc CI [0.806-0.832] recall [0.978, 0.003, 0.52, 0.368, 0.584] | delta -0.0180 p=0.001
+[internal] avg_R9+R8@acc                      balanced 0.6836 QWK 0.7868 F1 0.5288 acc 0.8342 | acc CI [0.822-0.847] recall [0.984, 0.008, 0.583, 0.416, 0.593] | delta -0.0030 p=0.248
+[internal] stack_lr_R9@acc                    balanced 0.6562 QWK 0.7799 F1 0.4706 acc 0.8325 | acc CI [0.820-0.845] recall [0.967, 0.008, 0.689, 0.048, 0.761] | delta -0.0047 p=0.158
+[internal] stack_lr_R9+R8@acc                 balanced 0.6388 QWK 0.7573 F1 0.4610 acc 0.8190 | acc CI [0.807-0.831] recall [0.934, 0.014, 0.781, 0.016, 0.646] | delta -0.0182 p=0.001
+[internal] stack_gbm_R9@acc                   balanced 0.6865 QWK 0.7899 F1 0.5313 acc 0.8355 | acc CI [0.823-0.848] recall [0.976, 0.016, 0.63, 0.376, 0.619] | delta -0.0017 p=0.610
+[internal] stack_gbm_R9+R8@acc                balanced 0.6934 QWK 0.7900 F1 0.5483 acc 0.8365 | acc CI [0.824-0.849] recall [0.96, 0.005, 0.721, 0.392, 0.593] | delta -0.0008 p=0.808
+[messidor2] decode_R9@bal                      balanced 0.7267 QWK 0.7990 F1 0.6183 acc 0.6835 | balanced CI [0.696-0.753] recall [0.775, 0.419, 0.594, 0.8, 0.714]
+[messidor2] decode_R8@bal                      balanced 0.7326 QWK 0.8213 F1 0.5995 acc 0.7219 | balanced CI [0.703-0.758] recall [0.891, 0.244, 0.605, 0.76, 0.571] | delta +0.0059 p=0.606
+[messidor2] avg_R9+R8@bal                      balanced 0.7376 QWK 0.8172 F1 0.6181 acc 0.6932 | balanced CI [0.709-0.761] recall [0.802, 0.374, 0.605, 0.8, 0.629] | delta +0.0109 p=0.174
+[messidor2] stack_lr_R9@bal                    balanced 0.3175 QWK 0.3395 F1 0.2845 acc 0.2231 | balanced CI [0.283-0.349] recall [0.079, 0.337, 0.386, 0.987, 0.286] | delta -0.4092 p=0.001
+[messidor2] stack_lr_R9+R8@bal                 balanced 0.4733 QWK 0.5498 F1 0.3585 acc 0.3687 | balanced CI [0.437-0.505] recall [0.306, 0.467, 0.357, 0.987, 0.229] | delta -0.2534 p=0.001
+[messidor2] stack_gbm_R9@bal                   balanced 0.6745 QWK 0.7418 F1 0.5736 acc 0.6187 | balanced CI [0.639-0.706] recall [0.605, 0.548, 0.7, 0.76, 0.457] | delta -0.0522 p=0.001
+[messidor2] stack_gbm_R9+R8@bal                balanced 0.7172 QWK 0.7886 F1 0.6100 acc 0.6898 | balanced CI [0.683-0.745] recall [0.753, 0.478, 0.64, 0.947, 0.429] | delta -0.0096 p=0.354
+[messidor2] decode_R9@qwk                      balanced 0.6906 QWK 0.7874 F1 0.5455 acc 0.6227 | qwk CI [0.757-0.813] recall [0.729, 0.463, 0.386, 0.787, 0.771]
+[messidor2] decode_R8@qwk                      balanced 0.7049 QWK 0.8267 F1 0.5223 acc 0.6800 | qwk CI [0.801-0.847] recall [0.891, 0.293, 0.366, 0.6, 0.829] | delta +0.0393 p=0.001
+[messidor2] avg_R9+R8@qwk                      balanced 0.7175 QWK 0.8166 F1 0.5689 acc 0.6663 | qwk CI [0.790-0.838] recall [0.817, 0.363, 0.418, 0.813, 0.771] | delta +0.0293 p=0.001
+[messidor2] stack_lr_R9@qwk                    balanced 0.3084 QWK 0.3612 F1 0.2293 acc 0.2001 | qwk CI [0.324-0.396] recall [0.086, 0.389, 0.219, 1.0, 0.171] | delta -0.4262 p=0.001
+[messidor2] stack_lr_R9+R8@qwk                 balanced 0.5264 QWK 0.6249 F1 0.3787 acc 0.4037 | qwk CI [0.583-0.658] recall [0.395, 0.485, 0.251, 0.987, 0.286] | delta -0.1624 p=0.001
+[messidor2] stack_gbm_R9@qwk                   balanced 0.6495 QWK 0.7547 F1 0.4916 acc 0.5900 | qwk CI [0.721-0.783] recall [0.684, 0.556, 0.297, 0.8, 0.571] | delta -0.0327 p=0.001
+[messidor2] stack_gbm_R9+R8@qwk                balanced 0.6837 QWK 0.7940 F1 0.5183 acc 0.6336 | qwk CI [0.765-0.817] recall [0.753, 0.541, 0.329, 0.773, 0.6] | delta +0.0066 p=0.326
+[messidor2] decode_R9@acc                      balanced 0.6829 QWK 0.7616 F1 0.5649 acc 0.7150 | acc CI [0.689-0.740] recall [0.876, 0.019, 0.804, 0.64, 0.686]
+[messidor2] decode_R8@acc                      balanced 0.7020 QWK 0.8007 F1 0.5538 acc 0.7362 | acc CI [0.714-0.761] recall [0.968, 0.007, 0.648, 0.707, 0.571] | delta +0.0212 p=0.016
+[messidor2] avg_R9+R8@acc                      balanced 0.7178 QWK 0.8015 F1 0.5923 acc 0.7425 | acc CI [0.720-0.766] recall [0.945, 0.019, 0.712, 0.773, 0.686] | delta +0.0275 p=0.001
+[messidor2] stack_lr_R9@acc                    balanced 0.2068 QWK 0.1751 F1 0.2543 acc 0.3268 | acc CI [0.300-0.358] recall [0.211, 0.015, 0.974, 0.0, 0.371] | delta -0.3882 p=0.001
+[messidor2] stack_lr_R9+R8@acc                 balanced 0.3521 QWK 0.3776 F1 0.3138 acc 0.4771 | acc CI [0.450-0.508] recall [0.471, 0.022, 0.968, 0.0, 0.314] | delta -0.2380 p=0.001
+[messidor2] stack_gbm_R9@acc                   balanced 0.6544 QWK 0.7464 F1 0.5164 acc 0.6972 | acc CI [0.670-0.722] recall [0.866, 0.019, 0.755, 0.64, 0.571] | delta -0.0178 p=0.020
+[messidor2] stack_gbm_R9+R8@acc                balanced 0.6473 QWK 0.7274 F1 0.5273 acc 0.6909 | acc CI [0.665-0.718] recall [0.833, 0.019, 0.81, 0.76, 0.429] | delta -0.0241 p=0.008
+[idrid] decode_R9@bal                      balanced 0.7075 QWK 0.8490 F1 0.4953 acc 0.5678 | balanced CI [0.676-0.735] recall [0.804, 0.24, 0.298, 0.656, 0.661]
+[idrid] decode_R8@bal                      balanced 0.6941 QWK 0.8308 F1 0.4891 acc 0.5872 | balanced CI [0.662-0.722] recall [0.839, 0.12, 0.417, 0.516, 0.661] | delta -0.0134 p=0.206
+[idrid] avg_R9+R8@bal                      balanced 0.7000 QWK 0.8435 F1 0.4847 acc 0.5620 | balanced CI [0.671-0.727] recall [0.774, 0.16, 0.339, 0.613, 0.677] | delta -0.0075 p=0.188
+[idrid] stack_lr_R9@bal                    balanced 0.6485 QWK 0.8264 F1 0.3816 acc 0.5368 | balanced CI [0.617-0.679] recall [0.94, 0.08, 0.107, 0.957, 0.161] | delta -0.0591 p=0.001
+[idrid] stack_lr_R9+R8@bal                 balanced 0.5237 QWK 0.7272 F1 0.2184 acc 0.2636 | balanced CI [0.496-0.549] recall [0.0, 0.8, 0.113, 0.957, 0.129] | delta -0.1839 p=0.001
+[idrid] stack_gbm_R9@bal                   balanced 0.6800 QWK 0.8141 F1 0.4789 acc 0.5349 | balanced CI [0.649-0.711] recall [0.685, 0.32, 0.28, 0.817, 0.484] | delta -0.0275 p=0.026
+[idrid] stack_gbm_R9+R8@bal                balanced 0.6686 QWK 0.8143 F1 0.4500 acc 0.5194 | balanced CI [0.637-0.695] recall [0.732, 0.2, 0.208, 0.839, 0.435] | delta -0.0390 p=0.002
+[idrid] decode_R9@qwk                      balanced 0.6790 QWK 0.8369 F1 0.4421 acc 0.5039 | qwk CI [0.811-0.861] recall [0.756, 0.28, 0.161, 0.591, 0.71]
+[idrid] decode_R8@qwk                      balanced 0.6501 QWK 0.8067 F1 0.4153 acc 0.5078 | qwk CI [0.773-0.834] recall [0.851, 0.16, 0.232, 0.323, 0.742] | delta -0.0302 p=0.001
+[idrid] avg_R9+R8@qwk                      balanced 0.6737 QWK 0.8297 F1 0.4398 acc 0.5194 | qwk CI [0.802-0.855] recall [0.798, 0.16, 0.208, 0.559, 0.694] | delta -0.0072 p=0.214
+[idrid] stack_lr_R9@qwk                    balanced 0.6293 QWK 0.8148 F1 0.3510 acc 0.5194 | qwk CI [0.780-0.846] recall [0.94, 0.08, 0.065, 0.968, 0.113] | delta -0.0220 p=0.046
+[idrid] stack_lr_R9+R8@qwk                 balanced 0.6424 QWK 0.8200 F1 0.3761 acc 0.5271 | qwk CI [0.785-0.851] recall [0.94, 0.16, 0.071, 0.957, 0.145] | delta -0.0169 p=0.146
+[idrid] stack_gbm_R9@qwk                   balanced 0.6437 QWK 0.8075 F1 0.3979 acc 0.4554 | qwk CI [0.776-0.835] recall [0.726, 0.36, 0.077, 0.505, 0.71] | delta -0.0293 p=0.002
+[idrid] stack_gbm_R9+R8@qwk                balanced 0.6602 QWK 0.8176 F1 0.4242 acc 0.4787 | qwk CI [0.792-0.842] recall [0.732, 0.44, 0.119, 0.57, 0.645] | delta -0.0193 p=0.014
+[idrid] decode_R9@acc                      balanced 0.6943 QWK 0.8356 F1 0.4823 acc 0.6124 | acc CI [0.568-0.655] recall [0.881, 0.0, 0.435, 0.591, 0.645]
+[idrid] decode_R8@acc                      balanced 0.6868 QWK 0.8236 F1 0.4816 acc 0.6105 | acc CI [0.562-0.651] recall [0.917, 0.04, 0.47, 0.43, 0.661] | delta -0.0019 p=0.964
+[idrid] avg_R9+R8@acc                      balanced 0.6944 QWK 0.8368 F1 0.4809 acc 0.6163 | acc CI [0.574-0.655] recall [0.911, 0.0, 0.429, 0.548, 0.677] | delta +0.0039 p=0.752
+[idrid] stack_lr_R9@acc                    balanced 0.5872 QWK 0.7311 F1 0.3712 acc 0.6085 | acc CI [0.568-0.647] recall [0.976, 0.0, 0.792, 0.032, 0.226] | delta -0.0039 p=0.926
+[idrid] stack_lr_R9+R8@acc                 balanced 0.5668 QWK 0.7181 F1 0.3399 acc 0.5969 | acc CI [0.556-0.638] recall [0.964, 0.0, 0.815, 0.0, 0.145] | delta -0.0155 p=0.636
+[idrid] stack_gbm_R9@acc                   balanced 0.6534 QWK 0.7960 F1 0.4395 acc 0.5620 | acc CI [0.519-0.607] recall [0.839, 0.0, 0.304, 0.581, 0.71] | delta -0.0504 p=0.004
+[idrid] stack_gbm_R9+R8@acc                balanced 0.6663 QWK 0.8056 F1 0.4573 acc 0.5814 | acc CI [0.539-0.624] recall [0.821, 0.0, 0.357, 0.806, 0.435] | delta -0.0310 p=0.088
+[fdr26] decode_R9@bal                      balanced 0.4928 QWK 0.6174 F1 0.3060 acc 0.3414 | balanced CI [0.472-0.512] recall [0.974, 0.026, 0.139, 0.275, 0.449]
+[fdr26] decode_R8@bal                      balanced 0.4993 QWK 0.6230 F1 0.3137 acc 0.3394 | balanced CI [0.478-0.518] recall [0.929, 0.05, 0.216, 0.278, 0.368] | delta +0.0065 p=0.172
+[fdr26] avg_R9+R8@bal                      balanced 0.5002 QWK 0.6266 F1 0.3105 acc 0.3384 | balanced CI [0.479-0.519] recall [0.942, 0.047, 0.168, 0.301, 0.378] | delta +0.0074 p=0.028
+[fdr26] stack_lr_R9@bal                    balanced 0.4660 QWK 0.5773 F1 0.2990 acc 0.2941 | balanced CI [0.444-0.485] recall [0.327, 0.203, 0.247, 0.422, 0.283] | delta -0.0268 p=0.001
+[fdr26] stack_lr_R9+R8@bal                 balanced 0.5290 QWK 0.6395 F1 0.3633 acc 0.3948 | balanced CI [0.508-0.548] recall [0.298, 0.698, 0.201, 0.491, 0.204] | delta +0.0362 p=0.001
+[fdr26] stack_gbm_R9@bal                   balanced 0.4891 QWK 0.6209 F1 0.2914 acc 0.3221 | balanced CI [0.470-0.508] recall [0.929, 0.044, 0.214, 0.142, 0.435] | delta -0.0037 p=0.356
+[fdr26] stack_gbm_R9+R8@bal                balanced 0.4803 QWK 0.6114 F1 0.2837 acc 0.3204 | balanced CI [0.460-0.499] recall [0.962, 0.019, 0.192, 0.263, 0.32] | delta -0.0125 p=0.001
+[fdr26] decode_R9@qwk                      balanced 0.5014 QWK 0.6245 F1 0.3167 acc 0.3548 | qwk CI [0.598-0.649] recall [0.956, 0.031, 0.091, 0.361, 0.482]
+[fdr26] decode_R8@qwk                      balanced 0.5249 QWK 0.6450 F1 0.3448 acc 0.3751 | qwk CI [0.618-0.669] recall [0.923, 0.044, 0.148, 0.342, 0.565] | delta +0.0205 p=0.001
+[fdr26] avg_R9+R8@qwk                      balanced 0.5078 QWK 0.6338 F1 0.3187 acc 0.3525 | qwk CI [0.608-0.657] recall [0.944, 0.036, 0.123, 0.372, 0.43] | delta +0.0093 p=0.002
+[fdr26] stack_lr_R9@qwk                    balanced 0.4578 QWK 0.5732 F1 0.2848 acc 0.2904 | qwk CI [0.544-0.600] recall [0.345, 0.207, 0.192, 0.514, 0.199] | delta -0.0514 p=0.001
+[fdr26] stack_lr_R9+R8@qwk                 balanced 0.4868 QWK 0.6133 F1 0.2969 acc 0.3171 | qwk CI [0.588-0.636] recall [0.627, 0.16, 0.115, 0.517, 0.223] | delta -0.0112 p=0.134
+[fdr26] stack_gbm_R9@qwk                   balanced 0.5242 QWK 0.6529 F1 0.3313 acc 0.3755 | qwk CI [0.627-0.677] recall [0.96, 0.033, 0.077, 0.397, 0.558] | delta +0.0283 p=0.001
+[fdr26] stack_gbm_R9+R8@qwk                balanced 0.5122 QWK 0.6388 F1 0.3222 acc 0.3631 | qwk CI [0.612-0.663] recall [0.962, 0.026, 0.096, 0.362, 0.52] | delta +0.0143 p=0.001
+[fdr26] decode_R9@acc                      balanced 0.4763 QWK 0.5986 F1 0.2929 acc 0.3324 | acc CI [0.310-0.352] recall [0.98, 0.006, 0.208, 0.22, 0.413]
+[fdr26] decode_R8@acc                      balanced 0.4761 QWK 0.6005 F1 0.2895 acc 0.3291 | acc CI [0.309-0.348] recall [0.972, 0.001, 0.237, 0.229, 0.368] | delta -0.0033 p=0.484
+[fdr26] avg_R9+R8@acc                      balanced 0.4787 QWK 0.6042 F1 0.2904 acc 0.3318 | acc CI [0.312-0.351] recall [0.988, 0.0, 0.206, 0.25, 0.378] | delta -0.0007 p=0.892
+[fdr26] stack_lr_R9@acc                    balanced 0.3955 QWK 0.5002 F1 0.2386 acc 0.2724 | acc CI [0.254-0.290] recall [0.597, 0.006, 0.389, 0.057, 0.43] | delta -0.0600 p=0.001
+[fdr26] stack_lr_R9+R8@acc                 balanced 0.3696 QWK 0.4769 F1 0.2085 acc 0.2548 | acc CI [0.237-0.273] recall [0.692, 0.014, 0.427, 0.017, 0.25] | delta -0.0777 p=0.001
+[fdr26] stack_gbm_R9@acc                   balanced 0.4821 QWK 0.6116 F1 0.2878 acc 0.3371 | acc CI [0.317-0.358] recall [0.978, 0.001, 0.232, 0.109, 0.541] | delta +0.0047 p=0.408
+[fdr26] stack_gbm_R9+R8@acc                balanced 0.4499 QWK 0.5815 F1 0.2524 acc 0.2998 | acc CI [0.280-0.317] recall [0.972, 0.0, 0.259, 0.114, 0.321] | delta -0.0327 p=0.001
+[done] outputs/r9/stack/stack_results.json

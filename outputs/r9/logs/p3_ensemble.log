@@ -1,0 +1,6 @@
+===== 05 Dec 05:18 PM IST /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r9/scripts/r8_15_ensemble.py --seed-dirs /home/retfound-laft-xai-dr/outputs/r9/run/snap_best /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4best /home/retfound-laft-xai-dr/outputs/r9/run/snap_s4swa --out /home/retfound-laft-xai-dr/outputs/r9/ensemble
+[ok] predictions_val_tta.npz: 3 seeds, 5267 images
+[ok] predictions_test_tta.npz: 3 seeds, 5266 images
+[ok] predictions_test_tta_messidor2.npz: 3 seeds, 1744 images
+[ok] predictions_test_tta_idrid.npz: 3 seeds, 516 images
+[ok] predictions_test_tta_external.npz: 3 seeds, 2999 images

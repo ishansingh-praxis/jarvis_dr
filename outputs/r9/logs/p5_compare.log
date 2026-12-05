@@ -1,0 +1,41 @@
+===== 05 Dec 05:27 PM IST /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r9/scripts/r8_13_final_comparison.py --ref R9_ensemble=/home/retfound-laft-xai-dr/outputs/r9/ensemble/decode --cmp R9_best=/home/retfound-laft-xai-dr/outputs/r9/run/snap_best/decode R8_seed101=/home/retfound-laft-xai-dr/outputs/r8/seed101/decode --xai /home/retfound-laft-xai-dr/outputs/r9/run/xai/xai_eval.json --out /home/retfound-laft-xai-dr/outputs/r9/final_comparison
+# R8 final comparison
+
+All models decoded by the same validation-fitted procedure (calibration, fellow-eye blend, cut-offs). 95% CIs: patient-level bootstrap. Balanced = 0.6·QWK + 0.4·macro F1.
+
+## EyePACS internal test
+
+| model | n | balanced | QWK | F1 | acc | ref. AUC | STDR AUC | recall G0–G4 | bias |
+|---|---|---|---|---|---|---|---|---|---|
+| R9_ensemble | 5266 | 0.725 [0.704–0.746] | 0.826 [0.805–0.845] | 0.575 | 0.813 | 0.949 | 0.977 | 0.94 / 0.25 / 0.51 / 0.52 / 0.65 | -0.06 |
+| R9_best | 5266 | 0.714 [0.693–0.735] | 0.816 [0.795–0.836] | 0.560 | 0.807 | 0.945 | 0.975 | 0.93 / 0.27 / 0.53 / 0.33 / 0.70 | -0.06 |
+| R8_seed101 | 5266 | 0.684 [0.662–0.706] | 0.783 [0.759–0.807] | 0.536 | 0.788 | 0.919 | 0.968 | 0.92 / 0.18 / 0.50 / 0.43 / 0.58 | -0.07 |
+
+Paired tests, R9_ensemble vs comparator (same images; p Holm-corrected within this cohort):
+
+| comparator | Δ balanced [95% CI] | p | Δ QWK [95% CI] | p | Δ ref. AUC | DeLong p |
+|---|---|---|---|---|---|---|
+| R9_best | +0.012 [+0.003, +0.022] | 0.012 | +0.010 [+0.003, +0.017] | 0.004 | +0.004 | 7.68e-05 |
+| R8_seed101 | +0.041 [+0.028, +0.054] | 0.004 | +0.043 [+0.032, +0.054] | 0.004 | +0.030 | 6.75e-15 |
+
+Referral (automatic decisions only):
+
+| model | auto coverage | missed referable (auto / all) | false referable (auto / all) |
+|---|---|---|---|
+| R9_ensemble | 0.84 | 127 / 297 | 42 / 86 |
+| R9_best | 0.85 | 135 / 318 | 48 / 84 |
+| R8_seed101 | 0.84 | 206 / 333 | 25 / 106 |
+
+## Messidor-2
+
+| model | n | balanced | QWK | F1 | acc | ref. AUC | STDR AUC | recall G0–G4 | bias |
+|---|---|---|---|---|---|---|---|---|---|
+| R9_ensemble | 1744 | 0.727 [0.696–0.753] | 0.799 [0.768–0.826] | 0.618 | 0.683 | 0.958 | 0.985 | 0.77 / 0.42 / 0.59 / 0.80 / 0.71 | +0.10 |
+| R9_best | 1744 | 0.731 [0.700–0.755] | 0.795 [0.761–0.824] | 0.635 | 0.681 | 0.957 | 0.985 | 0.74 / 0.48 / 0.66 / 0.67 / 0.80 | +0.11 |
+| R8_seed101 | 1744 | 0.733 [0.703–0.758] | 0.821 [0.793–0.843] | 0.599 | 0.722 | 0.951 | 0.982 | 0.89 / 0.24 / 0.61 / 0.76 / 0.57 | -0.03 |
+
+Paired tests, R9_ensemble vs comparator (same images; p Holm-corrected within this cohort):
+
+| comparator | Δ balanced [95% CI] | p | Δ QWK [95% CI] | p | Δ ref. AUC | DeLong p |
+|---|---|---|---|---|---|---|
+| R9_best | -0.004 [-0.020, +0.011] | 1 | +0.004 [-0.005, +0.013] | 1 | +0.000 | 1 |

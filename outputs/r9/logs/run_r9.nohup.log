@@ -1,66 +1,43 @@
-[04 Dec 06:00 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:05 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:10 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:15 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:20 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:25 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:30 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:35 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:40 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:45 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:50 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 06:55 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:00 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:05 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:10 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:15 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:20 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:25 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:30 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:35 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:40 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:45 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:50 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 07:55 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 08:00 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
-[04 Dec 08:05 PM IST] t0_teacher: start (attempt 1) - R8 teacher probabilities on the TRAIN split
-[04 Dec 08:28 PM IST] t0_teacher: ok (23.4 min)
-[04 Dec 08:28 PM IST] t0_r8_heldout_decode: start (attempt 1) - R8 re-decoded with the held-out val estimate
-[04 Dec 08:29 PM IST] t0_r8_heldout_decode: ok (1.4 min)
-[04 Dec 08:29 PM IST] t1_smoke_train: start (attempt 1) - smoke: all 5 stages on a tiny subset
-[04 Dec 08:33 PM IST] t1_smoke_train: ok (3.5 min)
-[04 Dec 08:33 PM IST] t2_smoke_eval: start (attempt 1) - smoke: 6-view TTA eval of the smoke checkpoint
-[04 Dec 08:35 PM IST] t2_smoke_eval: ok (1.8 min)
-[04 Dec 08:35 PM IST] smoke test passed - the fresh R9 run starts now
-[04 Dec 08:35 PM IST] p1_train: start (attempt 1) - R9 fresh 48-epoch run (must beat R8 every epoch)
-[05 Dec 12:18 PM IST] p1_train: ok (943.6 min)
-[05 Dec 12:18 PM IST] p2_eval_best_val: start (attempt 1) - 6-view TTA best: val
-[05 Dec 01:01 PM IST] t0_teacher: already done - skipped
-[05 Dec 01:01 PM IST] t0_r8_heldout_decode: already done - skipped
-[05 Dec 01:01 PM IST] t1_smoke_train: already done - skipped
-[05 Dec 01:01 PM IST] t2_smoke_eval: already done - skipped
-[05 Dec 01:01 PM IST] p1_train: already done - skipped
-[05 Dec 01:01 PM IST] p2_eval_best_val: start (attempt 1) - 6-view TTA best: val
-[05 Dec 01:01 PM IST] p2_eval_best_val: FAILED rc=1 (0.0 min)
-[05 Dec 01:01 PM IST] p2_eval_best_val: start (attempt 2) - 6-view TTA best: val
-[05 Dec 01:01 PM IST] p2_eval_best_val: FAILED rc=1 (0.0 min)
-[05 Dec 01:03 PM IST] t0_teacher: already done - skipped
-[05 Dec 01:03 PM IST] t0_r8_heldout_decode: already done - skipped
-[05 Dec 01:03 PM IST] t1_smoke_train: already done - skipped
-[05 Dec 01:03 PM IST] t2_smoke_eval: already done - skipped
-[05 Dec 01:03 PM IST] p1_train: already done - skipped
-[05 Dec 01:03 PM IST] p2_eval_best_val: start (attempt 1) - 6-view TTA best: val
-[05 Dec 01:21 PM IST] p2_eval_best_val: ok (18.1 min)
-[05 Dec 01:21 PM IST] p2_eval_best_test: start (attempt 1) - 6-view TTA best: test
-[05 Dec 01:38 PM IST] p2_eval_best_test: ok (17.0 min)
-[05 Dec 01:38 PM IST] p2_eval_best_messidor2: start (attempt 1) - 6-view TTA best: messidor2
-[05 Dec 01:43 PM IST] p2_eval_best_messidor2: ok (5.8 min)
-[05 Dec 01:43 PM IST] p2_eval_best_idrid: start (attempt 1) - 6-view TTA best: idrid
-[05 Dec 01:45 PM IST] p2_eval_best_idrid: ok (1.8 min)
-[05 Dec 01:45 PM IST] p2_eval_best_fdr26: start (attempt 1) - 6-view TTA best: fdr26
-[05 Dec 01:55 PM IST] p2_eval_best_fdr26: ok (9.4 min)
-[05 Dec 01:55 PM IST] p2_eval_s4best_val: start (attempt 1) - 6-view TTA s4best: val
-[05 Dec 01:55 PM IST] p2_eval_s4best_val: FAILED rc=1 (0.2 min)
-[05 Dec 01:55 PM IST] p2_eval_s4best_val: start (attempt 2) - 6-view TTA s4best: val
-[05 Dec 01:55 PM IST] p2_eval_s4best_val: FAILED rc=1 (0.1 min)
-[05 Dec 01:56 PM IST] p2_eval_s4best_val: FAILED after 2 attempts - stopping; see /home/retfound-laft-xai-dr/outputs/r9/logs/p2_eval_s4best_val.log
+[05 Dec 03:27 PM IST] t0_teacher: already done - skipped
+[05 Dec 03:27 PM IST] t0_r8_heldout_decode: already done - skipped
+[05 Dec 03:27 PM IST] t1_smoke_train: already done - skipped
+[05 Dec 03:27 PM IST] t2_smoke_eval: already done - skipped
+[05 Dec 03:27 PM IST] p1_train: already done - skipped
+[05 Dec 03:27 PM IST] p2_eval_best_val: already done - skipped
+[05 Dec 03:27 PM IST] p2_eval_best_test: already done - skipped
+[05 Dec 03:27 PM IST] p2_eval_best_messidor2: already done - skipped
+[05 Dec 03:27 PM IST] p2_eval_best_idrid: already done - skipped
+[05 Dec 03:27 PM IST] p2_eval_best_fdr26: already done - skipped
+[05 Dec 03:27 PM IST] p2_eval_s4best_val: start (attempt 1) - 6-view TTA s4best: val
+[05 Dec 03:46 PM IST] p2_eval_s4best_val: ok (18.7 min)
+[05 Dec 03:46 PM IST] p2_eval_s4best_test: start (attempt 1) - 6-view TTA s4best: test
+[05 Dec 04:03 PM IST] p2_eval_s4best_test: ok (17.9 min)
+[05 Dec 04:03 PM IST] p2_eval_s4best_messidor2: start (attempt 1) - 6-view TTA s4best: messidor2
+[05 Dec 04:10 PM IST] p2_eval_s4best_messidor2: ok (6.5 min)
+[05 Dec 04:10 PM IST] p2_eval_s4best_idrid: start (attempt 1) - 6-view TTA s4best: idrid
+[05 Dec 04:12 PM IST] p2_eval_s4best_idrid: ok (1.9 min)
+[05 Dec 04:12 PM IST] p2_eval_s4best_fdr26: start (attempt 1) - 6-view TTA s4best: fdr26
+[05 Dec 04:23 PM IST] p2_eval_s4best_fdr26: ok (10.7 min)
+[05 Dec 04:23 PM IST] p2_eval_s4swa_val: start (attempt 1) - 6-view TTA s4swa: val
+[05 Dec 04:41 PM IST] p2_eval_s4swa_val: ok (18.0 min)
+[05 Dec 04:41 PM IST] p2_eval_s4swa_test: start (attempt 1) - 6-view TTA s4swa: test
+[05 Dec 04:59 PM IST] p2_eval_s4swa_test: ok (18.0 min)
+[05 Dec 04:59 PM IST] p2_eval_s4swa_messidor2: start (attempt 1) - 6-view TTA s4swa: messidor2
+[05 Dec 05:05 PM IST] p2_eval_s4swa_messidor2: ok (6.1 min)
+[05 Dec 05:05 PM IST] p2_eval_s4swa_idrid: start (attempt 1) - 6-view TTA s4swa: idrid
+[05 Dec 05:07 PM IST] p2_eval_s4swa_idrid: ok (2.0 min)
+[05 Dec 05:07 PM IST] p2_eval_s4swa_fdr26: start (attempt 1) - 6-view TTA s4swa: fdr26
+[05 Dec 05:17 PM IST] p2_eval_s4swa_fdr26: ok (10.4 min)
+[05 Dec 05:17 PM IST] p3_decode_best: start (attempt 1) - decode R9 best.pt
+[05 Dec 05:18 PM IST] p3_decode_best: ok (1.4 min)
+[05 Dec 05:18 PM IST] p3_ensemble: start (attempt 1) - snapshot ensemble (best + S4 best + S4 average)
+[05 Dec 05:18 PM IST] p3_ensemble: ok (0.0 min)
+[05 Dec 05:18 PM IST] p3_decode_ensemble: start (attempt 1) - decode the ensemble
+[05 Dec 05:20 PM IST] p3_decode_ensemble: ok (1.4 min)
+[05 Dec 05:20 PM IST] p4_xai: start (attempt 1) - XAI vs IDRiD + DDR-test expert masks
+[05 Dec 05:27 PM IST] p4_xai: ok (7.5 min)
+[05 Dec 05:27 PM IST] p5_compare: start (attempt 1) - R9 vs R8: paired patient bootstrap / DeLong / Holm
+[05 Dec 05:29 PM IST] p5_compare: ok (1.2 min)
+[05 Dec 05:29 PM IST] p6_report: start (attempt 1) - R9 report PDF
+[05 Dec 05:29 PM IST] p6_report: ok (0.0 min)
+[05 Dec 05:29 PM IST] R9 pipeline complete
