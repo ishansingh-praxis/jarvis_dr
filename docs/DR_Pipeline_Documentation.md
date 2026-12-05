@@ -1,10 +1,10 @@
-# RETFound Plus-LAFT-XAI — Technical Documentation (v2)
+# RETFound Plus-LAFT-XAI — Technical Documentation (v3)
 
 Diabetic-retinopathy grading, triage and explanation pipeline: architecture, data, training recipes, evaluation, how to run it, and what has actually been run.
 
-**Document date:** 4 Dec 2026 (v2). Replaces v1 of 25 Nov 2026, archived in `outputs/archive_2026-11-30/docs/`. v1 was written before anything had run on real data or on a GPU; v2 describes the runs that followed.
+**Document date:** 5 Dec 2026 (v3). v3 adds R9 (finished 5 Dec) to v2 of 4 Dec; v2 is archived in `outputs/archive_2026-12-05/docs/`. v1 (25 Nov 2026, before any real-data run) is in `outputs/archive_2026-11-30/docs/`.
 
-**Entry points:** `python run_all.py` (study pipeline, seeds 1337 / 2024 / 7) and `python r8/run_r8.py` (R8 methodology, seeds 101 / 202 / 303).
+**Entry points:** `python run_all.py` (study pipeline, seeds 1337 / 2024 / 7), `python r8/run_r8.py` (R8 methodology, seeds 101 / 202 / 303) and `python r9/run_r9.py` (R9 = R8 + five changes, seed 101).
 
 **Model:** RETFound MAE ViT-Large/16 (colour-fundus weights) with GLA-LoRA adapters, lesion mixture-of-experts, bidirectional pathology-anatomy fusion and ordinal CORAL heads.
 
@@ -16,10 +16,11 @@ The system takes one colour fundus photograph and produces a DR grade 0-4 from a
 
 Two pipelines share the repository:
 
-| pipeline | code | seeds | outputs | status (4 Dec 2026) |
+| pipeline | code | seeds | outputs | status (5 Dec 2026) |
 |---|---|---|---|---|
 | Study | `src/dr`, `scripts/`, `run_all.py` | 1337 (old recipe), 2024 (newer recipe), 7 (R7, primary) | `outputs/study/` | complete: training, evaluation, external cohorts, decoding, XAI, label noise, reports |
 | R8 | `r8/src/dr`, `r8/scripts/`, `r8/run_r8.py` | 101, 202, 303 (identical recipe) | `outputs/r8/` | seed 101 complete; seeds 202 / 303 and ablations not yet run |
+| R9 | `r9/src/dr`, `r9/scripts/`, `r9/run_r9.py` | 101 | `outputs/r9/` | complete 5 Dec 2026 (training, 3-snapshot evaluation, ensemble, XAI, R9 vs R8 comparison, report, R9 + R8 stacking); seeds 202 / 303 and ablations not run |
 
 ### 1.1 Datasets
 
@@ -69,6 +70,10 @@ Per seed: `p7_train_seed<N>` (48 epochs) → `p9_eval_{val,test,messidor2,idrid,
 
 Single-seed comparison (used for seed 101): `run_r8.py --main --confirm-main --seeds 101 --until p11_baselines_v2`, then `r8_13_final_comparison.py --ref R8_seed101=…` into `outputs/r8/final_comparison_seed101/`, then `r8_18_report.py`. The 3-seed `ensemble/` and `final_comparison/` folders are left free on purpose, because those steps skip themselves when their output exists.
 
+### 3.2b R9 (`r9/run_r9.py`)
+
+`t0_teacher` (R8 seed-101 soft probabilities on the training split) → `t0_r8_heldout_decode` (R8 re-decoded with the held-out validation decoder: R9's bar) → `t1_smoke_train`, `t2_smoke_eval` → `p1_train` (48 epochs, gated against R8's validation history at every epoch) → `p2_eval_{best,s4best,s4swa}_{val,test,messidor2,idrid,fdr26}` (6-view TTA) → `p3_ensemble`, `p3_decode_best`, `p3_decode_ensemble` → `p4_xai` → `p5_compare` (`r8_13_final_comparison.py`, R9 ensemble vs R9 best.pt vs R8 seed 101) → `p6_report` (`r9_02_report.py`) → `p7_stack` (`r9_03_stack.py`, CPU). Status in `outputs/r9/steps.csv`, logs in `outputs/r9/logs/`.
+
 ### 3.3 Interruption and resume
 
 Re-running the same command skips finished steps. Training writes a checkpoint every 25 micro-batches (optimiser, scheduler, EMA, sampler state, in-epoch position) and resumes mid-epoch; this was exercised several times on the GPU machine (container restart on 3 Dec, stage-4 rerun from a snapshot on 4 Dec). There is no automatic restart after a container restart: check `ps` and re-run the command.
@@ -113,6 +118,8 @@ All recipes use five stages: S1 frozen backbone, S2 LoRA, S3 partial unfreeze, S
 | XAI loss | buggy attribution | non-functional Dice version | mass loss | per stage 0 / 0 / 0.02 / 0.02 / 0 |
 | contrastive loss | 0.2 | 0.2 | 0.2 | off |
 
+**R9 (seed 101, 4–5 Dec 2026)** keeps every R8 setting and adds five changes (`outputs/r9/run/r9_settings.json`): (1) 23 lesion / image-quality features fed to the heads, feature dropout 0.3; (2) both eyes of 8 patients per batch of 16 with a zero-initialised cross-eye fusion block and a learned missing-eye token, fellow eye hidden 30 % of the time; (3) self-distillation from R8 seed 101 on training images only, KL weight 0.3 at T 2 in stages 1–4, off in stage 5; (4) stage 4 starts from the best stage-3 window, uses a 640 px global view, backbone lr 2e-5, layer decay 0.75, and keeps a weight average (SWA) of its epochs; (5) stage 5 freezes the backbone and retrains fusion + heads only (14.9 M of 320 M parameters) with sampling power −0.5, kept only if balanced improves and G0 recall stays ≥ 0.85. A gate compared every epoch with R8's validation score at the same epoch (roll back and retry up to 3 times per epoch with a new batch order and lr × 0.7); all 48 epochs passed on the first attempt. Recall rules were flagged, not enforced (G0 < 0.85 at epochs 2, 3, 5, 6, 7). best.pt = average of stage-5 epochs 47–49 (window mean 0.718; best single epoch 0.721 at epoch 47). The evaluation ensemble averages best.pt, the stage-4 best checkpoint and the stage-4 SWA; the stage-4 best checkpoint is the SWA weights, so the ensemble is in effect ⅓ best.pt + ⅔ SWA.
+
 **Stage-4 history in R8.** In the study runs, stage 4 stayed within ±0.005 of stage 3 because layer decay 0.65 left the newly unfrozen blocks at ≤ 2 % of the learning rate. R8 therefore made stage 4 a real full fine-tune. Run 1 (backbone lr 1e-4, layer decay 0.75) overfit (0.679 at epoch 34 → 0.655 at epoch 38) and was archived (`outputs/r8/seed101_s4run1_lr1e-4_archive/`). The rerun from the stage-3-end snapshot (lr 5e-5, XAI weight held at 0.02) stayed between 0.66 and 0.68 but did not beat stage 3, so the selected seed-101 checkpoint is from stage 3 (epoch 29) unless a later epoch beats it.
 
 ## 7. Evaluation and statistics
@@ -150,6 +157,25 @@ Balanced / QWK / referable AUC:
 
 The three study seeds do not differ significantly on the internal test. R8 seed 101's test and external results, and its paired comparison with these three seeds, are in `outputs/r8/report/R8_report.pdf` and `outputs/r8/final_comparison_seed101/final_comparison.md`.
 
+### 8.2b R9 vs R8 seed 101 — test and external cohorts, identical decoding
+
+Source: `outputs/r9/final_comparison/final_comparison.md`. Balanced [95 % CI] / QWK / referable AUC; recall G0–G4. Paired differences: same patient bootstrap resamples, Holm within each cohort, DeLong for AUC.
+
+| cohort | R9 ensemble | R9 best.pt | R8 seed 101 | Δ balanced R9 ens − R8 (p) | Δ QWK (p) |
+|---|---|---|---|---|---|
+| EyePACS test (5,266) | 0.725 [0.704–0.746] / 0.826 / 0.949; 0.94 / 0.25 / 0.51 / 0.52 / 0.65 | 0.714 / 0.816 / 0.945 | 0.684 [0.662–0.706] / 0.783 / 0.919; 0.92 / 0.18 / 0.50 / 0.43 / 0.58 | +0.041 [+0.028, +0.054] (0.004) | +0.043 (0.004) |
+| Messidor-2 (1,744) | 0.727 / 0.799 / 0.958; 0.77 / 0.42 / 0.59 / 0.80 / 0.71 | 0.731 / 0.795 / 0.957 | 0.733 / 0.821 / 0.951; 0.89 / 0.24 / 0.61 / 0.76 / 0.57 | −0.006 (1.0) | −0.022 [−0.043, −0.004] (0.12) |
+| IDRiD all (516) | 0.708 / 0.849 / 0.979 | 0.708 / 0.840 / 0.976 | 0.694 / 0.831 / 0.974 | +0.013 (0.46) | +0.018 (0.024) |
+| IDRiD official (103) | 0.675 / 0.818 / 0.952 | 0.636 / 0.786 / 0.948 | 0.671 / 0.793 / 0.950 | +0.004 (1.0) | +0.025 (0.44) |
+| FDR26 (2,999) | 0.493 / 0.618 / 0.878 | 0.493 / 0.623 / 0.866 | 0.500 / 0.625 / 0.873 | −0.007 (0.46) | −0.007 (0.49) |
+
+- EyePACS test: referable AUC +0.030 (DeLong p 7e-15); the ensemble beats R9 best.pt by +0.012 (p 0.012), mainly G3 recall 0.52 vs 0.33. Referral at 84 % automatic coverage: referable DR missed among automatic decisions 127 (R9) vs 206 (R8).
+- Messidor-2: R9 over-grades (bias +0.10 vs −0.03; G0 recall 0.77 vs 0.89), automatic coverage 67 % vs 75 %, but referable DR missed among automatic decisions 18 vs 47.
+- External balanced differences are not significant; only IDRiD-516 QWK (+0.018) is.
+- XAI (IDRiD 81 + DDR 225 expert masks; pointing / AUPR / Dice@k): lesion evidence R9 0.706 / 0.323 / 0.377 vs R8 0.729 / 0.308 / 0.365; gradient × input 0.497 vs 0.484; random 0.105. Model-randomisation rank correlation (lower = more weight-dependent): lesion evidence 0.60 (R8 0.60), gradient × input 0.86, token CAM 0.44.
+- Post-hoc decision points (`outputs/r9/stack/`): an R9 + R8 average or stacker gains only +0.004–0.005 on held-out validation and does not hold on test (average 0.714 vs 0.725, p 0.001; best stacker 0.730, p 0.42, worse externally). Accuracy-targeted cut-offs reach ≈ 0.84 accuracy with G1 recall ≈ 0.02. The R9 ensemble with its own decoder is the reported model.
+- Against published work (same metric, computed as for R8): Messidor-2 referable AUC 0.958 (Voets 2019 public-data 0.853; Rakhlin 2018 0.967; Gulshan 2016 0.990); Messidor-2 macro AUROC 0.902 (RETFound fine-tuned 0.884); IDRiD-103 macro AUROC 0.826 (RETFound 0.822); Messidor-2 any-DR AUC 0.887 (Gargeya 0.94); sensitivity at 98.5 % specificity 0.70 (Gulshan 0.87); IDRiD-103 accuracy 0.515 (challenge winner 0.748). Published values need checking against the full papers.
+
 ### 8.3 Baselines
 
 The first matched comparison (`outputs/study/comparison`, `final_matched`) is invalid for LayerNorm networks: a constant lr 3e-4 for full fine-tuning collapsed ViT, DeiT, Swin, DINOv2 and ConvNeXt to input-independent features (QWK 0.000) within about 60 steps, and inputs were never normalised. All seven BatchNorm CNNs survived. Fixed on 3 Dec in `scripts/07_compare_models.py` (per-model normalisation, backbone lr 3e-5, head / LoRA 3e-4, 1-epoch warmup); the 18 baselines are re-run into `comparison_v2` / `final_matched_v2`. They use a short matched protocol (224 px, 6 epochs) and have no validation predictions, so they are compared with each other and with `complete`, not decoded like R8.
@@ -179,6 +205,15 @@ python r8/run_r8.py --main --confirm-main --seeds 101,202,303 --p13     # remain
 tail -f outputs/r8/logs/run_r8.log outputs/r8/logs/epoch_watch.log
 ```
 
+### 9.3b R9
+
+```
+python r9/run_r9.py --list            # steps and status
+python r9/run_r9.py --no-wait         # everything, resumable: ~16 h training + ~2.5 h evaluation on one A100
+python r9/scripts/r9_02_report.py     # rebuild outputs/r9/report
+python r9/scripts/r9_03_stack.py --model R9=outputs/r9/ensemble --model R8=outputs/r8/seed101 --out outputs/r9/stack
+```
+
 ### 9.4 Outputs
 
 | path | content |
@@ -188,6 +223,8 @@ tail -f outputs/r8/logs/run_r8.log outputs/r8/logs/epoch_watch.log
 | `outputs/r8/seed<N>/` | `history.csv`, `best.pt`, 6-view predictions, `decode/decoded_results.json`, `xai/xai_eval.json` |
 | `outputs/r8/final_comparison_seed101/` | identical-decoding comparison with paired tests |
 | `outputs/r8/report/R8_report.pdf` | R8 report (+ `.txt`, `tables/*.csv`) |
+| `outputs/r9/` | `run/` (history, best.pt, settings), `ensemble/` and `run/snap_best/` (6-view predictions, `decode/`), `final_comparison/`, `stack/`, `report/R9_report.pdf`, `steps.csv`, `logs/` |
+| `weights/` | core weights (R9, R8 seed 101, lesion segmenter) in Git LFS |
 | `outputs/epoch_ledger.pdf`, `objectives_fulfillment_report.pdf`, `session_report.pdf` | repo-level reports (`generate_*.py`) |
 
 ## 10. Measured cost
@@ -196,6 +233,7 @@ tail -f outputs/r8/logs/run_r8.log outputs/r8/logs/epoch_watch.log
 |---|---|
 | study seed (45-48 epochs at 6,000 images) | 11-13.5 h on the A100 |
 | R8 seed (48 epochs at 8,000 images) | ≈ 14.8 h; ≈ 13 min per S1 epoch to ≈ 22 min per S4 epoch (≈ 8 img/s in full fine-tuning, ≈ 21 img/s in early stages with 20 data workers) |
+| R9 seed 101 (48 epochs at 8,000 images, gate on) | 15.5 h training (19.4 min per epoch); evaluation of 3 snapshots × 5 cohorts + XAI ≈ 2.5 h |
 | R8 per-seed evaluation | ≈ 2 h (6-view TTA on five cohorts, decoding, XAI) |
 | fixed baselines (18) | ≈ 6.5 h |
 | R8 ablation run (P13) | ≈ 16 h each |
@@ -208,17 +246,22 @@ Data loading was the bottleneck: going from 8 to 20 workers raised R8 throughput
 
 - Study: three seeds trained and evaluated on real EyePACS; external evaluation on FDR26, IDRiD and Messidor-2; label-noise flagging; screening; XAI vs held-out masks; reports.
 - R8: cache audit, segmenter, label noise, preprocessing screen (partial), seed 101 (48 epochs, stage-4 rerun), its evaluation, decoding and XAI, the fixed baselines, and the final comparison.
+- R9: teacher, held-out R8 decode, smoke tests, seed 101 (48 epochs, all gated), evaluation of best.pt / stage-4 best / stage-4 SWA on five cohorts, snapshot ensemble, decoding, XAI, R9 vs R8 comparison, R9 report and R9 + R8 stacking (all finished 5 Dec 2026, 5:46 PM IST).
 
 ### 11.2 Not yet run
 
 - R8 seeds 202 / 303 and the 3-seed ensemble — R8 is a single-seed result until they finish.
+- R9 seeds 202 / 303 and R9 ablations (one run per removed change) — the R9 gain is single-seed and not attributed to any one change. Planned but not built in R9: stage-4 cyclic learning rate (cosine used) and the TTA view check.
 - R8 P13 ablations: plain RETFound with the R8 recipe and R8 without lesion maps (component attribution). Two further planned runs (original Graham, ALPP on) test options R8 dropped and are under review. The ablation launcher does not yet pass the stage-4 `xai_weight` setting; this must be fixed before they run.
 
 ### 11.3 Known issues and limits
 
 | issue | detail |
 |---|---|
-| grade 1 (mild DR) | recall 0.13-0.18 in every run, R8 included |
+| grade 1 (mild DR) | validation recall 0.13-0.18 in every run up to R8; R9 0.23-0.29 on validation and 0.25 on test (G0 0.94), still the weakest grade |
+| R9 gain in-domain only | EyePACS test +0.041 balanced; external cohorts level (none significant); Messidor-2 QWK −0.022 with over-grading |
+| R9 gate | enforced score > R8 only; recall rules flagged, not enforced; no epoch was ever rejected |
+| XAI sanity | maps from a randomised model still correlate 0.60 (lesion evidence) and 0.86 (gradient × input) with the trained maps: plausibility is shown, faithfulness is not |
 | enriched validation / test | minority-first subsampling precedes the split; natural-distribution screening figures are not measured |
 | FDR26 grade shift | every model under-grades by ≈ 1 grade; IDRiD slightly over-graded; Messidor-2 unbiased |
 | different caches | R8 and the study seeds use different image caches; the comparison removes decoder differences but not cache differences |
@@ -233,6 +276,12 @@ Data loading was the bottleneck: going from 8 to 20 workers raised R8 throughput
 - Messidor-2 and IDRiD added as external tests (`scripts/39_external_comparison.py`).
 - Bugs fixed: two XAI bugs (attribution and Grad-CAM); NaN input gradients from the ALPP contrast branch on the black surround; collapsed baselines (07_compare_models.py); no-op ablations; validation / inference speed-ups.
 - R8 methodology built as a fork: raw-field cache, own lesion segmenter, out-of-fold label noise, RMLN preprocessing family, lesion-prior expert initialisation, stage-4 override, 3-epoch selection, 6-view TTA, validation-fitted decoding with fellow-eye blend and referral, XAI vs expert masks, identical-decoding comparison, epoch-16 check, ensemble and report scripts.
+
+## 13. Changes in v3 (5 Dec 2026)
+
+- R9 added: pipeline (3.2b), recipe (6), results vs R8 and vs published work (8.2b), how to run (9.3b), cost (10), status and known issues (11).
+- Core weights backed up in Git LFS (`weights/`); all 84 decoded prediction files tracked so every table can be recomputed on a CPU.
+- A reviewer-oriented summary of claims, statistics, limitations and open questions is in `docs/R9_methodology_and_results.md`.
 
 ## Appendix A. Glossary
 

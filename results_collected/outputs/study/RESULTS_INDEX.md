@@ -1,5 +1,7 @@
 # Run 'study' - COMPLETE
 
+> **Later runs (5 Dec 2026):** this index covers the study seeds 1337 / 2024 / 7 only. R8 (seed 101) is in `outputs/r8/` (`report/R8_report.pdf`, `final_comparison_seed101/`), R9 in `outputs/r9/` (`report/R9_report.pdf`, `final_comparison/`). The best model is the R9 ensemble: EyePACS test balanced 0.725 vs R8 0.684 and R7 0.640. See the README and `docs/R9_methodology_and_results.md`.
+
 written 2026-12-03 08:05:33
 
 ## Which file is THE result

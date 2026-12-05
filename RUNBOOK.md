@@ -117,3 +117,28 @@ is written to `final_comparison_seed101/` to keep `ensemble/` and `final_compari
 
 **Repo-level reports** (refresh any time): `python generate_epoch_ledger_pdf.py`,
 `python generate_objectives_report.py`, `python generate_session_report.py` → `outputs/*.pdf`.
+
+## R9, R8 plus five changes (finished 5 Dec 2026)
+
+```bash
+python r9/run_r9.py --list            # steps and their status (outputs/r9/steps.csv)
+python r9/run_r9.py --no-wait         # teacher → smoke → 48-epoch gated training → 6-view TTA (3 snapshots × 5 cohorts)
+                                      # → decode → snapshot ensemble → XAI → R9 vs R8 comparison → report
+python r9/scripts/r9_03_stack.py --model R9=outputs/r9/ensemble --model R8=outputs/r8/seed101 --out outputs/r9/stack
+tail -f outputs/r9/logs/run_r9.nohup.log outputs/r9/logs/p1_train.log
+```
+
+| what | where |
+|---|---|
+| R9 settings (five changes, gate) | `outputs/r9/run/r9_settings.json`, `config.json` |
+| training history, gate decisions | `outputs/r9/run/history.csv` (rejected attempts would be in `rejected_epochs.csv`; none) |
+| snapshot predictions / decoding | `outputs/r9/run/snap_best/`, `outputs/r9/ensemble/` (`predictions_*_tta*.npz`, `decode/decoded_*.npz`) |
+| R9 vs R8 comparison | `outputs/r9/final_comparison/final_comparison.{md,json}` |
+| R9 + R8 decision points / stacking | `outputs/r9/stack/stack_results.json` |
+| report | `outputs/r9/report/R9_report.pdf` (+ `.txt`, `tables/*.csv`) |
+| weights | `weights/` (Git LFS) |
+| reviewer brief | `docs/R9_methodology_and_results.md` |
+
+**Gotchas (R9):** after a container restart the pip packages are gone — reinstall `requirements.txt` and use
+`.venv/bin/python` for report scripts. The stage-4 snapshot is trained at 640 px; evaluating it with the 512 px
+default fails (fixed in `r9/scripts/04_evaluate.py`, 5 Dec).

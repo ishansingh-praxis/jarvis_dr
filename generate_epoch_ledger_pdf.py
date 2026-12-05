@@ -269,7 +269,7 @@ def main():
                    height=0.085)
             D.para("Recipe: R8 final recipe plus five changes - 23 lesion/quality features fed to the heads (feature "
                    "dropout 0.3); both eyes of a patient per batch with zero-init cross-eye fusion (fellow hidden 30 %); "
-                   "self-distillation from R8 seed 101 on TRAIN images (w 0.5, T 2; 0.3 in S5); S4 = 640 px global view, "
+                   "self-distillation from R8 seed 101 on TRAIN images (w 0.3, T 2, S1-S4; off in S5); S4 = 640 px global view, "
                    "backbone lr 2e-5, layer decay 0.75, weight average (SWA) of the S4 epochs; S5 = backbone frozen, "
                    "fusion/heads only, sampling power -0.5. 5/12/14/14/3 epochs at 8,000 images per epoch.",
                    size=7.8, color=rc.INK_DIM)
