@@ -1,6 +1,6 @@
 ==============================================================================
 Research objectives - status report
-Study run (run_all.py: seeds 1337 / 2024 / 7, final recipe R7 = seed 7) completed 3 Dec 2026, 1:35 PM IST; R8 seed 101 complete, seeds 202 / 303 to follow. Generated 4 Dec, 12:20 PM IST. Every number below is read from the pipeline's own output files. Primary metric: balanced = 0.6 QWK + 0.4 macro-F1, always shown with per-grade recall.
+Study run (run_all.py: seeds 1337 / 2024 / 7, final recipe R7 = seed 7) completed 3 Dec 2026, 1:35 PM IST; R8 seed 101 complete, seeds 202 / 303 to follow. Generated 4 Dec, 7:56 PM IST. Every number below is read from the pipeline's own output files. Primary metric: balanced = 0.6 QWK + 0.4 macro-F1, always shown with per-grade recall.
 ==============================================================================
 
 
@@ -405,19 +405,31 @@ balanced 0.658.
   * R8 seed 101 - val balanced (best): 0.682  (epoch 29 (s3_unfreeze))
   * val QWK at best: 0.770  (F1 0.550)
   * G1 / G4 recall at best: 0.17 / 0.62  (study seeds: G1 0.13-0.18)
-  * Epochs logged: 42  (of 48)
+  * Epochs logged: 48  (of 48)
 
-Test / external results for R8 seed 101 are produced by outputs/r8/logs/seed101_report_chain.sh
-(6-view TTA -> decoding -> XAI -> final comparison) and appear here on the next refresh.
+
+## R8 seed 101 - test and external cohorts (validation-fitted decoding)
+  | Cohort | Balanced | QWK | F1 | Ref AUC | Recall G0-G4 |
+  | EyePACS internal test | 0.684 | 0.783 | 0.536 | 0.919 | 0.92 / 0.18 / 0.50 / 0.43 / 0.58 |
+  | Messidor-2 | 0.733 | 0.821 | 0.599 | 0.951 | 0.89 / 0.24 / 0.61 / 0.76 / 0.57 |
+  | IDRiD official (103) | 0.671 | 0.793 | 0.488 | 0.950 | 0.71 / 0.20 / 0.47 / 0.53 / 0.62 |
+  | FDR26 | 0.500 | 0.625 | 0.312 | 0.873 | 0.95 / 0.03 / 0.22 / 0.26 / 0.39 |
+
+
+## R8 seed 101 vs the study seeds, internal test (identical decoding, paired bootstrap, Holm)
+  | vs | Delta balanced [95% CI] | p (Holm) |
+  | R7_seed7 | +0.045 [+0.027, +0.062] | 0.00599 |
+  | seed2024 | +0.026 [+0.007, +0.044] | 0.006 |
+  | seed1337 | +0.031 [+0.012, +0.052] | 0.00599 |
 
 
 ## R8 status
   [DONE] Caches, audit, segmenter, lesion maps, label noise: finished 2 Dec, 7:12 PM IST
-  [QUEUED] Seed 101 training (48 epochs):
-  [QUEUED] Seed 101 6-view TTA predictions (val/test/externals):
-  [QUEUED] Seed 101 decoding:
-  [QUEUED] Seed 101 XAI vs expert masks:
-  [QUEUED] Fixed study baselines (18):
+  [DONE] Seed 101 training (48 epochs): finished 4 Dec, 1:52 PM IST
+  [DONE] Seed 101 6-view TTA predictions (val/test/externals): finished 4 Dec, 3:23 PM IST
+  [DONE] Seed 101 decoding: finished 4 Dec, 3:24 PM IST
+  [DONE] Seed 101 XAI vs expert masks: finished 4 Dec, 3:31 PM IST
+  [DONE] Fixed study baselines (18): finished 4 Dec, 7:54 PM IST
   [WAITING] Seeds 202 / 303 + 3-seed ensemble: the user launches them after the seed-101 report
   [WAITING] P13 ablations: plain RETFound with the R8 recipe; no lesion maps (runs 3-4 under review)
 

@@ -1,0 +1,21 @@
+===== 04 Dec 08:05 PM IST /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r9/scripts/r9_01_teacher.py --ckpt /home/retfound-laft-xai-dr/outputs/r8/seed101/best.pt --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --out /home/retfound-laft-xai-dr/outputs/r9/teacher/teacher_train.npz
+/home/retfound-laft-xai-dr/r9/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[teacher] /home/retfound-laft-xai-dr/outputs/r8/seed101/best.pt epoch 31 stage s3_unfreeze | global 512px
+  0/24575 images (5s)
+  1600/24575 images (95s)
+  3200/24575 images (186s)
+  4800/24575 images (277s)
+  6400/24575 images (367s)
+  8000/24575 images (458s)
+  9600/24575 images (548s)
+  11200/24575 images (639s)
+  12800/24575 images (730s)
+  14400/24575 images (820s)
+  16000/24575 images (911s)
+  17600/24575 images (1001s)
+  19200/24575 images (1091s)
+  20800/24575 images (1182s)
+  22400/24575 images (1272s)
+  24000/24575 images (1363s)
+[teacher] saved 24575 targets -> /home/retfound-laft-xai-dr/outputs/r9/teacher/teacher_train.npz | train argmax acc 0.846 | mean max-prob 0.685 | 1394s

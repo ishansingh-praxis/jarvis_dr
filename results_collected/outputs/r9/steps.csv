@@ -1,0 +1,5 @@
+time_ist,step,attempt,rc,ok,minutes
+04 Dec 08:28 PM IST,t0_teacher,1,0,True,23.4
+04 Dec 08:29 PM IST,t0_r8_heldout_decode,1,0,True,1.4
+04 Dec 08:33 PM IST,t1_smoke_train,1,0,True,3.5
+04 Dec 08:35 PM IST,t2_smoke_eval,1,0,True,1.8

@@ -1,0 +1,149 @@
+===== 04 Dec 08:29 PM IST /root/miniconda3/envs/py3.10/bin/python /home/retfound-laft-xai-dr/r9/scripts/03_train.py --cache /home/retfound-laft-xai-dr/data/cache_r8/eyepacs --out /home/retfound-laft-xai-dr/outputs/r9 --tag smoke --seed 101 --batch-size 16 --grad-accum 1 --global-size 512 --crop-size 320 --crop-input 320 --n-crops 8 --device auto --workers 20 --retfound-ckpt /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin --amp --grad-checkpoint --sampling-power -0.25 --class-weight-power 0 --select-weights qwk=0.6,macro_f1=0.4 --drop-path 0.2 --layer-decay 0.65 --backbone-lr 2e-5 --xai-loss mass --loss-queue 4096 --colour-ref /home/retfound-laft-xai-dr/outputs/r8/audit/colour_reference.json --label-smoothing 0.1 --under-main 0.15 --under-stages 3,4 --robust-from-stage 0 --lesion-channels 4 --r8-preproc raw --no-alpp --noise-weights /home/retfound-laft-xai-dr/outputs/r8/label_noise/noise_weights_r8.csv --loss-w contrastive=0.0,pa=0,lesion=0.3 --xai-weight 0,0,0.02,0.02,0 --lesion-thresholds 0.15,0.8,0.8,0.45 --stage-epochs 1,1,1,1,1 --samples-per-epoch 64 --max-train 200 --max-val 96 --patience 99 --select-smooth 1 --r9-max-retries 1 --r9-max-retries-run 2 --r9 --r9-lesfeat-dir /home/retfound-laft-xai-dr/outputs/r8/baselines --r9-teacher /home/retfound-laft-xai-dr/outputs/r9/teacher/teacher_train.npz --r9-kd-weight 0.3,0.3,0.3,0.3,0 --r9-gate-ref /home/retfound-laft-xai-dr/outputs/r8/seed101/history.csv --r9-s4-global 640 --r9-s4-from-best --r9-swa-stage s4_full --r9-s5-guard 0.85 --stage-override s4_full:backbone_lr=2e-5,layer_decay=0.75 --stage-override s5_crt:sampling_power=-0.5
+[setup] lambda_XAI schedule overridden -> (0.0, 0.0, 0.02, 0.02, 0.0)
+[setup] stage s4_full overridden: {'backbone_lr': 2e-05, 'layer_decay': 0.75}
+[setup] stage s5_crt overridden: {'sampling_power': -0.5}
+[setup] device = cuda  threads = 28
+[data] train=200  val=96
+[r9] train {'n': 200, 'lesfeat_hits': 200, 'teacher_hits': 200} | val {'n': 96, 'lesfeat_hits': 96, 'teacher_hits': 0} | settings {'enabled': True, 'lesfeat': True, 'fellow': True, 'feat_drop': 0.3, 'fellow_drop': 0.3, 'kd_weight': [0.3, 0.3, 0.3, 0.3, 0.0], 'teacher': '/home/retfound-laft-xai-dr/outputs/r9/teacher/teacher_train.npz', 'lesfeat_dir': '/home/retfound-laft-xai-dr/outputs/r8/baselines', 'gate_ref': '/home/retfound-laft-xai-dr/outputs/r8/seed101/history.csv', 's4_global': 640, 's4_from_best': True, 'swa_stage': 's4_full', 's5_guard': 0.85}
+[data] cache 1024px -> global 512px + 8 local crops of 320px fed at 320px
+[data] train grade counts = [154, 10, 24, 7, 5]
+[noise] 5 of 200 training images down-weighted (min weight 0.30)
+[r9] paired sampling: 200 patients, 0 with both eyes in train
+/home/retfound-laft-xai-dr/r9/src/dr/modules/a7_temporal.py:70: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+[A4] backbone: vit_large_patch16_224
+[A4] RETFound weights loaded from /home/retfound-laft-xai-dr/data/checkpoints/RETFound_MAE/pytorch_model.bin (matched 294, missing 0, unexpected 0, backbone coverage 100.0%)
+[A4] gradient checkpointing ON for the backbone blocks
+[A3] no lesion-pretrained encoder supplied; the experts start from scratch and are supervised by the morphological priors only
+[A4] calibrating GLA-LoRA importance on 4 images at 512px (device cuda)
+[A4] GLA-LoRA importance S_l:  [0.4896, 0.2294, 0.2264, 0.2029, 0.2084, 0.2173, 0.2125, 0.2103, 0.2361, 0.2237, 0.1802, 0.2267, 0.2207, 0.188, 0.2185, 0.238, 0.1753, 0.1615, 0.3133, 0.146, 0.1619, 0.0923, 0.2034, 0.45]
+[A4]   gradient  G_l:          [1.0, 0.1733, 0.2456, 0.2364, 0.2668, 0.2156, 0.1776, 0.1479, 0.1855, 0.2198, 0.1502, 0.1713, 0.1141, 0.0896, 0.0703, 0.0571, 0.0634, 0.0671, 0.0576, 0.0393, 0.0248, 0.0174, 0.0096, 0.0]
+[A4]   lesion    L_l:          [0.3102, 0.375, 0.312, 0.267, 0.2556, 0.3152, 0.3342, 0.3523, 0.3804, 0.3262, 0.2837, 0.3707, 0.4018, 0.3481, 0.4309, 0.4025, 0.3402, 0.3068, 0.2293, 0.2937, 0.2907, 0.1917, 0.0, 1.0]
+[A4]   attention A_l:          [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1847, 0.0, 0.0, 0.9498, 0.0, 0.112, 0.0, 1.0, 0.0]
+[A4] allocated ranks:          [9, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 6, 4, 4, 3, 5, 8]
+[A4] 0 blocks pinned to r_max; 749,568 LoRA parameters
+[A6] CORAL ladder re-initialised from the training class prior (Objective 1 fix)
+[A6]   b_k before (uniform init): [0.0, -0.9740999937057495, -1.948199987411499, -2.9221999645233154]
+[A6]   b_k after  (prior-matched): [-1.208299994468689, -1.5162999629974365, -2.751499891281128, -3.663599967956543]
+[A6] ordinal ladder trains at head_lr * 10 (1.0 reproduces the old, effectively-frozen behaviour)
+[r9] must-beat-R8 gate on: 48 reference epochs from /home/retfound-laft-xai-dr/outputs/r8/seed101/history.csv | retries <= 1/epoch, <= 2/run (0 used so far)
+  drop-path active on 0/23 scheduled blocks (trained blocks only)
+
+======================================================================
+[stage 1/5] s1_frozen | 1 epochs
+  A2 ALPP frozen (avoids a full-depth backward)
+  unfrozen blocks 0/24, LoRA off
+  LRs: head 1.0e-04 | ladder 1.0e-03 | lora 0.0e+00 | backbone 0.0e+00 | layer decay 0.65
+  trainable 14,867,658 / 319,766,730 (4.65%)
+======================================================================
+  [r9] distillation weight 0.3 | weight averaging off | global 512px | sampling power -0.25
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+  s1e1 step 0/4 loss=5.0263 (ord 0.902 hier 0.999 bnd 1.754 con 3.291 les 6.949 pa 2.029 xai 0.000@0.000) 3.52 img/s
+  [sampling] realised class mix this epoch [0.625, 0.078, 0.141, 0.078, 0.078] vs train split [0.77, 0.05, 0.12, 0.035, 0.025]
+           [gate] R8 s1_frozen e1 = 0.3555 | R9 attempt 1 = 0.1285 -> below R8
+           [gate] epoch rejected and rolled back; retry 1/1 (run total 1/2)
+  s1e1 step 0/4 loss=4.4253 (ord 0.623 hier 0.994 bnd 1.368 con 5.980 les 6.686 pa 1.965 xai 0.000@0.000) 2.93 img/s
+  [sampling] realised class mix this epoch [0.656, 0.031, 0.188, 0.078, 0.047] vs train split [0.77, 0.05, 0.12, 0.035, 0.025]
+           [gate] R8 s1_frozen e1 = 0.3555 | R9 attempt 2 = 0.1152 -> below R8
+           [gate] retries used up - keeping the best attempt (#1, score 0.1285) and moving on
+[s1_frozen e1] loss=4.3942 | QWK 0.0904 F1 0.1856 minRec 0.0256 | score 0.1285 | acc 0.6562 refAUC 0.6416 (19.3s)
+           screening: cleared  25.0% at NPV 1.0000 (target 0.985, MET) | thr 0.081 missed 0 | STDR AUC 0.6756
+           per-grade recall [0.912, 0.0, 0.077, 0.0, 0.0] | miner p90 H 1.09 boundary 0.03
+           saved new best (score 0.1285)
+           [checkpoint] stage 1 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/r9/smoke/checkpoint.pt
+  drop-path active on 0/23 scheduled blocks (trained blocks only)
+
+======================================================================
+[stage 2/5] s2_lora | 1 epochs
+  A2 ALPP frozen (avoids a full-depth backward)
+  unfrozen blocks 0/24, LoRA on
+  LRs: head 1.0e-04 | ladder 1.0e-03 | lora 5.0e-05 | backbone 0.0e+00 | layer decay 0.65
+  trainable 15,617,226 / 319,766,730 (4.884%)
+======================================================================
+  [r9] distillation weight 0.3 | weight averaging off | global 512px | sampling power -0.25
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+  s2e1 step 0/4 loss=3.9316 (ord 0.460 hier 0.837 bnd 1.089 con 6.307 les 6.586 pa 2.032 xai 0.000@0.000) 2.46 img/s
+  [sampling] realised class mix this epoch [0.578, 0.094, 0.109, 0.141, 0.078] vs train split [0.77, 0.05, 0.12, 0.035, 0.025]
+           [gate] R8 s2_lora e1 = 0.5284 | R9 attempt 1 = 0.1344 -> below R8
+           [gate] retries used up - keeping the best attempt (#1, score 0.1344) and moving on
+[s2_lora e1] loss=4.3281 | QWK 0.0965 F1 0.1912 minRec 0.0256 | score 0.1344 | acc 0.6667 refAUC 0.6001 (26.8s)
+           screening: cleared  39.6% at NPV 1.0000 (target 0.985, MET) | thr 0.146 missed 0 | STDR AUC 0.7133
+           per-grade recall [0.926, 0.0, 0.077, 0.0, 0.0] | miner p90 H 1.25 boundary 0.06
+           saved new best (score 0.1344)
+           [checkpoint] stage 2 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/r9/smoke/checkpoint.pt
+  drop-path active on 8/23 scheduled blocks (trained blocks only)
+
+======================================================================
+[stage 3/5] s3_unfreeze | 1 epochs
+  A2 ALPP frozen (avoids a full-depth backward)
+  unfrozen blocks 8/24, LoRA on
+  LRs: head 5.0e-05 | ladder 5.0e-04 | lora 5.0e-05 | backbone 2.0e-05 | layer decay 0.65
+  trainable 116,387,018 / 319,766,730 (36.397%)
+======================================================================
+  [r9] distillation weight 0.3 | weight averaging off | global 512px | sampling power -0.25
+  [r8] robustness augmentation off | under-grading weight 0.15
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+  s3e1 step 0/4 loss=4.3226 (ord 0.481 hier 1.011 bnd 1.160 con 6.740 les 6.527 pa 2.025 xai 2.099@0.020) 2.41 img/s
+  [sampling] realised class mix this epoch [0.641, 0.094, 0.172, 0.016, 0.078] vs train split [0.77, 0.05, 0.12, 0.035, 0.025]
+  [ema] using EMA weights for this epoch's selection (0.4666 >= 0.3639 raw)
+           [gate] R8 s3_unfreeze e1 = 0.6535 | R9 attempt 1 = 0.1175 -> below R8
+           [gate] retries used up - keeping the best attempt (#1, score 0.1175) and moving on
+[s3_unfreeze e1] loss=4.0626 | QWK 0.0629 F1 0.1994 minRec 0.0812 | score 0.1175 | acc 0.6042 refAUC 0.6069 (29.5s)
+           screening: cleared  29.2% at NPV 1.0000 (target 0.985, MET) | thr 0.140 missed 0 | STDR AUC 0.6999
+           per-grade recall [0.824, 0.167, 0.077, 0.0, 0.0] | miner p90 H 1.30 boundary 0.08
+           [checkpoint] stage 3 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/r9/smoke/checkpoint.pt
+[r9] s4_full: starting from best.pt (epoch 2, window None, score 0.13437588740814554)
+[r9] s4_full: global view 512 -> 640px (FixRes-style higher-resolution stage)
+  drop-path active on 23/23 scheduled blocks (trained blocks only)
+
+======================================================================
+[stage 4/5] s4_full | 1 epochs
+  A2 ALPP frozen (avoids a full-depth backward)
+  unfrozen blocks 24/24, LoRA on
+  LRs: head 2.0e-05 | ladder 2.0e-04 | lora 2.0e-05 | backbone 2.0e-05 | layer decay 0.75
+  trainable 318,716,106 / 319,766,730 (99.671%)
+======================================================================
+  [r9] distillation weight 0.3 | weight averaging on | global 640px | sampling power -0.25
+  [r8] robustness augmentation off | under-grading weight 0.15
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[stage 4] resetting patience counter (was 1 epochs stale from the previous stage) - this stage gets its own 99-epoch budget
+  s4e1 step 0/4 loss=4.8562 (ord 0.559 hier 1.415 bnd 1.640 con 7.005 les 6.512 pa 2.027 xai 2.463@0.020) 2.02 img/s
+  [sampling] realised class mix this epoch [0.562, 0.094, 0.203, 0.031, 0.109] vs train split [0.77, 0.05, 0.12, 0.035, 0.025]
+  [ema] using EMA weights for this epoch's selection (0.4753 >= 0.4290 raw)
+           [gate] R8 s4_full e1 = 0.6581 | R9 attempt 1 = 0.0871 -> below R8
+           [gate] retries used up - keeping the best attempt (#1, score 0.0871) and moving on
+[s4_full e1] loss=4.3940 | QWK 0.0436 F1 0.1524 minRec 0.0000 | score 0.0871 | acc 0.5833 refAUC 0.5983 (33.9s)
+           screening: cleared  30.2% at NPV 1.0000 (target 0.985, MET) | thr 0.140 missed 0 | STDR AUC 0.6928
+           per-grade recall [0.824, 0.0, 0.0, 0.0, 0.0] | miner p90 H 1.37 boundary 0.09
+           saved best of s4_full (score 0.0871) -> best_s4_full.pt
+           [checkpoint] stage 4 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/r9/smoke/checkpoint.pt
+[stage 5] s5_crt: loaded best checkpoint (epoch 2); class-balanced sampling power -0.5
+[r9] s5_crt: global view 640 -> 512px (the resolution the loaded checkpoint was trained at)
+  drop-path active on 0/23 scheduled blocks (trained blocks only)
+
+======================================================================
+[stage 5/5] s5_crt | 1 epochs
+  A2 ALPP frozen (avoids a full-depth backward)
+  unfrozen blocks 0/24, LoRA off
+  LRs: head 3.0e-05 | ladder 3.0e-04 | lora 0.0e+00 | backbone 0.0e+00 | layer decay 0.65
+  trainable 14,867,658 / 319,766,730 (4.65%)
+======================================================================
+  [r9] distillation weight 0.0 | weight averaging off | global 512px | sampling power -0.5
+[amp] enabled: autocast dtype=torch.bfloat16, GradScaler=off (not needed for bf16)
+[stage 5] resetting patience counter (was 1 epochs stale from the previous stage) - this stage gets its own 99-epoch budget
+  s5e1 step 0/4 loss=4.1897 (ord 0.554 hier 1.109 bnd 1.495 con 7.025 les 6.741 pa 2.006 xai 0.000@0.000) 2.31 img/s
+  [sampling] realised class mix this epoch [0.484, 0.109, 0.156, 0.125, 0.125] vs train split [0.77, 0.05, 0.12, 0.035, 0.025]
+  [ema] using EMA weights for this epoch's selection (0.4455 >= 0.4026 raw)
+           [gate] R8 s5_crt e1 = 0.6119 | R9 attempt 1 = 0.1037 -> below R8
+           [gate] retries used up - keeping the best attempt (#1, score 0.1037) and moving on
+[s5_crt e1] loss=4.0541 | QWK 0.0665 F1 0.1595 minRec 0.0000 | score 0.1037 | acc 0.6354 refAUC 0.6078 (29.9s)
+           screening: cleared  27.1% at NPV 1.0000 (target 0.985, MET) | thr 0.134 missed 0 | STDR AUC 0.6986
+           per-grade recall [0.897, 0.0, 0.0, 0.0, 0.0] | miner p90 H 1.29 boundary 0.10
+           [checkpoint] stage 5 epoch 1 saved -> /home/retfound-laft-xai-dr/outputs/r9/smoke/checkpoint.pt
+
+[A9] lambda_XAI reached a peak of 0.0200 during this run - the attribution-consistency loss WAS applied.
+
+[A10] fitting calibrator on the validation split
+[A10] fitted temperature T = 0.7093
+
+[done] best selection score 0.1344 at epoch 2 | total 3.2 min | artefacts in /home/retfound-laft-xai-dr/outputs/r9/smoke

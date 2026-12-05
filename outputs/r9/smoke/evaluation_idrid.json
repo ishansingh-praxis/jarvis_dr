@@ -1,0 +1,47 @@
+{
+  "diagnostic": {
+    "accuracy": 0.23449612403100775,
+    "balanced_accuracy": 0.2734285714285714,
+    "sensitivity_macro": 0.2734285714285714,
+    "specificity_macro": 0.8282241262260926,
+    "precision_macro": 0.3326098519293791,
+    "npv_macro": 0.8297982232376722,
+    "f1_macro": 0.14211190039109264,
+    "auroc_macro_ovr": 0.6411330872521674,
+    "auprc_macro": 0.32183035809091715,
+    "auc_referable_dr": 0.765628258393622,
+    "auc_sight_threatening": 0.7327316593691359
+  },
+  "ordinal": {
+    "quadratic_weighted_kappa": 0.1617828908062745,
+    "mae_grade": 1.300387596899225,
+    "adjacent_accuracy": 0.627906976744186
+  },
+  "calibration": {
+    "ece": 0.2857343120168347,
+    "mce": 0.4154099112879621,
+    "brier": 0.8260592338995553,
+    "nll": 1.6053675413131714
+  },
+  "calibration_uncalibrated": {
+    "ece": 0.20091328238563022,
+    "mce": 0.39921343326568604,
+    "brier": 0.765221262191778,
+    "nll": 1.4948807954788208
+  },
+  "_meta": {
+    "split": "test",
+    "n_images": 516,
+    "n_patients": 516,
+    "checkpoint": "/home/retfound-laft-xai-dr/outputs/r9/smoke/best.pt",
+    "temperature": 0.7092993855476379,
+    "predictions_only": true,
+    "grade_distribution": {
+      "No DR": 168,
+      "Mild": 25,
+      "Moderate": 168,
+      "Severe": 93,
+      "PDR": 62
+    }
+  }
+}

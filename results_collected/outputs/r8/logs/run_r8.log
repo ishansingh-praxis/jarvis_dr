@@ -135,3 +135,5 @@
 [09:54:29 UTC] p10_xai_seed101: start (XAI vs IDRiD + DDR-test expert masks)
 [10:01:55 UTC] p10_xai_seed101: ok (7.4 min)
 [10:02:01 UTC] p11_baselines_v2: start (fixed study baselines rerun (comparison_v2))
+[14:24:44 UTC] p11_baselines_v2: ok (262.7 min)
+[14:24:44 UTC] all requested steps complete

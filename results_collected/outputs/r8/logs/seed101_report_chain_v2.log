@@ -16,3 +16,15 @@
 [09:54:29 UTC] p10_xai_seed101: start (XAI vs IDRiD + DDR-test expert masks)
 [10:01:55 UTC] p10_xai_seed101: ok (7.4 min)
 [10:02:01 UTC] p11_baselines_v2: start (fixed study baselines rerun (comparison_v2))
+[14:24:44 UTC] p11_baselines_v2: ok (262.7 min)
+[14:24:44 UTC] all requested steps complete
+[14:24:44 UTC] run_r8 finished rc=0
+[14:24:44 UTC] final comparison (R8 seed 101 vs seeds 7 / 2024 / 1337, identical decoding)
+[14:26:27 UTC] final comparison rc=0
+[14:26:27 UTC] PDF report
+[14:26:30 UTC] PDF report rc=0
+[14:26:30 UTC] refresh repo-level reports
+[14:26:41 UTC] generate_epoch_ledger_pdf.py rc=0
+[14:26:45 UTC] generate_objectives_report.py rc=0
+[14:26:47 UTC] generate_session_report.py rc=0
+[14:26:47 UTC] seed-101 report chain done

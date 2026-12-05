@@ -23,3 +23,15 @@
 [04 Dec 07:50 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
 [04 Dec 07:55 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
 [04 Dec 08:00 PM IST] waiting for the R8 chain (seed101_report_chain_v2) to finish
+[04 Dec 08:05 PM IST] t0_teacher: start (attempt 1) - R8 teacher probabilities on the TRAIN split
+[04 Dec 08:28 PM IST] t0_teacher: ok (23.4 min)
+[04 Dec 08:28 PM IST] t0_r8_heldout_decode: start (attempt 1) - R8 re-decoded with the held-out val estimate
+[04 Dec 08:29 PM IST] t0_r8_heldout_decode: ok (1.4 min)
+[04 Dec 08:29 PM IST] t1_smoke_train: start (attempt 1) - smoke: all 5 stages on a tiny subset
+[04 Dec 08:33 PM IST] t1_smoke_train: ok (3.5 min)
+[04 Dec 08:33 PM IST] t2_smoke_eval: start (attempt 1) - smoke: 6-view TTA eval of the smoke checkpoint
+[04 Dec 08:35 PM IST] t2_smoke_eval: ok (1.8 min)
+[04 Dec 08:35 PM IST] smoke test passed - the fresh R9 run starts now
+[04 Dec 08:35 PM IST] p1_train: start (attempt 1) - R9 fresh 48-epoch run (must beat R8 every epoch)
+[05 Dec 12:18 PM IST] p1_train: ok (943.6 min)
+[05 Dec 12:18 PM IST] p2_eval_best_val: start (attempt 1) - 6-view TTA best: val

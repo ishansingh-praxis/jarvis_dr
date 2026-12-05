@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "lesfeat": true,
+  "fellow": true,
+  "feat_drop": 0.3,
+  "fellow_drop": 0.3,
+  "kd_weight": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.0
+  ],
+  "teacher": "/home/retfound-laft-xai-dr/outputs/r9/teacher/teacher_train.npz",
+  "lesfeat_dir": "/home/retfound-laft-xai-dr/outputs/r8/baselines",
+  "gate_ref": "/home/retfound-laft-xai-dr/outputs/r8/seed101/history.csv",
+  "s4_global": 640,
+  "s4_from_best": true,
+  "swa_stage": "s4_full",
+  "s5_guard": 0.85
+}
